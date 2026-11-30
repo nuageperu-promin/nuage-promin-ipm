@@ -33,14 +33,15 @@ class SaleOrderLine(models.Model):
     def _promin_bom_componentes(self, bom=None):
         """Componentes (primer nivel) de la BoM elegida con el check «Imp. Cot»: código, descripción, cantidad y unidad.
 
-        La cantidad ya está multiplicada por la cantidad cotizada.
+        La cantidad es la necesaria para UNA unidad del producto cotizado (no se multiplica
+        por la cantidad de la línea).
         """
         self.ensure_one()
         bom = bom or self._promin_bom_elegida()
         if not bom:
             return []
         producto = self.product_id
-        cantidad_bom = self.product_uom_id._compute_quantity(self.product_uom_qty, bom.product_uom_id)
+        cantidad_bom = self.product_uom_id._compute_quantity(1.0, bom.product_uom_id)
         factor = cantidad_bom / (bom.product_qty or 1.0)
         resultado = []
         for linea in bom.bom_line_ids:

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Tipos de OC. Cada uno usa la secuencia que ya existe (ir_sequence_data.xml). -->
+    <record id="nuage_oc_tipo_pma" model="nuage.oc.tipo">
+        <field name="codigo">PMA</field>
+        <field name="name">Activo</field>
+        <field name="sequence">10</field>
+        <field name="sequence_id" ref="nuage_seq_oc_pma"/>
+    </record>
+    <record id="nuage_oc_tipo_pmc" model="nuage.oc.tipo">
+        <field name="codigo">PMC</field>
+        <field name="name">Consumibles</field>
+        <field name="sequence">20</field>
+        <field name="sequence_id" ref="nuage_seq_oc_pmc"/>
+    </record>
+    <record id="nuage_oc_tipo_pmi" model="nuage.oc.tipo">
+        <field name="codigo">PMI</field>
+        <field name="name">Importación</field>
+        <field name="sequence">30</field>
+        <field name="sequence_id" ref="nuage_seq_oc_pmi"/>
+    </record>
+    <record id="nuage_oc_tipo_pml" model="nuage.oc.tipo">
+        <field name="codigo">PML</field>
+        <field name="name">Local</field>
+        <field name="sequence">40</field>
+        <field name="sequence_id" ref="nuage_seq_oc_pml"/>
+    </record>
+    <record id="nuage_oc_tipo_pms" model="nuage.oc.tipo">
+        <field name="codigo">PMS</field>
+        <field name="name">Stock</field>
+        <field name="sequence">50</field>
+        <field name="sequence_id" ref="nuage_seq_oc_pms"/>
+    </record>
+    <record id="nuage_oc_tipo_pmt" model="nuage.oc.tipo">
+        <field name="codigo">PMT</field>
+        <field name="name">Tableros</field>
+        <field name="sequence">60</field>
+        <field name="sequence_id" ref="nuage_seq_oc_pmt"/>
+    </record>
+    <record id="nuage_oc_tipo_srv" model="nuage.oc.tipo">
+        <field name="codigo">SRV</field>
+        <field name="name">Servicios</field>
+        <field name="sequence">70</field>
+        <field name="sequence_id" ref="nuage_seq_oc_srv"/>
+    </record>
+</odoo>

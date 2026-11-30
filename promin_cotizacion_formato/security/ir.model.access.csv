@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_ficha_user,promin.ficha.tecnica user,model_promin_ficha_tecnica,base.group_user,1,0,0,0
+access_promin_ficha_salesman,promin.ficha.tecnica salesman,model_promin_ficha_tecnica,sales_team.group_sale_salesman,1,1,1,0
+access_promin_ficha_manager,promin.ficha.tecnica manager,model_promin_ficha_tecnica,sales_team.group_sale_manager,1,1,1,1

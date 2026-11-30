@@ -6,17 +6,20 @@
     'description': """
 Órdenes de compra con el formato de PROMIN
 ==========================================
-* Tipo de OC: PMA, PMC, PMI, PML, PMS, PMT, SRV (cada uno con su numeración).
+* Tipo de OC en una tabla administrable (Compras → Configuración → Tipos de OC): código, descripción y correlativo propio.
 * Dos formatos PDF independientes del tipo: Local e Importación.
 * Notas y leyendas fijas editables por compañía.
 """,
-    'version': '19.0.1.1.2',
+    'version': '19.0.2.0.0',
     'author': 'NUAGE PERU SAC',
     'license': 'LGPL-3',
     'category': 'Inventory/Purchase',
     'depends': ['purchase'],
     'data': [
+        'security/ir.model.access.csv',
         'data/ir_sequence_data.xml',
+        'data/oc_tipo_data.xml',
+        'views/oc_tipo_views.xml',
         'views/res_company_views.xml',
         'views/purchase_order_views.xml',
         'report/oc_report.xml',

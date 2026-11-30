@@ -41,6 +41,8 @@
         <t t-set="bancos" t-value="doc._promin_cuentas_bancos()"/>
         <t t-set="atencion" t-value="doc._promin_atencion()"/>
         <t t-set="moneda" t-value="doc.currency_id.name or ''"/>
+        <t t-set="sin_precios" t-value="doc.promin_sin_precios"/>
+        <t t-set="cols" t-value="7 if sin_precios else 9"/>
         <div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id">
         <div class="page promin-cot">
             <style>
@@ -124,21 +126,22 @@
                         <th style="width:4%;">IT</th>
                         <th style="width:7%;">Cant.</th>
                         <th style="width:8%;">UM</th>
-                        <th style="width:24%;">Producto Solicitado</th>
-                        <th style="width:24%;">Producto Ofertado</th>
-                        <th style="width:11%;">Modelo</th>
-                        <th style="width:11%;">Precio Unit.</th>
-                        <th style="width:11%;">Importe</th>
+                        <th t-attf-style="width:{{ 28 if sin_precios else 22 }}%;">Producto Solicitado</th>
+                        <th t-attf-style="width:{{ 28 if sin_precios else 22 }}%;">Producto Ofertado</th>
+                        <th t-attf-style="width:{{ 15 if sin_precios else 10 }}%;">Modelo</th>
+                        <th t-attf-style="width:{{ 10 if sin_precios else 8 }}%;">Días Entrega</th>
+                        <th t-if="not sin_precios" style="width:10%;">Precio Unit.</th>
+                        <th t-if="not sin_precios" style="width:10%;">Importe</th>
                     </tr>
                 </thead>
                 <tbody>
                     <t t-foreach="filas" t-as="fila">
                         <t t-set="line" t-value="fila['line']"/>
                         <tr t-if="fila['tipo'] == 'seccion'">
-                            <td colspan="8" class="pc-sec"><span t-field="line.name"/></td>
+                            <td t-att-colspan="cols" class="pc-sec"><span t-field="line.name"/></td>
                         </tr>
                         <tr t-elif="fila['tipo'] == 'nota'">
-                            <td colspan="8" class="pc-nota"><span t-field="line.name"/></td>
+                            <td t-att-colspan="cols" class="pc-nota"><span t-field="line.name"/></td>
                         </tr>
                         <t t-else="">
                             <tr>
@@ -146,12 +149,21 @@
                                 <td><span t-out="doc._promin_num(line.product_uom_qty)"/></td>
                                 <td><span t-out="line.product_uom_id.name"/></td>
                                 <td style="white-space:pre-line;"><span t-out="line.name"/></td>
-                                <td><span t-out="line.product_id.name or line.name"/></td>
+                                <td>
+                                    <span t-out="line.product_id.name or line.name"/>
+                                    <t t-set="fichas" t-value="line.product_id.product_tmpl_id._promin_fichas_links()"/>
+                                    <div t-if="fichas" style="font-size:10px; margin-top:2px;">Ficha técnica:
+                                        <t t-foreach="fichas" t-as="ficha">
+                                            <a t-att-href="ficha['url']" style="color:#1a56b8; text-decoration:underline;"><t t-out="ficha['etiqueta']"/></a><t t-if="not ficha_last"> | </t>
+                                        </t>
+                                    </div>
+                                </td>
                                 <td><span t-out="line.product_id.default_code or ''"/></td>
-                                <td class="pc-r">
+                                <td><span t-out="int(line.customer_lead or 0) or ''"/></td>
+                                <td t-if="not sin_precios" class="pc-r">
                                     <span t-out="doc._promin_precio_neto(line)" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.currency_id}"/>
                                 </td>
-                                <td class="pc-r">
+                                <td t-if="not sin_precios" class="pc-r">
                                     <span t-field="line.price_subtotal" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.currency_id}"/>
                                 </td>
                             </tr>
@@ -160,7 +172,7 @@
                                 <t t-set="promin_componentes" t-value="line._promin_bom_componentes(promin_bom)"/>
                                 <!-- Una fila por componente (no una tabla anidada): así la lista puede continuar en la página siguiente -->
                                 <tr t-if="promin_componentes">
-                                    <td colspan="8" class="pc-bom" style="padding-bottom:0;">
+                                    <td t-att-colspan="cols" class="pc-bom" style="padding-bottom:0;">
                                         <table class="pc-bom-tabla" style="table-layout:fixed;">
                                             <tbody>
                                                 <tr>
@@ -177,7 +189,7 @@
                                     </td>
                                 </tr>
                                 <tr t-foreach="promin_componentes" t-as="comp">
-                                    <td colspan="8" class="pc-bom" style="padding-top:0; padding-bottom:0;">
+                                    <td t-att-colspan="cols" class="pc-bom" style="padding-top:0; padding-bottom:0;">
                                         <table class="pc-bom-tabla" style="table-layout:fixed;">
                                             <tbody>
                                                 <tr>
@@ -211,7 +223,7 @@
                             </tbody></table>
                         </t>
                     </td>
-                    <td style="width:42%; vertical-align:top; border:0 none !important; outline:0 none !important; box-shadow:none !important;">
+                    <td t-if="not sin_precios" style="width:42%; vertical-align:top; border:0 none !important; outline:0 none !important; box-shadow:none !important;">
                         <table style="width:100%; font-size:12px; color:#14213d; border:0 none !important; outline:0 none !important; box-shadow:none !important;" border="0" cellspacing="0" cellpadding="0"><tbody style="border:0 none !important; outline:0 none !important; box-shadow:none !important;">
                             <tr style="border:0 none !important; outline:0 none !important; box-shadow:none !important;">
                                 <td style="padding:2px 8px; border:0 none !important; outline:0 none !important; box-shadow:none !important;">Subtotal</td>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_obligacion" model="ir.actions.report">
+        <field name="name">Ficha de obligación financiera</field>
+        <field name="model">promin.obligacion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">promin_control_obligaciones_financieras.report_obligacion</field>
+        <field name="report_file">promin_control_obligaciones_financieras.report_obligacion</field>
+        <field name="print_report_name">'Obligacion_%s' % (object.nro_operacion or object.name or '')</field>
+        <field name="binding_model_id" ref="model_promin_obligacion"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_obligacion">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="o.with_context(lang=o.env.user.lang)"/>
+                    <div class="page">
+                        <h3>
+                            <span t-field="o.tipo"/> <span t-field="o.nro_operacion"/>
+                        </h3>
+                        <p class="text-muted">
+                            <span t-field="o.name"/> · <span t-field="o.company_id.name"/> · Estado:
+                            <span t-field="o.state"/>
+                        </p>
+
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><th>Banco / entidad</th><td><span t-field="o.banco_id"/></td></tr>
+                                    <tr><th>Línea de crédito</th><td><span t-field="o.linea_id"/></td></tr>
+                                    <tr><th>Sub producto</th><td><span t-field="o.sub_producto_id.name"/></td></tr>
+                                    <tr><th>Finalidad</th><td><span t-field="o.finalidad"/></td></tr>
+                                    <tr><th>Garantía</th><td><span t-field="o.garantia"/></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><th>Moneda</th><td><span t-field="o.currency_id.name"/></td></tr>
+                                    <tr><th>Monto</th><td><span t-field="o.monto"/></td></tr>
+                                    <tr><th>TEA (%)</th><td><span t-field="o.tea"/></td></tr>
+                                    <tr><th>Fecha de desembolso</th><td><span t-field="o.fecha_desembolso"/></td></tr>
+                                    <tr><th>Fecha de vencimiento</th><td><span t-field="o.fecha_vencimiento"/></td></tr>
+                                    <tr><th>Plazo (días)</th><td><span t-field="o.plazo_dias"/></td></tr>
+                                    <tr><th>Saldo de capital</th><td><span t-field="o.saldo_capital"/></td></tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <t t-if="o.cuota_ids">
+                            <h5 class="mt-4">Cronograma de cuotas</h5>
+                            <table class="table table-sm o_main_table">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">N°</th>
+                                        <th>Vencimiento</th>
+                                        <th class="text-end">Capital</th>
+                                        <th class="text-end">Interés</th>
+                                        <th class="text-end">Comisión</th>
+                                        <th class="text-end">ITF / portes</th>
+                                        <th class="text-end">Total cuota</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.cuota_ids.sorted(lambda q: (q.fecha, q.numero))" t-as="c">
+                                        <tr>
+                                            <td class="text-center"><span t-field="c.numero"/></td>
+                                            <td><span t-field="c.fecha"/></td>
+                                            <td class="text-end"><span t-field="c.capital"/></td>
+                                            <td class="text-end"><span t-field="c.interes"/></td>
+                                            <td class="text-end"><span t-field="c.comision"/></td>
+                                            <td class="text-end"><span t-field="c.itf"/></td>
+                                            <td class="text-end"><span t-field="c.total"/></td>
+                                            <td><span t-field="c.estado"/></td>
+                                        </tr>
+                                    </t>
+                                    <tr class="fw-bold">
+                                        <td></td>
+                                        <td>Total</td>
+                                        <td class="text-end"><span t-out="sum(o.cuota_ids.mapped('capital'))" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                        <td class="text-end"><span t-out="sum(o.cuota_ids.mapped('interes'))" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                        <td class="text-end"><span t-out="sum(o.cuota_ids.mapped('comision'))" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                        <td class="text-end"><span t-out="sum(o.cuota_ids.mapped('itf'))" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                        <td class="text-end"><span t-out="sum(o.cuota_ids.mapped('total'))" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <p class="mt-4 text-muted">Esta obligación no tiene cronograma de cuotas.</p>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

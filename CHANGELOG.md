@@ -20,6 +20,41 @@ versión de un desarrollo propio:
 
 ---
 
+## 2026-11-29 — promin_bimoneda_pen_usd (19.0.1.2.3)
+- **Motivo:** José Luis (PROMIN) registró una venta de USD 2,000 (F FFI-00000004, T.C. 3.447) y el Estado de resultados en USD mostró 2,009.33. El «Saldo USD» de los apuntes en dólares se calculaba comparando contra la moneda USD estándar, pero Solse crea monedas separadas por tipo de cambio («USD / Venta», «PEN / Compra»); la comparación fallaba y se convertían los soles a la tasa estándar de la fecha.
+- **Acción:** el cálculo compara por código de moneda; las líneas en soles de un comprobante en dólares (ej. costo de ventas) usan el T.C. del comprobante. Al actualizar, un script de migración recalcula el «Saldo USD» de todos los apuntes (puede tardar: actualizar fuera de horario). Resultado esperado en el caso: ingreso USD 2,000.00, IGV 360.00, costo USD 1,000.00.
+- **Revisión de los demás módulos bimoneda (mismo día):** `promin_bimoneda_flujo`, `promin_bimoneda_antiguedad` y `promin_estado_patrimonio` leen el «Saldo USD» del apunte, por lo que quedan corregidos con esta actualización (no requieren cambios). `promin_tableros_gerencia` (19.0.0.3.1) tenía su propio SQL con el mismo defecto: reconocía el dólar por registro y no por código, lo que duplicaba filas o aplicaba un factor ~1.0047 a pedidos en «USD / Venta»; ahora reconoce el dólar por código y el Tablero de facturación toma el importe original de las líneas en USD. Actualizar ambos módulos.
+
+## 2026-11-29 — promin_cuotas_vendedor (19.0.1.0.1) — módulo nuevo
+- Solicitud de Ventas (Excel «Reporte de ventas vendedor vs cuota»): tabla de **cuotas anuales por vendedor** (US$; cuota por mes = anual ÷ 12) y reporte **Avance de venta por vendedor** (Ventas → Reportes; las cuotas se registran en Ventas → Configuración → Cuotas por vendedor): cuota anual, cuota por mes, cuota a la fecha, venta acumulada en US$ (pedidos confirmados o facturado, desde el 1 de enero hasta la fecha de corte), % de avance sobre la cuota anual y sobre la cuota a la fecha, diferencia y venta de cada mes, con fila TOTAL. Depende de `promin_tableros_gerencia`. Permisos para el gerente de ventas sobre los modelos del reporte (sin ellos Odoo ocultaba el menú). El cálculo se contrastó con el Excel de muestreo (cuota total 12,000,000; cuota a la fecha 6,000,000; % avance de cada vendedor).
+
+## 2026-11-29 — nuage_pe_oc (19.0.2.0.0)
+- Solicitud de Abastecimiento (prefijos con numeración independiente): el «Tipo de OC» pasa de lista fija en el código a una **tabla administrable** (Compras → Configuración → Tipos de OC): código (PML, PMI...), descripción, orden, activo y el **correlativo**: muestra el próximo número y permite subirlo (no bajarlo, para no repetir números); cuenta las OC emitidas. Crear un tipo nuevo crea su secuencia automáticamente. El número se asigna al **guardar** la OC (sin cambios en ese comportamiento) y conserva el prefijo si luego se cambia el tipo. No se puede cambiar el código ni borrar un tipo con OC emitidas (se archiva).
+- **Migración:** las OC existentes se enlazan con su tipo; se conservan las secuencias y contadores actuales (los 7 tipos PMA, PMC, PMI, PML, PMS, PMT, SRV vienen cargados con sus secuencias). Se quitan los 7 filtros fijos por tipo del buscador de OC; se sigue buscando por el campo «Tipo de OC» y agrupando por tipo.
+- Recordatorio: la numeración solo se aplica si la compañía tiene activo «Numerar OC por tipo (PROMIN)» (Ajustes → Compañías → pestaña «Órdenes Compra»).
+
+## 2026-11-29 — promin_cotizacion_formato (19.0.1.3.2)
+- Solicitud de Ventas: enlace a la Ficha Técnica (PDF) de cada producto en la cotización. Nuevo catálogo «Fichas técnicas» (Ventas → Configuración) con nombre, idioma (español / inglés) y archivo PDF; el producto elige una ficha en español y/o una en inglés (pestaña «Ficha técnica»). El reporte «Cotización PROMIN» imprime bajo el producto ofertado «Ficha técnica: Español | English» como enlaces; el enlace usa el código de acceso del adjunto (abre sin iniciar sesión) y el dominio `web.base.url`; el visor muestra el nombre de la ficha (ej. «Enchufes-5-8-kV-Powermax-es.pdf») en vez de «archivo.pdf». Sin ficha no se imprime nada. Una misma ficha puede servir a varios productos; los productos también se asignan desde la propia ficha (campo «Productos», con búsqueda en el catálogo).
+
+## 2026-11-29 — promin_cotizacion_lista_materiales (19.0.1.3.0)
+- Solicitud de PROMIN: al activar «Se imprime Lista de Materiales», la lista se imprime **por una unidad** del producto (antes se multiplicaba por la cantidad cotizada), solo con los materiales marcados «Imp. Cot». La cantidad = cantidad del componente ÷ cantidad que produce la BoM, con conversión de unidad si la línea usa otra. Sin migración.
+
+## 2026-11-29 — promin_cotizacion_formato (19.0.1.2.0)
+- Solicitud de PROMIN: columna «Días Entrega» junto a «Modelo» en el reporte «Cotización PROMIN» (toma el «Plazo de entrega» de la línea; vacío si es 0). Se imprime con o sin precios.
+
+## 2026-11-29 — promin_cotizacion_formato (19.0.1.1.0)
+- Solicitud de Ventas (Nanci Chávez, vía Alicia Quispe): emitir cotizaciones sin precio. No existía restricción: lo que faltaba era poder imprimir sin precios. Nuevo casillero «Cotización sin precios» en la cotización (junto a la validez): el reporte «Cotización PROMIN» omite Precio Unit., Importe y el bloque Subtotal / IGV / Total. Mientras esté marcado no se puede confirmar el pedido. Solo afecta al formato PROMIN (el PDF estándar de Odoo sigue mostrando precios).
+
+## 2026-11-29 — promin_control_obligaciones_financieras (19.0.1.3.0)
+- Impresión (observación de PROMIN: el pagaré no tenía opción de imprimir ni descargar a Excel): menú Imprimir → «Ficha de obligación financiera» (PDF con datos del pagaré y cronograma de cuotas con totales) y botón «Exportar a Excel» del formulario (datos y cronograma en .xlsx). Archivos nuevos: `report/obligacion_report.xml` y `controllers/`.
+
+## 2026-11-29 — promin_control_obligaciones_financieras (19.0.1.2.0)
+- Alertas de vencimiento (solicitud de PROMIN, Alicia Quispe 26/11): **cuotas 4 días** antes y **cartas fianza 20 días** antes (parámetros por compañía; antes un solo valor de 7). Las cartas fianza no tenían cuotas y nunca generaban aviso: ahora el aviso sale por la fecha de vencimiento de la carta y se reinicia si cambia la fecha (renovación). Nuevo parámetro «Responsable de alertas por defecto» (compañía): se propone al crear obligaciones y recibe el aviso si la obligación no tiene responsable. La migración baja de 7 a 4 días a las compañías que seguían con el valor original.
+- Reportes nuevos: «Saldo por banco, línea y sub producto» (pivote) y «Disponible por línea y sub producto» (máximo, utilizado y disponible).
+
+## 2026-11-28 — promin_control_obligaciones_financieras (19.0.1.1.0)
+- Mejora (observación de PROMIN, hoja RESUMEN 1): el campo "Tipo" pasa a llamarse **Producto**; nuevo **Sub producto** por línea de crédito (pestaña "Sub productos" con utilización máxima y plazo) y en cada obligación. Al aprobar se valida que el sub producto pertenezca a la línea, que el monto no exceda el máximo del sub producto y que el plazo no exceda el permitido.
+
 ## 2026-11-26 — promin_portal_empleado (19.0.1.0.1)
 
 - **Motivo:** las páginas del trabajador (`/my/empleado/datos`, `/my/empleado/documentos`) devolvían «Internal Server Error» en el staging de PROMIN. Reproducido en NUAGETEST: las rutas no declaraban `website=True` y el diseño del portal fallaba al armar el selector de idioma (`TypeError: object of type 'NoneType' has no len()`).

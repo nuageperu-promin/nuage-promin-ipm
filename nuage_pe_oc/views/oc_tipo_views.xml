@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="nuage_oc_tipo_list" model="ir.ui.view">
+        <field name="name">nuage.oc.tipo.list</field>
+        <field name="model">nuage.oc.tipo</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="codigo"/>
+                <field name="name"/>
+                <field name="proximo_numero"/>
+                <field name="siguiente_numero"/>
+                <field name="oc_count"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="nuage_oc_tipo_form" model="ir.ui.view">
+        <field name="name">nuage.oc.tipo.form</field>
+        <field name="model">nuage.oc.tipo</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Tipo">
+                            <field name="codigo" placeholder="PML"/>
+                            <field name="name" placeholder="Local"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Correlativo">
+                            <field name="proximo_numero"/>
+                            <field name="siguiente_numero"/>
+                            <field name="oc_count"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="nuage_oc_tipo_search" model="ir.ui.view">
+        <field name="name">nuage.oc.tipo.search</field>
+        <field name="model">nuage.oc.tipo</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="codigo"/>
+                <field name="name"/>
+                <filter name="archivado" string="Archivados" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="nuage_oc_tipo_action" model="ir.actions.act_window">
+        <field name="name">Tipos de OC</field>
+        <field name="res_model">nuage.oc.tipo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="nuage_oc_tipo_menu" name="Tipos de OC" parent="purchase.menu_purchase_config"
+              action="nuage_oc_tipo_action" sequence="30"/>
+</odoo>

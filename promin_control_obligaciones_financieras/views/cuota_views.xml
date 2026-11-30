@@ -98,7 +98,7 @@
                         domain="[('estado', '=', 'pendiente'), ('obligacion_state', '=', 'vigente'), ('fecha', '&gt;=', context_today().strftime('%Y-%m-%d')), ('fecha', '&lt;=', (context_today() + datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
                 <filter name="g_banco" string="Banco" context="{'group_by': 'banco_id'}"/>
                 <filter name="g_obligacion" string="Obligación" context="{'group_by': 'obligacion_id'}"/>
-                <filter name="g_tipo" string="Tipo" context="{'group_by': 'tipo'}"/>
+                <filter name="g_tipo" string="Producto" context="{'group_by': 'tipo'}"/>
                 <filter name="g_moneda" string="Moneda" context="{'group_by': 'currency_id'}"/>
                 <filter name="g_mes" string="Mes de vencimiento" context="{'group_by': 'fecha:month'}"/>
             </search>

@@ -15,10 +15,12 @@ SELECT
     {sector} AS sector,
     COALESCE(p.promin_empresa_relacionada, false) AS es_relacionada,
     l.quantity * CASE WHEN m.move_type = 'out_refund' THEN -1 ELSE 1 END AS cantidad,
-    (-l.balance) * k.factor AS facturado_usd
+    CASE WHEN lc.name = 'USD' THEN (-l.amount_currency)
+         ELSE (-l.balance) * k.factor END AS facturado_usd
 FROM account_move_line l
 JOIN account_move m ON m.id = l.move_id
 JOIN res_company rc ON rc.id = m.company_id
+LEFT JOIN res_currency lc ON lc.id = l.currency_id
 JOIN res_partner p ON p.id = COALESCE(m.commercial_partner_id, m.partner_id)
 LEFT JOIN res_country co ON co.id = p.country_id
 LEFT JOIN product_product pp ON pp.id = l.product_id

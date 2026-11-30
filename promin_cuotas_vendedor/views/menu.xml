@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ventas → Reportes -->
+    <menuitem id="menu_promin_avance_vendedor" name="Avance de venta por vendedor"
+              parent="sale.menu_sale_report"
+              action="promin_avance_vendedor_wizard_action" sequence="30"/>
+    <!-- Ventas → Configuración -->
+    <menuitem id="menu_promin_cuotas_vendedor" name="Cuotas por vendedor"
+              parent="sale.menu_sale_config"
+              action="promin_cuota_vendedor_action" sequence="50"/>
+</odoo>
