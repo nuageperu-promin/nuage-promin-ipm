@@ -1,11 +1,13 @@
 def factor_sql(fecha, moneda, compania):
     """Fragmento SQL (CROSS JOIN LATERAL) que deja el factor para convertir a USD
-    al tipo de cambio de la fecha dada (o el más cercano si no hay uno anterior)."""
+    al tipo de cambio de la fecha dada (o el más cercano si no hay uno anterior).
+    La moneda USD se reconoce por código: Solse crea una moneda por tipo de cambio
+    («USD / Venta», «USD / Compra») y un JOIN por nombre duplicaba las filas."""
     return """
-LEFT JOIN res_currency usd ON usd.name = 'USD'
+LEFT JOIN res_currency usd ON usd.id = (SELECT MIN(u.id) FROM res_currency u WHERE u.name = 'USD')
 CROSS JOIN LATERAL (
     SELECT CASE
-        WHEN {m} = usd.id THEN 1.0
+        WHEN (SELECT mc.name FROM res_currency mc WHERE mc.id = {m}) = 'USD' THEN 1.0
         ELSE COALESCE((
                 SELECT r.rate FROM res_currency_rate r
                 WHERE r.currency_id = usd.id

@@ -18,6 +18,8 @@
                             <field name="promin_obl_cta_dc_ganancia_id"/>
                             <field name="promin_obl_cta_dc_perdida_id"/>
                             <field name="promin_obl_dias_alerta"/>
+                            <field name="promin_obl_dias_alerta_carta"/>
+                            <field name="promin_obl_responsable_id"/>
                         </group>
                     </group>
                 </page>

@@ -9,6 +9,9 @@
             <xpath expr="//field[@name='delivery_status']" position="after">
                 <field name="promin_lugar_entrega" placeholder="Ej.: Almacén del cliente, Trujillo"/>
             </xpath>
+            <xpath expr="//field[@name='validity_date']" position="after">
+                <field name="promin_sin_precios" readonly="state not in ('draft', 'sent')"/>
+            </xpath>
             <xpath expr="//page[@name='other_information']" position="inside">
                 <group name="promin_cotizacion" string="Cotización PROMIN (se imprime en el reporte)">
                     <field name="promin_tolerancia"/>

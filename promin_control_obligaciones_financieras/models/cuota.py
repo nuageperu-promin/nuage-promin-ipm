@@ -12,7 +12,7 @@ class ObligacionCuota(models.Model):
                                     ondelete='cascade', index=True)
     company_id = fields.Many2one(related='obligacion_id.company_id', store=True, string='Compañía')
     banco_id = fields.Many2one(related='obligacion_id.banco_id', store=True, string='Banco / entidad')
-    tipo = fields.Selection(related='obligacion_id.tipo', store=True, string='Tipo')
+    tipo = fields.Selection(related='obligacion_id.tipo', store=True, string='Producto')
     currency_id = fields.Many2one(related='obligacion_id.currency_id', store=True, string='Moneda')
     obligacion_state = fields.Selection(related='obligacion_id.state', store=True, string='Estado de la obligación')
     numero = fields.Integer(string='N°')

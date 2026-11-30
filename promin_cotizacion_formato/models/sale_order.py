@@ -2,7 +2,8 @@
 import base64
 from collections import OrderedDict
 
-from odoo import fields, models
+from odoo import _, fields, models
+from odoo.exceptions import UserError
 from odoo.tools import file_open
 
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
@@ -37,9 +38,22 @@ class SaleOrder(models.Model):
         'Términos de venta (enlace)',
         default='https://www.proveedoresmineros.com/terminos-y-condiciones/',
         help='Se imprime en «Condiciones de venta» del reporte Cotización PROMIN.')
+    promin_sin_precios = fields.Boolean(
+        'Cotización sin precios', copy=True,
+        help='Imprime el reporte Cotización PROMIN sin precios unitarios, importes ni totales '
+             '(para mostrar los productos al cliente antes de fijar el precio). '
+             'Mientras esté marcado no se puede confirmar el pedido.')
     promin_importante = fields.Text(
         'Importante', default=IMPORTANTE_DEFECTO,
         help='Bloque «IMPORTANTE» del reporte Cotización PROMIN. Una viñeta por línea.')
+
+    def action_confirm(self):
+        if self.filtered('promin_sin_precios'):
+            raise UserError(_(
+                'La cotización %s está marcada como «Cotización sin precios». '
+                'Desmarque esa opción y revise los precios antes de confirmar el pedido.',
+                ', '.join(self.filtered('promin_sin_precios').mapped('name'))))
+        return super().action_confirm()
 
     # ---- Datos para el reporte Cotización PROMIN -------------------------------------------
 

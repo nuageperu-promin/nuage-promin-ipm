@@ -24,5 +24,12 @@ class ResCompany(models.Model):
     promin_obl_cta_dc_perdida_id = fields.Many2one(
         'account.account', string='Cuenta de pérdida por diferencia de cambio')
     promin_obl_dias_alerta = fields.Integer(
-        string='Días de anticipación de la alerta', default=7,
-        help='Se crea una actividad para el responsable cuando faltan estos días (o menos) para el vencimiento.')
+        string='Días de aviso: cuotas', default=4,
+        help='Se crea una actividad para el responsable cuando faltan estos días (o menos) para el vencimiento de una cuota.')
+    promin_obl_dias_alerta_carta = fields.Integer(
+        string='Días de aviso: cartas fianza', default=20,
+        help='Se crea una actividad para el responsable cuando faltan estos días (o menos) para el vencimiento de una carta fianza.')
+    promin_obl_responsable_id = fields.Many2one(
+        'res.users', string='Responsable de alertas por defecto',
+        help='Usuario que recibe los avisos de vencimiento. Se propone al crear una obligación nueva '
+             'y es quien recibe el aviso si la obligación no tiene responsable.')

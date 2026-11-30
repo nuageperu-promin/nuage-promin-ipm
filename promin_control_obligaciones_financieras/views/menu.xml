@@ -18,6 +18,10 @@
     <menuitem id="menu_obligaciones_reportes" name="Reportes" parent="menu_obligaciones_root" sequence="20"/>
     <menuitem id="menu_obligaciones_rep_saldo" name="Saldo por banco" parent="menu_obligaciones_reportes"
               action="action_obligacion_saldo_banco" sequence="10"/>
+    <menuitem id="menu_obligaciones_rep_saldo_linea" name="Saldo por banco, línea y sub producto"
+              parent="menu_obligaciones_reportes" action="action_obligacion_saldo_linea" sequence="12"/>
+    <menuitem id="menu_obligaciones_rep_disponible" name="Disponible por línea y sub producto"
+              parent="menu_obligaciones_reportes" action="action_linea_sub_disponible" sequence="14"/>
     <menuitem id="menu_obligaciones_rep_vencimientos" name="Vencimientos por mes"
               parent="menu_obligaciones_reportes" action="action_cuota_vencimientos" sequence="20"/>
     <menuitem id="menu_obligaciones_rep_intereses" name="Intereses y comisiones"

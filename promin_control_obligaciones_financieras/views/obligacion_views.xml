@@ -8,6 +8,7 @@
                 <field name="name"/>
                 <field name="banco_id"/>
                 <field name="tipo"/>
+                <field name="sub_producto_id" optional="show"/>
                 <field name="nro_operacion"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="monto" sum="Total"/>
@@ -53,6 +54,8 @@
                     <button name="action_anular" string="Anular" type="object"
                             invisible="state not in ('borrador', 'aprobado')"
                             groups="promin_control_obligaciones_financieras.group_obl_finanzas"/>
+                    <button name="action_exportar_xlsx" string="Exportar a Excel" type="object"
+                            icon="fa-file-excel-o"/>
                     <field name="state" widget="statusbar" statusbar_visible="borrador,aprobado,vigente,cancelado"/>
                 </header>
                 <sheet>
@@ -73,6 +76,8 @@
                             <field name="finalidad"/>
                             <field name="garantia"/>
                             <field name="linea_id" domain="[('banco_id', '=', banco_id)]"/>
+                            <field name="sub_producto_id" domain="[('linea_id', '=', linea_id)]"
+                                   readonly="state not in ('borrador', 'aprobado')"/>
                         </group>
                         <group string="Importes y plazos">
                             <field name="currency_id" readonly="state != 'borrador'"/>
@@ -157,6 +162,7 @@
                 <field name="nro_operacion"/>
                 <field name="banco_id"/>
                 <field name="finalidad"/>
+                <field name="sub_producto_id"/>
                 <filter name="vigentes" string="Vigentes" domain="[('state', '=', 'vigente')]"/>
                 <filter name="borrador" string="Borrador / aprobadas" domain="[('state', 'in', ('borrador', 'aprobado'))]"/>
                 <filter name="cancelados" string="Canceladas" domain="[('state', '=', 'cancelado')]"/>
@@ -165,7 +171,8 @@
                 <filter name="f_fianza" string="Cartas fianza" domain="[('tipo', '=', 'carta_fianza')]"/>
                 <filter name="f_usd" string="En moneda extranjera" domain="[('currency_id.name', '!=', 'PEN')]"/>
                 <filter name="g_banco" string="Banco" context="{'group_by': 'banco_id'}"/>
-                <filter name="g_tipo" string="Tipo" context="{'group_by': 'tipo'}"/>
+                <filter name="g_tipo" string="Producto" context="{'group_by': 'tipo'}"/>
+                <filter name="g_sub" string="Sub producto" context="{'group_by': 'sub_producto_id'}"/>
                 <filter name="g_estado" string="Estado" context="{'group_by': 'state'}"/>
                 <filter name="g_moneda" string="Moneda" context="{'group_by': 'currency_id'}"/>
                 <filter name="g_linea" string="Línea de crédito" context="{'group_by': 'linea_id'}"/>
@@ -209,5 +216,29 @@
         <field name="res_model">promin.obligacion</field>
         <field name="view_mode">pivot,graph,list</field>
         <field name="domain">[('state', '=', 'vigente')]</field>
+    </record>
+
+    <record id="view_obligacion_pivot_linea" model="ir.ui.view">
+        <field name="name">promin.obligacion.pivot.linea</field>
+        <field name="model">promin.obligacion</field>
+        <field name="arch" type="xml">
+            <pivot string="Saldo por banco, línea y sub producto">
+                <field name="banco_id" type="row"/>
+                <field name="linea_id" type="row"/>
+                <field name="sub_producto_id" type="row"/>
+                <field name="currency_id" type="col"/>
+                <field name="saldo_capital" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_obligacion_saldo_linea" model="ir.actions.act_window">
+        <field name="name">Saldo por banco, línea y sub producto</field>
+        <field name="res_model">promin.obligacion</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="domain">[('state', '=', 'vigente')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_obligacion_pivot_linea')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_obligacion_list')})]"/>
     </record>
 </odoo>

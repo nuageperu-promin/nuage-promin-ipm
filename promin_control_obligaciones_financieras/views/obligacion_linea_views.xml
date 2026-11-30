@@ -7,6 +7,7 @@
             <list>
                 <field name="banco_id"/>
                 <field name="name"/>
+                <field name="sub_ids" widget="many2many_tags" optional="show"/>
                 <field name="grupo_multiple"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="monto_aprobado"/>
@@ -47,12 +48,26 @@
                         </group>
                     </group>
                     <notebook>
+                        <page string="Sub productos">
+                            <field name="sub_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="monto_maximo"/>
+                                    <field name="utilizado"/>
+                                    <field name="disponible"/>
+                                    <field name="plazo_dias"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Obligaciones">
                             <field name="obligacion_ids" readonly="True">
                                 <list>
                                     <field name="name"/>
                                     <field name="nro_operacion"/>
                                     <field name="tipo"/>
+                                    <field name="sub_producto_id"/>
                                     <field name="currency_id" column_invisible="True"/>
                                     <field name="monto"/>
                                     <field name="saldo_capital"/>
@@ -86,5 +101,43 @@
         <field name="res_model">promin.obligacion.linea</field>
         <field name="view_mode">list,form</field>
         <field name="context">{'search_default_g_banco': 1}</field>
+    </record>
+
+    <record id="view_linea_sub_list" model="ir.ui.view">
+        <field name="name">promin.obligacion.linea.sub.list</field>
+        <field name="model">promin.obligacion.linea.sub</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="banco_id"/>
+                <field name="linea_id"/>
+                <field name="name"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="monto_maximo"/>
+                <field name="utilizado"/>
+                <field name="disponible"/>
+                <field name="plazo_dias"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_linea_sub_search" model="ir.ui.view">
+        <field name="name">promin.obligacion.linea.sub.search</field>
+        <field name="model">promin.obligacion.linea.sub</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="linea_id"/>
+                <field name="banco_id"/>
+                <filter name="g_banco" string="Banco" context="{'group_by': 'banco_id'}"/>
+                <filter name="g_linea" string="Línea de crédito" context="{'group_by': 'linea_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_linea_sub_disponible" model="ir.actions.act_window">
+        <field name="name">Disponible por línea y sub producto</field>
+        <field name="res_model">promin.obligacion.linea.sub</field>
+        <field name="view_mode">list</field>
+        <field name="context">{}</field>
     </record>
 </odoo>

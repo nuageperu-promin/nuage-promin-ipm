@@ -12,3 +12,6 @@ access_linea_finanzas,promin.obligacion.linea finanzas,model_promin_obligacion_l
 access_obl_pago_wizard,promin.obligacion.pago.wizard,model_promin_obligacion_pago_wizard,base.group_user,1,1,1,1
 access_obl_importar_wizard,promin.obligacion.importar.wizard,model_promin_obligacion_importar_wizard,base.group_user,1,1,1,1
 access_obl_ajuste_dc_wizard,promin.obligacion.ajuste.dc.wizard,model_promin_obligacion_ajuste_dc_wizard,base.group_user,1,1,1,1
+access_linea_sub_consulta,promin.obligacion.linea.sub consulta,model_promin_obligacion_linea_sub,group_obl_consulta,1,0,0,0
+access_linea_sub_tesoreria,promin.obligacion.linea.sub tesoreria,model_promin_obligacion_linea_sub,group_obl_tesoreria,1,1,1,0
+access_linea_sub_finanzas,promin.obligacion.linea.sub finanzas,model_promin_obligacion_linea_sub,group_obl_finanzas,1,1,1,1

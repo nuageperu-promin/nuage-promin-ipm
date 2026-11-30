@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="purchase.purchase_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='partner_id']" position="after">
-                <field name="nuage_tipo_oc" readonly="id"/>
+                <field name="nuage_tipo_oc" readonly="id" required="1" options="{'no_create': True, 'no_open': True}"/>
             </xpath>
         </field>
     </record>
@@ -42,16 +42,6 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="nuage_tipo_oc"/>
-            </xpath>
-            <xpath expr="//filter[@name='starred']" position="after">
-                <separator/>
-                <filter string="PMA - Activo" name="nuage_tipo_pma" domain="[('nuage_tipo_oc', '=', 'pma')]"/>
-                <filter string="PMC - Consumibles" name="nuage_tipo_pmc" domain="[('nuage_tipo_oc', '=', 'pmc')]"/>
-                <filter string="PMI - Importación" name="nuage_tipo_pmi" domain="[('nuage_tipo_oc', '=', 'pmi')]"/>
-                <filter string="PML - Local" name="nuage_tipo_pml" domain="[('nuage_tipo_oc', '=', 'pml')]"/>
-                <filter string="PMS - Stock" name="nuage_tipo_pms" domain="[('nuage_tipo_oc', '=', 'pms')]"/>
-                <filter string="PMT - Tableros" name="nuage_tipo_pmt" domain="[('nuage_tipo_oc', '=', 'pmt')]"/>
-                <filter string="SRV - Servicios" name="nuage_tipo_srv" domain="[('nuage_tipo_oc', '=', 'srv')]"/>
             </xpath>
             <xpath expr="//filter[@name='representative']" position="after">
                 <filter string="Tipo de OC" name="group_nuage_tipo_oc" context="{'group_by': 'nuage_tipo_oc'}"/>

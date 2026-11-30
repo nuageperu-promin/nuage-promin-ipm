@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_ficha_tecnica_list" model="ir.ui.view">
+        <field name="name">promin.ficha.tecnica.list</field>
+        <field name="model">promin.ficha.tecnica</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="idioma"/>
+                <field name="archivo_nombre"/>
+                <field name="producto_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_ficha_tecnica_form" model="ir.ui.view">
+        <field name="name">promin.ficha.tecnica.form</field>
+        <field name="model">promin.ficha.tecnica</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="idioma"/>
+                        </group>
+                        <group>
+                            <field name="archivo" filename="archivo_nombre"/>
+                            <field name="archivo_nombre" invisible="1"/>
+                            <field name="producto_count"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Productos que usan esta ficha">
+                        <field name="producto_ids" nolabel="1" colspan="2">
+                            <list>
+                                <field name="default_code"/>
+                                <field name="name"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="promin_ficha_tecnica_search" model="ir.ui.view">
+        <field name="name">promin.ficha.tecnica.search</field>
+        <field name="model">promin.ficha.tecnica</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="es" string="Español" domain="[('idioma', '=', 'es')]"/>
+                <filter name="en" string="English" domain="[('idioma', '=', 'en')]"/>
+                <filter name="archivado" string="Archivadas" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="promin_ficha_tecnica_action" model="ir.actions.act_window">
+        <field name="name">Fichas técnicas</field>
+        <field name="res_model">promin.ficha.tecnica</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="promin_ficha_tecnica_menu" name="Fichas técnicas"
+              parent="sale.menu_sale_config" action="promin_ficha_tecnica_action" sequence="40"/>
+
+    <record id="promin_product_template_form_ficha" model="ir.ui.view">
+        <field name="name">product.template.form.promin.ficha</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Ficha técnica" name="promin_ficha">
+                    <group>
+                        <group string="Fichas que se enlazan en la cotización">
+                            <field name="promin_ficha_es_id" options="{'no_create_edit': False}"/>
+                            <field name="promin_ficha_en_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
