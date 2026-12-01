@@ -5,8 +5,8 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
-## 2026-11-30 — nuage_pe_oc (19.0.2.1.0)
-- Mejora: el menú Compras → Reportes → "Compras" pasa a llamarse "Análisis de compras" (igual que el título de la vista) y se agrega "Tipo de OC" al análisis (agrupar en tabla dinámica/gráfico y buscar).
+## 2026-11-30 — nuage_pe_oc (19.0.2.1.1)
+- Mejora: el menú Compras → Reportes → "Compras" pasa a llamarse "Análisis de compras" (igual que el título de la vista) y se agrega "Tipo de OC" al análisis (agrupar en tabla dinámica/gráfico y buscar). 2.1.1: corrige error al actualizar (archivo de traducción inválido); el nombre se fija por código en todos los idiomas.
 
 ## 2026-11-23 — promin_portal_empleado (19.0.1.0.0)
 - Nuevo: Portal del Empleado (1.ª entrega). Mis datos (DNI, derechohabientes, estudios, experiencia, CUL) con aprobación de RRHH; Mis documentos (contratos publicados por RRHH y boletas PDF con registro de lectura); accesos al portal desde Empleados.

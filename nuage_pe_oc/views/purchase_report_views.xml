@@ -8,6 +8,8 @@
         <field name="name">Análisis de compras</field>
     </record>
 
+    <function model="purchase.report" name="_nuage_set_report_names"/>
+
     <!-- Tipo de OC: agrupación y búsqueda -->
     <record id="view_purchase_report_search_tipo_oc" model="ir.ui.view">
         <field name="name">purchase.report.search.tipo.oc</field>
