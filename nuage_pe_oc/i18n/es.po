@@ -1,0 +1,7 @@
+# Traducción al español - Órdenes de compra (PROMIN)
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Análisis de compras"
+msgstr "Análisis de compras"

@@ -10,7 +10,7 @@
 * Dos formatos PDF independientes del tipo: Local e Importación.
 * Notas y leyendas fijas editables por compañía.
 """,
-    'version': '19.0.2.0.0',
+    'version': '19.0.2.1.0',
     'author': 'NUAGE PERU SAC',
     'license': 'LGPL-3',
     'category': 'Inventory/Purchase',
@@ -22,6 +22,7 @@
         'views/oc_tipo_views.xml',
         'views/res_company_views.xml',
         'views/purchase_order_views.xml',
+        'views/purchase_report_views.xml',
         'report/oc_report.xml',
     ],
     'installable': True,
