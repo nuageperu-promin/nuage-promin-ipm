@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_promin_clasificacion" model="ir.ui.view">
+        <field name="name">product.template.form.promin.clasificacion</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="promin_tipo_inventario"/>
+                <field name="promin_marca_id" options="{'no_create_edit': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_search_promin_clasificacion" model="ir.ui.view">
+        <field name="name">product.template.search.promin.clasificacion</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="promin_tipo_inventario"/>
+                <field name="promin_marca_id"/>
+            </field>
+            <filter name="group_by_categ_id" position="after">
+                <filter string="Tipo de Inventario" name="group_promin_tipo_inventario"
+                        context="{'group_by': 'promin_tipo_inventario'}"/>
+                <filter string="Marca" name="group_promin_marca"
+                        context="{'group_by': 'promin_marca_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="product_template_list_promin_clasificacion" model="ir.ui.view">
+        <field name="name">product.template.list.promin.clasificacion</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="promin_tipo_inventario" optional="show"/>
+                <field name="promin_marca_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>

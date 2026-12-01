@@ -5,6 +5,9 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
+## 2026-11-30 — promin_producto_clasificacion (19.0.1.0.0)
+- Nuevo: campos «Tipo de Inventario» (A–E) y «Marca» en el producto (Información general, bajo Categoría), tabla de Marcas (Ventas → Configuración → Marcas, con 18 marcas de la plantilla de PROMIN), filtros/agrupaciones en productos y columnas de agrupación en Análisis de ventas y Análisis de compras.
+
 ## 2026-11-30 — nuage_pe_oc (19.0.2.1.1)
 - Mejora: el menú Compras → Reportes → "Compras" pasa a llamarse "Análisis de compras" (igual que el título de la vista) y se agrega "Tipo de OC" al análisis (agrupar en tabla dinámica/gráfico y buscar). 2.1.1: corrige error al actualizar (archivo de traducción inválido); el nombre se fija por código en todos los idiomas.
 
