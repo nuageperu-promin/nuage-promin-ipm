@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_promin_clasificacion" model="ir.ui.view">
+        <field name="name">res.partner.form.promin.clasificacion</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <field name="category_id" position="after">
+                <field name="promin_zona_id" options="{'no_create_edit': True}"/>
+                <field name="promin_sector_id" options="{'no_create_edit': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_partner_search_promin_clasificacion" model="ir.ui.view">
+        <field name="name">res.partner.search.promin.clasificacion</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <field name="category_id" position="after">
+                <field name="promin_zona_id"/>
+                <field name="promin_sector_id"/>
+            </field>
+            <filter name="group_country" position="after">
+                <filter string="Zona" name="group_promin_zona" context="{'group_by': 'promin_zona_id'}"/>
+                <filter string="Sector" name="group_promin_sector" context="{'group_by': 'promin_sector_id'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

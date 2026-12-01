@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_zona_user,promin.zona user,model_promin_zona,base.group_user,1,0,0,0
+access_promin_zona_manager,promin.zona ventas,model_promin_zona,sales_team.group_sale_manager,1,1,1,1
+access_promin_sector_user,promin.sector user,model_promin_sector,base.group_user,1,0,0,0
+access_promin_sector_manager,promin.sector ventas,model_promin_sector,sales_team.group_sale_manager,1,1,1,1

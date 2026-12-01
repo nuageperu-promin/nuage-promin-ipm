@@ -5,6 +5,9 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
+## 2026-11-30 — promin_cliente_clasificacion (19.0.1.0.0)
+- Nuevo: campos Zona y Sector en el contacto (bajo Etiquetas); tablas administrables en Ventas → Configuración con los valores de la plantilla de clientes de PROMIN; filtros y agrupaciones en Contactos y, para Zona y Sector, en el Análisis de ventas.
+
 ## 2026-11-30 — promin_producto_clasificacion (19.0.1.0.0)
 - Nuevo: campos «Tipo de Inventario» (A–E) y «Marca» en el producto (Información general, bajo Categoría), tabla de Marcas (Ventas → Configuración → Marcas, con 18 marcas de la plantilla de PROMIN), filtros/agrupaciones en productos y columnas de agrupación en Análisis de ventas y Análisis de compras.
 

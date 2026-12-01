@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_zona_view_list" model="ir.ui.view">
+        <field name="name">promin.zona.list</field>
+        <field name="model">promin.zona</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" default_order="sequence, name">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_zona_action" model="ir.actions.act_window">
+        <field name="name">Zonas</field>
+        <field name="res_model">promin.zona</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="promin_zona_menu" name="Zonas" parent="sale.menu_sale_config" action="promin_zona_action" sequence="50"/>
+
+    <record id="promin_sector_view_list" model="ir.ui.view">
+        <field name="name">promin.sector.list</field>
+        <field name="model">promin.sector</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" default_order="sequence, name">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_sector_action" model="ir.actions.act_window">
+        <field name="name">Sectores</field>
+        <field name="res_model">promin.sector</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="promin_sector_menu" name="Sectores" parent="sale.menu_sale_config" action="promin_sector_action" sequence="60"/>
+
+</odoo>

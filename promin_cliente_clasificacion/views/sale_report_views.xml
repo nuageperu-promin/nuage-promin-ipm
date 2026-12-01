@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_report_search_promin_cliente" model="ir.ui.view">
+        <field name="name">sale.report.search.promin.cliente</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="promin_zona_id"/>
+                <field name="promin_sector_id"/>
+                <group>
+                    <filter string="Zona" name="group_promin_zona" context="{'group_by': 'promin_zona_id'}"/>
+                    <filter string="Sector" name="group_promin_sector" context="{'group_by': 'promin_sector_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
