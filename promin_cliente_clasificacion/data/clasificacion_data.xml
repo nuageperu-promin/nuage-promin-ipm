@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="zona_centro" model="promin.zona"><field name="name">CENTRO</field><field name="sequence">10</field></record>
+    <record id="zona_sur" model="promin.zona"><field name="name">SUR</field><field name="sequence">20</field></record>
+    <record id="zona_norte" model="promin.zona"><field name="name">NORTE</field><field name="sequence">30</field></record>
+    <record id="zona_marketing" model="promin.zona"><field name="name">MARKETING</field><field name="sequence">40</field></record>
+    <record id="sector_mineria" model="promin.sector"><field name="name">MINERIA</field><field name="sequence">10</field></record>
+    <record id="sector_industria" model="promin.sector"><field name="name">INDUSTRIA</field><field name="sequence">20</field></record>
+</odoo>
