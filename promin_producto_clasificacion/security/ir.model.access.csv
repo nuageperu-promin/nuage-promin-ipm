@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_marca_user,promin.marca user,model_promin_marca,base.group_user,1,0,0,0
+access_promin_marca_sale_manager,promin.marca ventas,model_promin_marca,sales_team.group_sale_manager,1,1,1,1
+access_promin_marca_purchase_manager,promin.marca compras,model_promin_marca,purchase.group_purchase_manager,1,1,1,1

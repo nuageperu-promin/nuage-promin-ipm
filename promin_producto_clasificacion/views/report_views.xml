@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_report_search_promin_clasificacion" model="ir.ui.view">
+        <field name="name">sale.report.search.promin.clasificacion</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="promin_tipo_inventario"/>
+                <field name="promin_marca_id"/>
+                <group>
+                    <filter string="Tipo de Inventario" name="group_promin_tipo_inventario"
+                            context="{'group_by': 'promin_tipo_inventario'}"/>
+                    <filter string="Marca" name="group_promin_marca"
+                            context="{'group_by': 'promin_marca_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_report_search_promin_clasificacion" model="ir.ui.view">
+        <field name="name">purchase.report.search.promin.clasificacion</field>
+        <field name="model">purchase.report</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_search"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="promin_tipo_inventario"/>
+                <field name="promin_marca_id"/>
+            </field>
+            <filter name="group_partner_id" position="before">
+                <filter string="Tipo de Inventario" name="group_promin_tipo_inventario"
+                        context="{'group_by': 'promin_tipo_inventario'}"/>
+                <filter string="Marca" name="group_promin_marca"
+                        context="{'group_by': 'promin_marca_id'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

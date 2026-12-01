@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="marca_schneider_electric" model="promin.marca"><field name="name">SCHNEIDER ELECTRIC</field></record>
+    <record id="marca_nacional" model="promin.marca"><field name="name">NACIONAL</field></record>
+    <record id="marca_indeco" model="promin.marca"><field name="name">INDECO</field></record>
+    <record id="marca_abb" model="promin.marca"><field name="name">ABB</field></record>
+    <record id="marca_importado" model="promin.marca"><field name="name">IMPORTADO</field></record>
+    <record id="marca_promin" model="promin.marca"><field name="name">PROMIN</field></record>
+    <record id="marca_degson" model="promin.marca"><field name="name">DEGSON</field></record>
+    <record id="marca_powermax" model="promin.marca"><field name="name">POWERMAX</field></record>
+    <record id="marca_mennekes" model="promin.marca"><field name="name">MENNEKES</field></record>
+    <record id="marca_circutor" model="promin.marca"><field name="name">CIRCUTOR</field></record>
+    <record id="marca_anaconda" model="promin.marca"><field name="name">ANACONDA</field></record>
+    <record id="marca_plymouth" model="promin.marca"><field name="name">PLYMOUTH</field></record>
+    <record id="marca_grace_engineered" model="promin.marca"><field name="name">GRACE ENGINEERED</field></record>
+    <record id="marca_audax" model="promin.marca"><field name="name">AUDAX</field></record>
+    <record id="marca_inplasnu" model="promin.marca"><field name="name">INPLASNU</field></record>
+    <record id="marca_ip_controls" model="promin.marca"><field name="name">IP CONTROLS</field></record>
+    <record id="marca_panduit" model="promin.marca"><field name="name">PANDUIT</field></record>
+    <record id="marca_eesa" model="promin.marca"><field name="name">EESA</field></record>
+</odoo>

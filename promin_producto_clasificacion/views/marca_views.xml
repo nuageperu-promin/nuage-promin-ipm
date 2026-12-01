@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_marca_view_list" model="ir.ui.view">
+        <field name="name">promin.marca.list</field>
+        <field name="model">promin.marca</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="product_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_marca_view_search" model="ir.ui.view">
+        <field name="name">promin.marca.search</field>
+        <field name="model">promin.marca</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Archivadas" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="promin_marca_action" model="ir.actions.act_window">
+        <field name="name">Marcas</field>
+        <field name="res_model">promin.marca</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registre las marcas de sus productos</p>
+        </field>
+    </record>
+
+    <menuitem id="promin_marca_menu" name="Marcas" parent="sale.menu_sale_config"
+              action="promin_marca_action" sequence="40"/>
+</odoo>
