@@ -64,6 +64,31 @@ class SurveyUserInput(models.Model):
             for segmento in SEGMENTOS:
                 entrada['promin_seg_' + segmento] = valores[segmento]
 
+    # --- Cambio de evaluador ---
+    def write(self, vals):
+        if 'promin_evaluador_id' in vals:
+            for entrada in self:
+                if entrada.state == 'done' and entrada.promin_evaluador_id.id != vals['promin_evaluador_id']:
+                    raise UserError(_(
+                        'La evaluación de %s ya fue completada: no se puede cambiar el jefe evaluador. '
+                        'Genere una evaluación nueva indicando el jefe que corresponde.',
+                        entrada.promin_empleado_id.name or entrada.display_name))
+        res = super().write(vals)
+        if 'promin_evaluador_id' in vals:
+            self._promin_sincronizar_evaluador()
+        return res
+
+    def _promin_sincronizar_evaluador(self):
+        """Tras cambiar el jefe evaluador: actualiza el correo de envío y el nombre precargado en la encuesta."""
+        for entrada in self.filtered(lambda e: e.promin_empleado_id and e.state != 'done'):
+            jefe = entrada.promin_evaluador_id
+            correo = jefe.work_email or jefe.user_id.email or False
+            if correo != entrada.email:
+                entrada.sudo().email = correo
+            lineas = entrada.user_input_line_ids.filtered(
+                lambda l: l.question_id.promin_precarga == 'evaluador')
+            lineas.sudo().write({'value_char_box': jefe.name or ''})
+
     # --- Enlace de evaluación ---
     def _promin_url_evaluacion(self):
         self.ensure_one()

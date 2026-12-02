@@ -1,6 +1,6 @@
 {
     'name': 'Evaluaciones PROMIN',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'summary': 'Encuesta de clima laboral y evaluación de desempeño (jefe a subordinado) sobre Encuestas, con resultados por área, evaluado y competencia',
     'author': 'Nuage Peru SAC',
     'license': 'LGPL-3',

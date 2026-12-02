@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_contratos" model="ir.ui.view">
+        <field name="name">hr.employee.form.promin.contratos</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Contratos" name="promin_contratos" groups="hr.group_hr_user">
+                    <group>
+                        <group>
+                            <field name="promin_contrato_vigente_id"/>
+                            <field name="promin_contrato_vence"/>
+                            <field name="promin_contrato_remuneracion"/>
+                        </group>
+                    </group>
+                    <field name="promin_contrato_ids" context="{'default_employee_id': id}">
+                        <list>
+                            <field name="tipo"/>
+                            <field name="modalidad"/>
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_fin"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="remuneracion"/>
+                            <field name="bono"/>
+                            <field name="estado" widget="badge" decoration-success="estado == 'vigente'"
+                                   decoration-warning="estado == 'por_vencer'" decoration-danger="estado == 'vencido'"/>
+                            <field name="publicado"/>
+                        </list>
+                    </field>
+                    <separator string="Bonos"/>
+                    <group>
+                        <group>
+                            <field name="promin_bono_encargatura"/>
+                            <field name="promin_bono_encargatura_fin"/>
+                        </group>
+                        <group>
+                            <field name="promin_bono_no_remunerativo"/>
+                            <field name="promin_bono_objetivos"/>
+                        </group>
+                    </group>
+                    <field name="promin_bono_ids" context="{'default_employee_id': id}">
+                        <list>
+                            <field name="tipo_id"/>
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_fin"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="monto"/>
+                            <field name="estado" widget="badge" decoration-success="estado == 'vigente'"
+                                   decoration-danger="estado == 'vencido'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

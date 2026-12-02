@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_promin_rrhh_contratos_root" name="Contratos"
+              parent="promin_portal_empleado.menu_promin_portal_root" sequence="15"/>
+    <menuitem id="menu_promin_rrhh_contratos" name="Historial de contratos"
+              parent="menu_promin_rrhh_contratos_root" sequence="10" action="action_promin_rrhh_contrato"/>
+    <menuitem id="menu_promin_rrhh_contratos_por_vencer" name="Contratos por vencer"
+              parent="menu_promin_rrhh_contratos_root" sequence="20" action="action_promin_rrhh_contrato_por_vencer"/>
+    <!-- «Contratos y documentos» es del módulo del portal: se mueve bajo Contratos -->
+    <record id="promin_portal_empleado.menu_promin_portal_documentos" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_promin_rrhh_contratos_root"/>
+        <field name="sequence">30</field>
+    </record>
+    <menuitem id="menu_promin_rrhh_bonos" name="Bonos"
+              parent="promin_portal_empleado.menu_promin_portal_root" sequence="17"
+              action="action_promin_rrhh_bono"/>
+    <menuitem id="menu_promin_rrhh_config" name="Configuración"
+              parent="promin_portal_empleado.menu_promin_portal_root" sequence="90"
+              groups="hr.group_hr_user"/>
+    <!-- «Accesos al portal» es del módulo del portal: se mueve bajo Configuración -->
+    <record id="promin_portal_empleado.menu_promin_portal_accesos" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_promin_rrhh_config"/>
+        <field name="sequence">10</field>
+    </record>
+    <menuitem id="menu_promin_rrhh_bono_tipo" name="Tipos de bono"
+              parent="menu_promin_rrhh_config" sequence="20" action="action_promin_rrhh_bono_tipo"
+              groups="hr.group_hr_manager"/>
+</odoo>
