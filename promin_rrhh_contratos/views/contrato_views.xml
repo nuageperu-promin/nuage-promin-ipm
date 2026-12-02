@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_rrhh_contrato_list" model="ir.ui.view">
+        <field name="name">promin.rrhh.contrato.list</field>
+        <field name="model">promin.rrhh.contrato</field>
+        <field name="arch" type="xml">
+            <list string="Contratos y adendas" decoration-danger="estado == 'vencido'"
+                  decoration-warning="estado == 'por_vencer'" decoration-muted="estado == 'futuro'">
+                <field name="employee_id"/>
+                <field name="tipo"/>
+                <field name="modalidad" optional="show"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_fin"/>
+                <field name="dias_para_vencer" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="remuneracion" optional="show"/>
+                <field name="bono" optional="show"/>
+                <field name="estado" widget="badge" decoration-success="estado == 'vigente'"
+                       decoration-warning="estado == 'por_vencer'" decoration-danger="estado == 'vencido'"/>
+                <field name="responsable_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_rrhh_contrato_form" model="ir.ui.view">
+        <field name="name">promin.rrhh.contrato.form</field>
+        <field name="model">promin.rrhh.contrato</field>
+        <field name="arch" type="xml">
+            <form string="Contrato o adenda">
+                <header>
+                    <button name="action_publicar_portal" type="object" string="Publicar en el portal"
+                            class="btn-primary" invisible="not archivo or publicado"/>
+                    <button name="action_publicar_portal" type="object" string="Actualizar en el portal"
+                            invisible="not publicado"/>
+                    <button name="action_retirar_portal" type="object" string="Retirar del portal"
+                            invisible="not publicado"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Contrato">
+                            <field name="employee_id"/>
+                            <field name="tipo"/>
+                            <field name="contrato_padre_id" invisible="tipo != 'adenda'"/>
+                            <field name="modalidad"/>
+                            <field name="cargo"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Plazo y remuneración">
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_fin"/>
+                            <field name="estado"/>
+                            <field name="dias_para_vencer" invisible="not fecha_fin"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="remuneracion"/>
+                            <field name="bono"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Documento">
+                            <field name="archivo" filename="archivo_nombre"/>
+                            <field name="archivo_nombre" invisible="1"/>
+                            <field name="documento_id" invisible="1"/>
+                            <field name="publicado"/>
+                        </group>
+                        <group string="Alertas">
+                            <field name="responsable_id"/>
+                            <field name="alerta_enviada"/>
+                        </group>
+                    </group>
+                    <field name="notas" placeholder="Observaciones..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="promin_rrhh_contrato_search" model="ir.ui.view">
+        <field name="name">promin.rrhh.contrato.search</field>
+        <field name="model">promin.rrhh.contrato</field>
+        <field name="arch" type="xml">
+            <search string="Contratos y adendas">
+                <field name="employee_id"/>
+                <field name="modalidad"/>
+                <filter string="Vigentes" name="vigentes"
+                        domain="[('fecha_inicio', '&lt;=', context_today().strftime('%Y-%m-%d')), '|', ('fecha_fin', '=', False), ('fecha_fin', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Vencen en 30 días" name="vencen_30"
+                        domain="[('fecha_fin', '&gt;=', context_today().strftime('%Y-%m-%d')), ('fecha_fin', '&lt;=', (context_today() + datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Vencen en 60 días" name="vencen_60"
+                        domain="[('fecha_fin', '&gt;=', context_today().strftime('%Y-%m-%d')), ('fecha_fin', '&lt;=', (context_today() + datetime.timedelta(days=60)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Vencidos" name="vencidos"
+                        domain="[('fecha_fin', '!=', False), ('fecha_fin', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="Contratos" name="f_contrato" domain="[('tipo', '=', 'contrato')]"/>
+                <filter string="Adendas" name="f_adenda" domain="[('tipo', '=', 'adenda')]"/>
+                <group>
+                    <filter string="Empleado" name="g_emp" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Tipo" name="g_tipo" context="{'group_by': 'tipo'}"/>
+                    <filter string="Modalidad" name="g_mod" context="{'group_by': 'modalidad'}"/>
+                    <filter string="Mes de vencimiento" name="g_venc" context="{'group_by': 'fecha_fin:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="promin_rrhh_contrato_pivot" model="ir.ui.view">
+        <field name="name">promin.rrhh.contrato.pivot</field>
+        <field name="model">promin.rrhh.contrato</field>
+        <field name="arch" type="xml">
+            <pivot string="Evolución de remuneraciones">
+                <field name="employee_id" type="row"/>
+                <field name="fecha_inicio" interval="year" type="col"/>
+                <field name="remuneracion" type="measure"/>
+                <field name="bono" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_promin_rrhh_contrato" model="ir.actions.act_window">
+        <field name="name">Historial de contratos</field>
+        <field name="res_model">promin.rrhh.contrato</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="search_view_id" ref="promin_rrhh_contrato_search"/>
+        <field name="context">{'search_default_vigentes': 1}</field>
+    </record>
+
+    <record id="action_promin_rrhh_contrato_por_vencer" model="ir.actions.act_window">
+        <field name="name">Contratos por vencer</field>
+        <field name="res_model">promin.rrhh.contrato</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="promin_rrhh_contrato_search"/>
+        <field name="context">{'search_default_vencen_60': 1}</field>
+    </record>
+</odoo>

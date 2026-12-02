@@ -5,6 +5,16 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
+
+
+## 2026-12-02 — promin_rrhh_encuestas (19.0.1.1.0)
+- **Motivo:** RRHH de PROMIN (Alicia Quispe, 26/11) pidió poder cambiar al jefe que evalúa al colaborador, porque hay cambios de área o de jefatura de un año a otro y debe calificar el jefe anterior.
+- **Acción:** el asistente «Generar evaluaciones» tiene el campo opcional «Jefe evaluador», que reemplaza al Responsable de la ficha para los empleados elegidos. En una evaluación pendiente el jefe evaluador es editable (actualiza el correo de envío y el nombre precargado en la encuesta); una evaluación completada no admite el cambio. Sin cambios de datos: basta actualizar el módulo.
+
+## 2026-12-01 — promin_rrhh_contratos (19.0.1.2.0)
+- **Motivo:** RRHH de PROMIN (Alicia Quispe, 26/11) pidió trazabilidad de renovaciones de contrato y de remuneraciones en campos independientes, y guardar el historial de contratos en el Portal del Empleado.
+- **Acción:** módulo nuevo. Cada contrato o adenda es un registro con tipo, modalidad, inicio, vencimiento, remuneración, bono y PDF; pestaña «Contratos» en el empleado; alertas de vencimiento (30 días por defecto, parámetro por compañía, responsable por defecto); publicación en el Portal con un clic; reportes de vigentes, por vencer y evolución de remuneraciones. Bonos del maestro de personal: encargatura (con vigencia y aviso de vencimiento), no remunerativo y por objetivos comerciales (anual), con los vigentes en la ficha del empleado. Los tipos de bono son una tabla administrable (Portal PROMIN > Configuración > Tipos de bono) y el menú se agrupa en «Contratos» (Historial, Por vencer, Contratos y documentos) y «Configuración» (Accesos al portal, Tipos de bono). Instalación: Aplicaciones > Actualizar lista de aplicaciones > Instalar «PROMIN - Historial de contratos».
+
 ## 2026-11-30 — promin_cliente_clasificacion (19.0.1.0.0)
 - Nuevo: campos Zona y Sector en el contacto (bajo Etiquetas); tablas administrables en Ventas → Configuración con los valores de la plantilla de clientes de PROMIN; filtros y agrupaciones en Contactos y, para Zona y Sector, en el Análisis de ventas.
 

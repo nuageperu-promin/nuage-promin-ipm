@@ -14,6 +14,10 @@ class EvaluacionWizard(models.TransientModel):
     employee_ids = fields.Many2many(
         'hr.employee', string='Empleados a evaluar',
         help='Vacío = todos los empleados activos (de las áreas elegidas, si se indican) que tengan jefe.')
+    evaluador_id = fields.Many2one(
+        'hr.employee', 'Jefe evaluador (opcional)',
+        help='Si se indica, todos los empleados elegidos serán evaluados por este jefe en lugar de su Responsable '
+             'actual. Úselo cuando hubo cambios de área o de jefatura y califica el jefe anterior.')
     enviar_correo = fields.Boolean('Enviar enlace por correo al jefe', default=True)
     state = fields.Selection([('config', 'Configuración'), ('done', 'Resultado')], default='config')
     resultado = fields.Text('Resultado', readonly=True)
@@ -33,7 +37,7 @@ class EvaluacionWizard(models.TransientModel):
         creadas = UserInput
         existentes, sin_jefe = [], []
         for emp in empleados:
-            jefe = emp.parent_id
+            jefe = self.evaluador_id or emp.parent_id
             if not jefe or jefe == emp:
                 sin_jefe.append(emp.name)
                 continue

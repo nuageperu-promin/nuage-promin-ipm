@@ -67,7 +67,7 @@
                             <field name="survey_id"/>
                             <field name="promin_empleado_id"/>
                             <field name="promin_departamento_id"/>
-                            <field name="promin_evaluador_id"/>
+                            <field name="promin_evaluador_id" readonly="state == 'done'" options="{'no_create': True}"/>
                             <field name="email"/>
                         </group>
                         <group>

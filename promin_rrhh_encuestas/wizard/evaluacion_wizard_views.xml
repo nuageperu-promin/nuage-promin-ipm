@@ -9,6 +9,7 @@
                 <group invisible="state != 'config'">
                     <group>
                         <field name="survey_id" options="{'no_create': True}"/>
+                        <field name="evaluador_id" options="{'no_create': True}"/>
                         <field name="enviar_correo"/>
                     </group>
                     <group>
@@ -18,7 +19,8 @@
                 </group>
                 <div class="text-muted" invisible="state != 'config'">
                     Se crea una evaluación por empleado, dirigida a su jefe (campo «Responsable» de la ficha del
-                    empleado). Las evaluaciones ya generadas para ese par evaluado-jefe no se duplican.
+                    empleado). Si indica un «Jefe evaluador», evaluará a todos los empleados elegidos (útil cuando califica el
+                    jefe anterior). Las evaluaciones ya generadas para ese par evaluado-jefe no se duplican.
                 </div>
                 <group invisible="state != 'done'">
                     <field name="resultado" nolabel="1" colspan="2"/>
