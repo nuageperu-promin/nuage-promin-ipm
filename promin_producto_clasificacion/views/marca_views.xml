@@ -31,6 +31,6 @@
         </field>
     </record>
 
-    <menuitem id="promin_marca_menu" name="Marcas" parent="sale.menu_sale_config"
-              action="promin_marca_action" sequence="40"/>
+    <menuitem id="promin_marca_menu" name="Marcas" parent="stock.menu_product_in_config_stock"
+              action="promin_marca_action" sequence="40" groups="stock.group_stock_manager,sales_team.group_sale_manager,purchase.group_purchase_manager"/>
 </odoo>

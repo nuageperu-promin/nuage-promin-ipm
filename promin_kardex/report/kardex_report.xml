@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_kardex" model="ir.actions.report">
+        <field name="name">Kardex por producto</field>
+        <field name="model">promin.kardex.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">promin_kardex.report_kardex_document</field>
+        <field name="report_file">promin_kardex.report_kardex_document</field>
+        <field name="print_report_name">'Kardex - %s' % object.product_id.display_name</field>
+    </record>
+
+    <template id="report_kardex_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.internal_layout">
+                    <t t-set="d" t-value="o._get_data()"/>
+                    <div class="page">
+                        <h3 class="text-center">KARDEX POR PRODUCTO</h3>
+                        <p class="text-center">
+                            <t t-if="o.warehouse_id"><strong t-esc="o.warehouse_id.name"/><br/></t>
+                            Desde <span t-field="o.date_from"/> hasta <span t-field="o.date_to"/><br/>
+                            <strong t-esc="o.product_id.display_name"/>
+                        </p>
+                        <table class="table table-sm" style="font-size: 11px;">
+                            <thead>
+                                <tr>
+                                    <th>N° Guía</th>
+                                    <th>Fecha</th>
+                                    <th>Tipo de movimiento</th>
+                                    <th>Cliente / Proveedor</th>
+                                    <th>Referencia</th>
+                                    <th>Lote</th>
+                                    <th class="text-end">Ingresos</th>
+                                    <th class="text-end">Salidas</th>
+                                    <th class="text-end">Stock actual</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="8"><strong>STOCK ANTERIOR</strong></td>
+                                    <td class="text-end"><strong t-esc="'%.2f' % d['saldo_inicial']"/></td>
+                                </tr>
+                                <tr t-foreach="d['lineas']" t-as="l">
+                                    <td t-esc="l['documento']"/>
+                                    <td t-esc="l['fecha'].strftime('%d/%m/%y')"/>
+                                    <td t-esc="l['tipo']"/>
+                                    <td t-esc="l['tercero']"/>
+                                    <td t-esc="l['referencia']"/>
+                                    <td t-esc="l['lote']"/>
+                                    <td class="text-end" t-esc="'%.2f' % l['ingresos']"/>
+                                    <td class="text-end" t-esc="'%.2f' % l['salidas']"/>
+                                    <td class="text-end" t-esc="'%.2f' % l['saldo']"/>
+                                </tr>
+                                <tr>
+                                    <td colspan="6"><strong>TOTAL PRODUCTO</strong></td>
+                                    <td class="text-end"><strong t-esc="'%.2f' % d['total_ingresos']"/></td>
+                                    <td class="text-end"><strong t-esc="'%.2f' % d['total_salidas']"/></td>
+                                    <td class="text-end"><strong t-esc="'%.2f' % d['saldo_final']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

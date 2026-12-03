@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tablero_matriz_search" model="ir.ui.view">
+        <field name="name">view_tablero_matriz_search</field>
+        <field name="model">promin.tablero.matriz</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="oc_cliente"/>
+                <field name="partner_id"/>
+                <field name="vendedor_id"/>
+                <field name="product_id"/>
+                <field name="codigo"/>
+                <field name="linea_id"/>
+                <field name="marca_id"/>
+                <field name="zona_id"/>
+                <filter name="sin_relacionadas" string="Sin empresas relacionadas" domain="[('es_relacionada', '=', False)]"/>
+                <filter name="solo_relacionadas" string="Solo empresas relacionadas" domain="[('es_relacionada', '=', True)]"/>
+                <separator/>
+                <filter name="pendientes" string="Entrega pendiente" domain="[('estado_entrega', '=', 'pendiente')]"/>
+                <filter name="terminados" string="Entregados" domain="[('estado_entrega', '=', 'terminado')]"/>
+                <separator/>
+                <filter name="nacional" string="Nacional" domain="[('tipo', '=', 'nacional')]"/>
+                <filter name="exterior" string="Exterior" domain="[('tipo', '=', 'exterior')]"/>
+                <separator/>
+                <filter name="t50k" string="Pedidos de 50K o más" domain="[('tramo', '=', '50k')]"/>
+                <filter name="t20k" string="Pedidos de 20K a 50K" domain="[('tramo', '=', '20k')]"/>
+                <separator/>
+                <filter name="g_periodo" string="Periodo" context="{'group_by': 'periodo'}"/>
+                <filter name="g_cliente" string="Cliente" context="{'group_by': 'partner_id'}"/>
+                <filter name="g_vendedor" string="Vendedor" context="{'group_by': 'vendedor_id'}"/>
+                <filter name="g_zona" string="Zona" context="{'group_by': 'zona_id'}"/>
+                <filter name="g_sector" string="Sector" context="{'group_by': 'sector'}"/>
+                <filter name="g_tipo" string="Tipo (nacional / exterior)" context="{'group_by': 'tipo'}"/>
+                <filter name="g_linea" string="Línea" context="{'group_by': 'linea_id'}"/>
+                <filter name="g_marca" string="Marca" context="{'group_by': 'marca_id'}"/>
+                <filter name="g_abc" string="ABC" context="{'group_by': 'tipo_inventario'}"/>
+                <filter name="g_estado" string="Estado de entrega" context="{'group_by': 'estado_entrega'}"/>
+                <filter name="g_integrador" string="Integrador" context="{'group_by': 'integrador'}"/>
+                <filter name="g_tramo" string="Tramo (PPV 20K &amp; 50K)" context="{'group_by': 'tramo'}"/>
+                <filter name="g_pedido" string="Pedido" context="{'group_by': 'order_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_tablero_matriz_list" model="ir.ui.view">
+        <field name="name">view_tablero_matriz_list</field>
+        <field name="model">promin.tablero.matriz</field>
+        <field name="arch" type="xml">
+            <list string="Matriz consolidada (US$)" create="0" edit="0" delete="0">
+                <field name="periodo"/>
+                <field name="order_id"/>
+                <field name="oc_cliente" optional="show"/>
+                <field name="fecha"/>
+                <field name="moneda_id" optional="hide"/>
+                <field name="tipo" optional="show"/>
+                <field name="partner_id"/>
+                <field name="vendedor_id" optional="show"/>
+                <field name="pais_id" optional="hide"/>
+                <field name="zona_id" optional="show"/>
+                <field name="sector" optional="show"/>
+                <field name="linea_id" optional="show"/>
+                <field name="marca_id" optional="show"/>
+                <field name="tipo_inventario" optional="show"/>
+                <field name="codigo" optional="show"/>
+                <field name="descripcion" optional="show"/>
+                <field name="cantidad" optional="show"/>
+                <field name="precio" optional="show"/>
+                <field name="ext_usd" sum="Total" optional="show"/>
+                <field name="nac_usd" sum="Total" optional="show"/>
+                <field name="total_usd" sum="Total"/>
+                <field name="total_pedido_usd" optional="hide"/>
+                <field name="cantidad_pendiente" optional="show"/>
+                <field name="pendiente_entrega_usd" sum="Total" optional="show"/>
+                <field name="pendiente_facturar_usd" sum="Total" optional="hide"/>
+                <field name="estado_entrega" optional="show"/>
+                <field name="fecha_entrega" optional="show"/>
+                <field name="fecha_guia" optional="show"/>
+                <field name="nro_guia" optional="show"/>
+                <field name="integrador" optional="hide"/>
+                <field name="costo_usd" sum="Total" optional="show"/>
+                <field name="utilidad_usd" sum="Total" optional="show"/>
+                <field name="margen_pct" optional="show"/>
+                <field name="tramo" optional="hide"/>
+                <button name="action_abrir_documento" type="object" icon="fa-external-link" title="Abrir pedido"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tablero_matriz_pivot" model="ir.ui.view">
+        <field name="name">view_tablero_matriz_pivot</field>
+        <field name="model">promin.tablero.matriz</field>
+        <field name="arch" type="xml">
+            <pivot string="Matriz consolidada (US$)">
+                <field name="vendedor_id" type="row"/>
+                <field name="periodo" type="col"/>
+                <field name="total_usd" type="measure"/>
+                <field name="utilidad_usd" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_tablero_matriz" model="ir.actions.act_window">
+        <field name="name">Matriz consolidada</field>
+        <field name="res_model">promin.tablero.matriz</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="search_view_id" ref="view_tablero_matriz_search"/>
+        <field name="context">{'search_default_sin_relacionadas': 1}</field>
+    </record>
+    <record id="action_tablero_matriz_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field><field name="view_mode">list</field>
+        <field name="view_id" ref="view_tablero_matriz_list"/><field name="act_window_id" ref="action_tablero_matriz"/>
+    </record>
+    <record id="action_tablero_matriz_pivot" model="ir.actions.act_window.view">
+        <field name="sequence">2</field><field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_tablero_matriz_pivot"/><field name="act_window_id" ref="action_tablero_matriz"/>
+    </record>
+</odoo>

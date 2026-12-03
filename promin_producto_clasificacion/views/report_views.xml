@@ -8,11 +8,20 @@
             <xpath expr="//search" position="inside">
                 <field name="promin_tipo_inventario"/>
                 <field name="promin_marca_id"/>
+                <field name="promin_tipo_cable_id"/>
+                <field name="promin_calibre_id"/>
+                <field name="promin_color_id"/>
                 <group>
                     <filter string="Tipo de Inventario" name="group_promin_tipo_inventario"
                             context="{'group_by': 'promin_tipo_inventario'}"/>
                     <filter string="Marca" name="group_promin_marca"
                             context="{'group_by': 'promin_marca_id'}"/>
+                    <filter string="Tipo de cable" name="group_promin_tipo_cable"
+                            context="{'group_by': 'promin_tipo_cable_id'}"/>
+                    <filter string="Calibre" name="group_promin_calibre"
+                            context="{'group_by': 'promin_calibre_id'}"/>
+                    <filter string="Color" name="group_promin_color"
+                            context="{'group_by': 'promin_color_id'}"/>
                 </group>
             </xpath>
         </field>
@@ -26,12 +35,21 @@
             <field name="product_id" position="after">
                 <field name="promin_tipo_inventario"/>
                 <field name="promin_marca_id"/>
+                <field name="promin_tipo_cable_id"/>
+                <field name="promin_calibre_id"/>
+                <field name="promin_color_id"/>
             </field>
             <filter name="group_partner_id" position="before">
                 <filter string="Tipo de Inventario" name="group_promin_tipo_inventario"
                         context="{'group_by': 'promin_tipo_inventario'}"/>
                 <filter string="Marca" name="group_promin_marca"
                         context="{'group_by': 'promin_marca_id'}"/>
+                <filter string="Tipo de cable" name="group_promin_tipo_cable"
+                        context="{'group_by': 'promin_tipo_cable_id'}"/>
+                <filter string="Calibre" name="group_promin_calibre"
+                        context="{'group_by': 'promin_calibre_id'}"/>
+                <filter string="Color" name="group_promin_color"
+                        context="{'group_by': 'promin_color_id'}"/>
             </filter>
         </field>
     </record>

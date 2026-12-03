@@ -7,8 +7,19 @@
         <field name="arch" type="xml">
             <field name="categ_id" position="after">
                 <field name="promin_tipo_inventario"/>
-                <field name="promin_marca_id" options="{'no_create_edit': True}"/>
             </field>
+            <xpath expr="//page[@name='inventory']" position="inside">
+                <group name="promin_otras_caracteristicas" string="OTRAS CARACTERÍSTICAS">
+                    <group>
+                        <field name="promin_marca_id" options="{'no_create_edit': True}"/>
+                        <field name="promin_tipo_cable_id" options="{'no_create_edit': True}"/>
+                    </group>
+                    <group>
+                        <field name="promin_calibre_id" options="{'no_create_edit': True}"/>
+                        <field name="promin_color_id" options="{'no_create_edit': True}"/>
+                    </group>
+                </group>
+            </xpath>
         </field>
     </record>
 
@@ -20,12 +31,21 @@
             <field name="categ_id" position="after">
                 <field name="promin_tipo_inventario"/>
                 <field name="promin_marca_id"/>
+                <field name="promin_tipo_cable_id"/>
+                <field name="promin_calibre_id"/>
+                <field name="promin_color_id"/>
             </field>
             <filter name="group_by_categ_id" position="after">
                 <filter string="Tipo de Inventario" name="group_promin_tipo_inventario"
                         context="{'group_by': 'promin_tipo_inventario'}"/>
                 <filter string="Marca" name="group_promin_marca"
                         context="{'group_by': 'promin_marca_id'}"/>
+                <filter string="Tipo de cable" name="group_promin_tipo_cable"
+                        context="{'group_by': 'promin_tipo_cable_id'}"/>
+                <filter string="Calibre" name="group_promin_calibre"
+                        context="{'group_by': 'promin_calibre_id'}"/>
+                <filter string="Color" name="group_promin_color"
+                        context="{'group_by': 'promin_color_id'}"/>
             </filter>
         </field>
     </record>
@@ -38,6 +58,9 @@
             <field name="categ_id" position="after">
                 <field name="promin_tipo_inventario" optional="show"/>
                 <field name="promin_marca_id" optional="show"/>
+                <field name="promin_tipo_cable_id" optional="hide"/>
+                <field name="promin_calibre_id" optional="hide"/>
+                <field name="promin_color_id" optional="hide"/>
             </field>
         </field>
     </record>

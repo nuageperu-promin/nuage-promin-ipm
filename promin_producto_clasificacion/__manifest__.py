@@ -2,7 +2,7 @@
 # Copyright (c) 2026 NUAGE PERU SAC
 {
     'name': 'PROMIN - Clasificación de productos (Tipo de Inventario y Marca)',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Sales',
     'summary': 'Tipo de Inventario (A-E) y Marca en el producto, con agrupación en análisis de ventas y compras',
     'description': """
@@ -21,6 +21,7 @@ Clasificación de productos PROMIN
         'security/ir.model.access.csv',
         'data/marca_data.xml',
         'views/marca_views.xml',
+        'views/caracteristica_views.xml',
         'views/product_template_views.xml',
         'views/report_views.xml',
     ],

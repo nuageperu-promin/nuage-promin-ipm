@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_abcde" model="ir.ui.view">
+        <field name="name">product.template.form.abcde</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="promin_producto_clasificacion.product_template_form_promin_clasificacion"/>
+        <field name="arch" type="xml">
+            <field name="promin_tipo_inventario" position="after">
+                <field name="promin_abc_excluir"/>
+                <field name="promin_abc_meses" invisible="not promin_abc_fecha"/>
+                <field name="promin_abc_meses_largo" invisible="not promin_abc_fecha"/>
+                <field name="promin_abc_fecha" invisible="not promin_abc_fecha"/>
+            </field>
+        </field>
+    </record>
+</odoo>

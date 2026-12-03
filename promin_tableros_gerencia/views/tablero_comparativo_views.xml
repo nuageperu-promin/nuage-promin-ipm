@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tablero_comparativo_search" model="ir.ui.view">
+        <field name="name">view_tablero_comparativo_search</field>
+        <field name="model">promin.tablero.comparativo</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="valor"/>
+                <field name="anio"/>
+                <filter name="por_linea" string="Por línea" domain="[('dimension', '=', 'Línea')]"/>
+                <filter name="por_sector" string="Por sector" domain="[('dimension', '=', 'Sector')]"/>
+                <separator/>
+                <filter name="g_dimension" string="Análisis por" context="{'group_by': 'dimension'}"/>
+                <filter name="g_anio" string="Año" context="{'group_by': 'anio'}"/>
+                <filter name="g_valor" string="Línea / Sector" context="{'group_by': 'valor'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_tablero_comparativo_list" model="ir.ui.view">
+        <field name="name">view_tablero_comparativo_list</field>
+        <field name="model">promin.tablero.comparativo</field>
+        <field name="arch" type="xml">
+            <list string="Comparativo de pedidos año contra año (US$)" create="0" edit="0" delete="0">
+                <field name="dimension" optional="hide"/>
+                <field name="valor"/>
+                <field name="anio"/>
+                <field name="pedido_usd" sum="Total"/>
+                <field name="pedido_ant_usd" sum="Total" optional="show"/>
+                <field name="crec_usd" sum="Total" optional="show"/>
+                <field name="crec_pct" optional="show"/>
+                <field name="participacion_pct" optional="show"/>
+                <field name="pedido_ant_mismo_usd" sum="Total" optional="show"/>
+                <field name="crec_mismo_usd" sum="Total" optional="show"/>
+                <field name="crec_mismo_pct" optional="show"/>
+                <field name="facturado_usd" sum="Total" optional="show"/>
+                <field name="pct_facturado" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_tablero_comparativo" model="ir.actions.act_window">
+        <field name="name">Comparativo por año</field>
+        <field name="res_model">promin.tablero.comparativo</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_tablero_comparativo_search"/>
+        <field name="context">{'search_default_por_linea': 1, 'search_default_g_anio': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Sin pedidos para comparar</p>
+        </field>
+    </record>
+</odoo>

@@ -15,4 +15,19 @@
         <field name="model_id" ref="model_promin_tablero_compra"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_promin_tablero_inventario_company" model="ir.rule">
+        <field name="name">Tablero inventario: multi-compañía</field>
+        <field name="model_id" ref="model_promin_tablero_inventario"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_promin_tablero_matriz_company" model="ir.rule">
+        <field name="name">Tablero matriz: multi-compañía</field>
+        <field name="model_id" ref="model_promin_tablero_matriz"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_promin_tablero_comparativo_company" model="ir.rule">
+        <field name="name">Tablero comparativo: multi-compañía</field>
+        <field name="model_id" ref="model_promin_tablero_comparativo"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>
