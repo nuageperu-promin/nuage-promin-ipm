@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_tipo_cable_view_list" model="ir.ui.view">
+        <field name="name">promin.tipo.cable.list</field>
+        <field name="model">promin.tipo.cable</field>
+        <field name="arch" type="xml"><list editable="bottom"><field name="name"/></list></field>
+    </record>
+    <record id="promin_tipo_cable_action" model="ir.actions.act_window">
+        <field name="name">Tipos de cable</field>
+        <field name="res_model">promin.tipo.cable</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="promin_tipo_cable_menu" name="Tipos de cable" parent="stock.menu_product_in_config_stock"
+              action="promin_tipo_cable_action" sequence="41"
+              groups="stock.group_stock_manager,sales_team.group_sale_manager,purchase.group_purchase_manager"/>
+
+    <record id="promin_calibre_view_list" model="ir.ui.view">
+        <field name="name">promin.calibre.list</field>
+        <field name="model">promin.calibre</field>
+        <field name="arch" type="xml"><list editable="bottom"><field name="name"/></list></field>
+    </record>
+    <record id="promin_calibre_action" model="ir.actions.act_window">
+        <field name="name">Calibres</field>
+        <field name="res_model">promin.calibre</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="promin_calibre_menu" name="Calibres" parent="stock.menu_product_in_config_stock"
+              action="promin_calibre_action" sequence="42"
+              groups="stock.group_stock_manager,sales_team.group_sale_manager,purchase.group_purchase_manager"/>
+
+    <record id="promin_color_view_list" model="ir.ui.view">
+        <field name="name">promin.color.list</field>
+        <field name="model">promin.color</field>
+        <field name="arch" type="xml"><list editable="bottom"><field name="name"/></list></field>
+    </record>
+    <record id="promin_color_action" model="ir.actions.act_window">
+        <field name="name">Colores</field>
+        <field name="res_model">promin.color</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="promin_color_menu" name="Colores" parent="stock.menu_product_in_config_stock"
+              action="promin_color_action" sequence="43"
+              groups="stock.group_stock_manager,sales_team.group_sale_manager,purchase.group_purchase_manager"/>
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_abcde" model="ir.ui.view">
+        <field name="name">res.company.form.abcde</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="ABCDE (rotación)" name="abcde_rotacion">
+                    <group>
+                        <group string="Ejecución">
+                            <field name="promin_abc_auto"/>
+                            <field name="promin_abc_ventana_abc"/>
+                            <field name="promin_abc_ventana_meses"/>
+                            <field name="promin_abc_movimiento"/>
+                            <button name="action_promin_abc_recalcular" type="object"
+                                    string="Recalcular ahora" class="btn-primary"
+                                    confirm="Se actualizará el Tipo de Inventario de todos los productos almacenables. ¿Continuar?"/>
+                        </group>
+                        <group string="Mínimo de meses con movimiento">
+                            <field name="promin_abc_min_a"/>
+                            <field name="promin_abc_min_b"/>
+                            <field name="promin_abc_min_c"/>
+                            <field name="promin_abc_min_d"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        A, B y C se miden en los últimos 12 meses. D = al menos 1 mes con movimiento en los últimos 18 sin llegar a C.
+                        E = sin movimiento en 18 meses. Un producto creado dentro de la ventana de 18 meses
+                        que aún no tuvo movimiento no se clasifica como E.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

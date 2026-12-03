@@ -2,3 +2,16 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_promin_marca_user,promin.marca user,model_promin_marca,base.group_user,1,0,0,0
 access_promin_marca_sale_manager,promin.marca ventas,model_promin_marca,sales_team.group_sale_manager,1,1,1,1
 access_promin_marca_purchase_manager,promin.marca compras,model_promin_marca,purchase.group_purchase_manager,1,1,1,1
+access_promin_marca_stock_manager,promin.marca inventario,model_promin_marca,stock.group_stock_manager,1,1,1,1
+access_promin_tipo_cable_user,promin.tipo.cable user,model_promin_tipo_cable,base.group_user,1,0,0,0
+access_promin_tipo_cable_inventario,promin.tipo.cable inventario,model_promin_tipo_cable,stock.group_stock_manager,1,1,1,1
+access_promin_tipo_cable_ventas,promin.tipo.cable ventas,model_promin_tipo_cable,sales_team.group_sale_manager,1,1,1,1
+access_promin_tipo_cable_compras,promin.tipo.cable compras,model_promin_tipo_cable,purchase.group_purchase_manager,1,1,1,1
+access_promin_calibre_user,promin.calibre user,model_promin_calibre,base.group_user,1,0,0,0
+access_promin_calibre_inventario,promin.calibre inventario,model_promin_calibre,stock.group_stock_manager,1,1,1,1
+access_promin_calibre_ventas,promin.calibre ventas,model_promin_calibre,sales_team.group_sale_manager,1,1,1,1
+access_promin_calibre_compras,promin.calibre compras,model_promin_calibre,purchase.group_purchase_manager,1,1,1,1
+access_promin_color_user,promin.color user,model_promin_color,base.group_user,1,0,0,0
+access_promin_color_inventario,promin.color inventario,model_promin_color,stock.group_stock_manager,1,1,1,1
+access_promin_color_ventas,promin.color ventas,model_promin_color,sales_team.group_sale_manager,1,1,1,1
+access_promin_color_compras,promin.color compras,model_promin_color,purchase.group_purchase_manager,1,1,1,1

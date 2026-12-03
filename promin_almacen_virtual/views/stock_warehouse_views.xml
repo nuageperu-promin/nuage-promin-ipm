@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_warehouse_promin_virtual" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.promin.virtual</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <field name="code" position="after">
+                <field name="promin_virtual"/>
+                <field name="promin_dias_disponibilidad" invisible="not promin_virtual"/>
+            </field>
+        </field>
+    </record>
+</odoo>

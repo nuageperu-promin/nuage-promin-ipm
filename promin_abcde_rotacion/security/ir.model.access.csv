@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_abcde_corrida_user,promin.abcde.corrida user,model_promin_abcde_corrida,stock.group_stock_user,1,0,0,0
+access_promin_abcde_corrida_manager,promin.abcde.corrida manager,model_promin_abcde_corrida,stock.group_stock_manager,1,1,1,1
+access_promin_abcde_corrida_linea_user,promin.abcde.corrida.linea user,model_promin_abcde_corrida_linea,stock.group_stock_user,1,0,0,0
+access_promin_abcde_corrida_linea_manager,promin.abcde.corrida.linea manager,model_promin_abcde_corrida_linea,stock.group_stock_manager,1,1,1,1

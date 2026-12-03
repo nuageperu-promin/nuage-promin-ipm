@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_stock_almacen_salesman,promin.stock.almacen ventas,model_promin_stock_almacen,sales_team.group_sale_salesman,1,0,0,0
+access_promin_stock_almacen_stock,promin.stock.almacen inventario,model_promin_stock_almacen,stock.group_stock_user,1,0,0,0

@@ -1,14 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_promin_tableros_root" name="Tableros PROMIN" sequence="45"
-              groups="sales_team.group_sale_manager,account.group_account_user"/>
-    <menuitem id="menu_promin_tablero_pedidos" name="Pedidos" parent="menu_promin_tableros_root" action="action_tablero_pedidos" sequence="10"/>
-    <menuitem id="menu_promin_tablero_fact" name="Pedidos vs facturación" parent="menu_promin_tableros_root" action="action_tablero_fact" sequence="20"/>
-    <menuitem id="menu_promin_tablero_pend" name="Pendientes por atender" parent="menu_promin_tableros_root" action="action_tablero_pend" sequence="30"/>
-    <menuitem id="menu_promin_tablero_topcli" name="Top clientes" parent="menu_promin_tableros_root" action="action_tablero_topcli" sequence="40"/>
-    <menuitem id="menu_promin_tablero_topprod" name="Top productos" parent="menu_promin_tableros_root" action="action_tablero_topprod" sequence="50"/>
-    <menuitem id="menu_promin_tablero_rent" name="Rentabilidad" parent="menu_promin_tableros_root" action="action_tablero_rent" sequence="60"/>
-    <menuitem id="menu_promin_tablero_factura" name="Facturación por cliente" parent="menu_promin_tableros_root" action="action_tablero_factura" sequence="70"/>
-    <menuitem id="menu_promin_tablero_relac" name="Facturas a empresas relacionadas" parent="menu_promin_tableros_root" action="action_tablero_relac" sequence="80"/>
-    <menuitem id="menu_promin_tablero_compra" name="Control de compras" parent="menu_promin_tableros_root" action="action_tablero_compra" sequence="90"/>
+              groups="sales_team.group_sale_manager,account.group_account_user,stock.group_stock_manager"/>
+
+    <!-- Pedidos -->
+    <menuitem id="menu_promin_tab_pedidos" name="Pedidos" parent="menu_promin_tableros_root" sequence="10"/>
+    <menuitem id="menu_promin_tablero_matriz" name="Matriz consolidada" parent="menu_promin_tab_pedidos" action="action_tablero_matriz" sequence="5"/>
+    <menuitem id="menu_promin_tablero_pedidos" name="Pedidos" parent="menu_promin_tab_pedidos" action="action_tablero_pedidos" sequence="10"/>
+    <menuitem id="menu_promin_tablero_fact" name="Pedidos vs facturación" parent="menu_promin_tab_pedidos" action="action_tablero_fact" sequence="20"/>
+    <menuitem id="menu_promin_tablero_pend" name="Pendientes por atender" parent="menu_promin_tab_pedidos" action="action_tablero_pend" sequence="30"/>
+
+    <!-- Análisis comercial -->
+    <menuitem id="menu_promin_tab_analisis" name="Análisis comercial" parent="menu_promin_tableros_root" sequence="20"/>
+    <menuitem id="menu_promin_tablero_comparativo" name="Comparativo por año" parent="menu_promin_tab_analisis" action="action_tablero_comparativo" sequence="5"/>
+    <menuitem id="menu_promin_tablero_topcli" name="Top clientes" parent="menu_promin_tab_analisis" action="action_tablero_topcli" sequence="10"/>
+    <menuitem id="menu_promin_tablero_topprod" name="Top productos" parent="menu_promin_tab_analisis" action="action_tablero_topprod" sequence="20"/>
+    <menuitem id="menu_promin_tablero_rent" name="Rentabilidad" parent="menu_promin_tab_analisis" action="action_tablero_rent" sequence="30"/>
+
+    <!-- Facturación -->
+    <menuitem id="menu_promin_tab_facturacion" name="Facturación" parent="menu_promin_tableros_root" sequence="30"/>
+    <menuitem id="menu_promin_tablero_factura" name="Facturación por cliente" parent="menu_promin_tab_facturacion" action="action_tablero_factura" sequence="10"/>
+    <menuitem id="menu_promin_tablero_relac" name="Facturas a empresas relacionadas" parent="menu_promin_tab_facturacion" action="action_tablero_relac" sequence="20"/>
+
+    <!-- Compras -->
+    <menuitem id="menu_promin_tab_compras" name="Compras" parent="menu_promin_tableros_root" sequence="40"/>
+    <menuitem id="menu_promin_tablero_compra" name="Control de compras" parent="menu_promin_tab_compras" action="action_tablero_compra" sequence="10"/>
+
+    <!-- Inventario -->
+    <menuitem id="menu_promin_tab_inventario" name="Inventario" parent="menu_promin_tableros_root" sequence="50"/>
+    <menuitem id="menu_promin_tablero_inventario" name="Inventario ABC valorizado" parent="menu_promin_tab_inventario" action="action_tablero_inventario" sequence="10"/>
 </odoo>

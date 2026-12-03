@@ -7,6 +7,29 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 
 
+## 2026-12-03 — promin_tableros_gerencia (19.0.0.4.0)
+- **Motivo:** Abastecimiento de PROMIN (Alicia Quispe, hoja «Inv ABC» del Excel de reportería del 02/12) pidió el stock en US$ por familia y subfamilia cruzado con el tipo A/B/C/D/E. Por llevar valores es información gerencial, por lo que va en Tableros PROMIN.
+- **Acción:** nuevo tablero «Inventario ABC valorizado» (pivote familia/categoría × tipo A–E, gráfico y lista; filtros por almacén y producto). Valoriza a costo actual del producto, convertido a US$ al tipo de cambio del día; solo ubicaciones internas (los almacenes virtuales en Tránsito no se valorizan). Nuevas dependencias: stock y promin_producto_clasificacion.
+- **Comparativo por año (19.0.0.6.0):** nuevo reporte Tableros PROMIN → Análisis comercial → «Comparativo por año» (hojas «Análisis comp. de Rep. pedidos» y «COMPARATIVO PEDIDOS VS VENTAS» del Excel de Gerencia): por línea y por sector, sin empresas relacionadas, en US$, con pedidos por año, año anterior, crecimiento o disminución (US$ y %), % de participación, comparación a la misma fecha del año anterior, facturado y % facturado. Pendiente: comparación contra la proyección.
+- **Matriz consolidada, fase 1 (19.0.0.5.0):** nuevo reporte Tableros PROMIN → Pedidos → «Matriz consolidada» con las columnas de la hoja «DATA PRINCIPAL» (Excel de Gerencia, Alicia Quispe, 06/11) disponibles hoy: periodo, pedido, OC del cliente, fecha, tipo nacional/exterior, cliente, vendedor, zona, sector, línea, marca, ABC, código, descripción, cantidad, precio, importes exterior/nacional/total en US$, pendientes de entrega y facturación, estado, fecha de entrega comercial, fecha y N° de guía, costo, utilidad, margen % y tramo 20K/50K. Pendiente: lote, anotaciones, diseñado, anticipos, bloque de la OC de compra y costos adicionales. Nueva dependencia: promin_cliente_clasificacion.
+- **Menú reordenado (19.0.0.4.1):** Tableros PROMIN pasa de 10 opciones sueltas a 5 grupos con subopciones: Pedidos (Pedidos, Pedidos vs facturación, Pendientes por atender), Análisis comercial (Top clientes, Top productos, Rentabilidad), Facturación (Facturación por cliente, Facturas a empresas relacionadas), Compras (Control de compras) e Inventario (Inventario ABC valorizado).
+
+## 2026-12-03 — promin_almacen_virtual (19.0.1.0.0) y promin_kardex (19.0.1.1.0)
+- **Motivo:** Abastecimiento de PROMIN (Alicia Quispe, reunión de Inventarios del 26/11, punto 1) necesita almacenes aduanero, Miami y tránsito que no mueven Kardex, pero cuyo stock Comercial debe ver con un tiempo estimado para disponer (3, 12 y 45 días).
+- **Acción:** módulo nuevo promin_almacen_virtual: check «Almacén virtual» y «Días estimados para disponer» en el almacén (ADUA/MIAM/TRANS se marcan al instalar), reporte «Stock por almacén» en Ventas e Inventario → Reportes con Disponibilidad (Inmediato / N días). promin_kardex 1.1.0: «todos los almacenes» excluye los virtuales. No cambia la valorización contable.
+
+## 2026-12-02 — promin_producto_clasificacion (19.0.1.1.0)
+- **Motivo:** Abastecimiento de PROMIN (Alicia Quispe, reunión de Inventarios del 26/11, punto 2) pidió activar etiquetas para filtros y reportes (marca, tipo de cable, calibre, color).
+- **Acción:** nuevos campos «Tipo de cable», «Calibre» y «Color» con tablas administrables; junto con «Marca» pasan a la pestaña Inventario, grupo «OTRAS CARACTERÍSTICAS». El mantenimiento de Marcas, Tipos de cable, Calibres y Colores queda en Inventario → Configuración → Productos (antes Marcas estaba en Ventas → Configuración). Filtros y agrupaciones en productos, Análisis de ventas y Análisis de compras. Los valores se cargan por Excel.
+
+## 2026-12-02 — promin_kardex (19.0.1.0.0)
+- **Motivo:** Abastecimiento de PROMIN (Alicia Quispe, reunión de Inventarios del 26/11, punto 6) pidió visualizar el Kardex con fechas de ingreso y salida, proveedor, cliente y OC.
+- **Acción:** módulo nuevo. Inventario → Reportes → «Kardex por producto»: producto, almacén opcional y fechas; muestra stock anterior, movimientos con N° de nota, fecha, tipo de movimiento, cliente/proveedor, referencia (OC, pedido, factura), lote/carrete, ingresos, salidas y stock acumulado; exporta a Excel e imprime PDF.
+
+## 2026-12-02 — promin_abcde_rotacion (19.0.1.0.0)
+- **Motivo:** Abastecimiento de PROMIN (Alicia Quispe, 02/12, «Reporte ABC – Rotación») entregó la regla de rotación para clasificar el inventario.
+- **Acción:** módulo nuevo. Actualiza automáticamente el «Tipo de Inventario» (A–E) según los meses con salida por venta: A ≥ 6, B 4–5 y C 2–3 meses en los últimos 12; D 1 mes en los últimos 18; E ninguno en 18. Corrida semanal (lunes 07:00) y botón «Recalcular ahora» en la compañía; parámetros por compañía; historial de cambios por corrida; exclusión por producto. Depende de promin_producto_clasificacion. 1.2.0: ventanas corregidas según el correo de Alicia del 27/11 (A-C a 12 meses, D-E a 18) y movimiento = salida por venta. 1.1.0: botón «Ver y exportar a Excel» en la corrida y menú «Cambios ABCDE (exportar)» con referencia, marca, categoría, filtros y agrupación.
+
 ## 2026-12-02 — promin_rrhh_encuestas (19.0.1.1.0)
 - **Motivo:** RRHH de PROMIN (Alicia Quispe, 26/11) pidió poder cambiar al jefe que evalúa al colaborador, porque hay cambios de área o de jefatura de un año a otro y debe calificar el jefe anterior.
 - **Acción:** el asistente «Generar evaluaciones» tiene el campo opcional «Jefe evaluador», que reemplaza al Responsable de la ficha para los empleados elegidos. En una evaluación pendiente el jefe evaluador es editable (actualiza el correo de envío y el nombre precargado en la encuesta); una evaluación completada no admite el cambio. Sin cambios de datos: basta actualizar el módulo.

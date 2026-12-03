@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_kardex_wizard,promin.kardex.wizard,model_promin_kardex_wizard,stock.group_stock_user,1,1,1,1
+access_promin_kardex_linea,promin.kardex.linea,model_promin_kardex_linea,stock.group_stock_user,1,1,1,1
