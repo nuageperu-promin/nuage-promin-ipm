@@ -38,12 +38,6 @@
                     <button name="action_desembolsar" string="Registrar desembolso" type="object" class="btn-primary"
                             invisible="state != 'aprobado'"
                             groups="promin_control_obligaciones_financieras.group_obl_contabilidad"/>
-                    <button name="action_importar" string="Cargar cronograma" type="object"
-                            invisible="state in ('cancelado', 'anulado')"
-                            groups="promin_control_obligaciones_financieras.group_obl_tesoreria"/>
-                    <button name="action_calcular_intereses" string="Calcular intereses (TEA)" type="object"
-                            invisible="state in ('cancelado', 'anulado') or tipo == 'carta_fianza'"
-                            groups="promin_control_obligaciones_financieras.group_obl_tesoreria"/>
                     <button name="action_cancelar" string="Cancelar / liberar" type="object"
                             invisible="state != 'vigente'"
                             confirm="¿Marcar la obligación como cancelada?"
@@ -84,8 +78,11 @@
                             <field name="monto" readonly="state != 'borrador'"/>
                             <field name="tea"/>
                             <field name="fecha_desembolso" readonly="state not in ('borrador', 'aprobado')"/>
-                            <field name="fecha_vencimiento" readonly="state not in ('borrador', 'aprobado')"/>
-                            <field name="plazo_dias"/>
+                            <field name="plazo_dias" readonly="state not in ('borrador', 'aprobado')"/>
+                            <field name="nro_cuotas" invisible="tipo == 'carta_fianza'"
+                                   readonly="state not in ('borrador', 'aprobado') or cronograma_importado"/>
+                            <field name="fecha_vencimiento"/>
+                            <field name="cronograma_importado" invisible="1"/>
                         </group>
                     </group>
                     <group>
@@ -93,6 +90,7 @@
                             <field name="diario_banco_id"/>
                             <field name="cuenta_pasivo_id"/>
                             <field name="responsable_id"/>
+                            <field name="responsable2_id"/>
                             <field name="company_id" groups="base.group_multi_company" readonly="state != 'borrador'"/>
                             <field name="move_desembolso_id" invisible="not move_desembolso_id"/>
                         </group>
@@ -108,7 +106,7 @@
                     <notebook>
                         <page string="Cronograma de cuotas" name="cuotas">
                             <field name="cuota_ids" readonly="state in ('cancelado', 'anulado')">
-                                <list editable="bottom"
+                                <list editable="bottom" create="0" delete="0"
                                       decoration-success="estado == 'pagada'"
                                       decoration-danger="estado == 'pendiente' and dias_para_vencer &lt; 0"
                                       decoration-warning="estado == 'pendiente' and dias_para_vencer &gt;= 0 and dias_para_vencer &lt;= 7">
@@ -116,8 +114,8 @@
                                     <field name="dias_para_vencer" column_invisible="True"/>
                                     <field name="numero"/>
                                     <field name="fecha" readonly="estado == 'pagada'"/>
-                                    <field name="capital" readonly="estado == 'pagada'" sum="Capital"/>
-                                    <field name="interes" readonly="estado == 'pagada'" sum="Interés"/>
+                                    <field name="capital" readonly="1" force_save="1" sum="Capital"/>
+                                    <field name="interes" readonly="1" force_save="1" sum="Interés"/>
                                     <field name="comision" readonly="estado == 'pagada'" sum="Comisión"/>
                                     <field name="itf" readonly="estado == 'pagada'" sum="ITF / otros"/>
                                     <field name="total" sum="Total"/>

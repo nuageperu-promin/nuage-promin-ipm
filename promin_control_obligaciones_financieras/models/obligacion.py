@@ -2,8 +2,18 @@
 # Copyright (c) 2026 NUAGE PERU SAC
 from datetime import timedelta
 
-from odoo import _, api, fields, models
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+
+# Campos que, al cambiar, vuelven a calcular el cronograma automático (mientras no sea uno cargado del banco).
+CAMPOS_CRONOGRAMA = {'monto', 'tea', 'fecha_desembolso', 'plazo_dias', 'nro_cuotas'}
+
+
+def dias_acumulados(plazo, n):
+    """Días desde el desembolso hasta el vencimiento de cada cuota al repartir `plazo` en `n` partes iguales.
+    La última cuota vence exactamente al cumplirse el plazo. Redondeo al entero más cercano (mitades hacia arriba)."""
+    return [(plazo * i + n // 2) // n for i in range(1, n + 1)]
+
 
 TIPOS = [
     ('pagare', 'Pagaré / préstamo'),
@@ -52,8 +62,20 @@ class Obligacion(models.Model):
                        help='Tasa efectiva anual. En cartas fianza es la tasa de comisión (referencial).')
     fecha_desembolso = fields.Date(string='Fecha de desembolso', required=True, tracking=True,
                                    default=fields.Date.context_today)
-    fecha_vencimiento = fields.Date(string='Fecha de vencimiento', required=True, tracking=True)
-    plazo_dias = fields.Integer(string='Plazo (días)', compute='_compute_plazo_dias')
+    plazo_dias = fields.Integer(
+        string='Plazo (días)', required=True, default=30, tracking=True,
+        help='Se ingresa el plazo y el sistema calcula la fecha de vencimiento (desembolso + plazo).')
+    fecha_vencimiento = fields.Date(
+        string='Fecha de vencimiento', compute='_compute_fecha_vencimiento', store=True, tracking=True,
+        help='Se calcula: fecha de desembolso + plazo (días).')
+    nro_cuotas = fields.Integer(
+        string='Número de cuotas', default=1, tracking=True,
+        help='El sistema reparte el plazo y el monto en partes iguales entre las cuotas y calcula el interés '
+             'de cada una con la TEA. No aplica a cartas fianza.')
+    cronograma_importado = fields.Boolean(
+        string='Cronograma cargado del banco', copy=False,
+        help='Si está marcado, el cronograma viene del texto del banco y el sistema no lo recalcula solo. '
+             'Use «Generar cronograma» para reemplazarlo por uno calculado.')
     factura_ids = fields.Many2many(
         'account.move', 'promin_obligacion_factura_rel', 'obligacion_id', 'move_id',
         string='Facturas de proveedor financiadas', domain="[('move_type', '=', 'in_invoice')]")
@@ -66,6 +88,10 @@ class Obligacion(models.Model):
     responsable_id = fields.Many2one(
         'res.users', string='Responsable de alertas', tracking=True,
         default=lambda self: self.env.company.promin_obl_responsable_id or self.env.user)
+    responsable2_id = fields.Many2one(
+        'res.users', string='Segundo responsable', tracking=True,
+        default=lambda self: self.env.company.promin_obl_responsable2_id,
+        help='Segundo usuario que recibe los avisos de vencimiento y sigue la obligación (mensajes y notificaciones).')
     alerta_vencimiento_enviada = fields.Boolean(
         string='Aviso de vencimiento enviado', default=False, copy=False,
         help='En cartas fianza: se marca cuando se envió el aviso; se limpia si cambia la fecha de vencimiento (renovación).')
@@ -92,13 +118,13 @@ class Obligacion(models.Model):
     notas = fields.Html(string='Notas')
 
     # ------------------------------------------------------------------ cómputos
-    @api.depends('fecha_desembolso', 'fecha_vencimiento')
-    def _compute_plazo_dias(self):
+    @api.depends('fecha_desembolso', 'plazo_dias')
+    def _compute_fecha_vencimiento(self):
         for rec in self:
-            if rec.fecha_desembolso and rec.fecha_vencimiento:
-                rec.plazo_dias = (rec.fecha_vencimiento - rec.fecha_desembolso).days
+            if rec.fecha_desembolso:
+                rec.fecha_vencimiento = rec.fecha_desembolso + timedelta(days=rec.plazo_dias or 0)
             else:
-                rec.plazo_dias = 0
+                rec.fecha_vencimiento = False
 
     def _compute_move_count(self):
         for rec in self:
@@ -156,6 +182,19 @@ class Obligacion(models.Model):
             if rec.fecha_vencimiento and rec.fecha_desembolso and rec.fecha_vencimiento < rec.fecha_desembolso:
                 raise ValidationError(_('La fecha de vencimiento no puede ser anterior al desembolso.'))
 
+    @api.constrains('plazo_dias', 'nro_cuotas', 'tipo')
+    def _check_plazo_cuotas(self):
+        for rec in self:
+            if rec.plazo_dias < 1:
+                raise ValidationError(_('El plazo debe ser de al menos 1 día.'))
+            if rec.tipo != 'carta_fianza':
+                if rec.nro_cuotas < 1:
+                    raise ValidationError(_('El número de cuotas debe ser al menos 1.'))
+                if rec.nro_cuotas > rec.plazo_dias:
+                    raise ValidationError(_(
+                        'El número de cuotas (%(n)s) no puede superar el plazo en días (%(p)s).',
+                        n=rec.nro_cuotas, p=rec.plazo_dias))
+
     @api.constrains('linea_id', 'sub_producto_id')
     def _check_sub_producto(self):
         for rec in self:
@@ -181,6 +220,25 @@ class Obligacion(models.Model):
                 raise ValidationError(_('Ya existe una obligación del mismo banco con el N° de operación %s.')
                                       % rec.nro_operacion)
 
+    @api.onchange('monto', 'tea', 'fecha_desembolso', 'plazo_dias', 'nro_cuotas', 'tipo', 'currency_id')
+    def _onchange_cronograma(self):
+        """Mientras se llena el formulario, arma el cronograma: plazo y monto repartidos entre las cuotas
+        e interés por TEA. Conserva la comisión y el ITF ya digitados por número de cuota."""
+        for rec in self:
+            if rec.state not in ('borrador', 'aprobado') or rec.cronograma_importado:
+                continue
+            if rec.cuota_ids.filtered(lambda c: c.estado == 'pagada'):
+                continue
+            if rec.tipo == 'carta_fianza':
+                rec.cuota_ids = [Command.clear()]
+                continue
+            previos = {c.numero: (c.comision, c.itf) for c in rec.cuota_ids}
+            comandos = [Command.clear()]
+            for fila in rec._vals_cronograma():
+                comision, itf = previos.get(fila['numero'], (0.0, 0.0))
+                comandos.append(Command.create(dict(fila, comision=comision, itf=itf)))
+            rec.cuota_ids = comandos
+
     @api.onchange('tipo', 'currency_id', 'company_id')
     def _onchange_cuenta_pasivo(self):
         for rec in self:
@@ -203,12 +261,33 @@ class Obligacion(models.Model):
         for vals in vals_list:
             if vals.get('name', 'Nuevo') in (False, 'Nuevo'):
                 vals['name'] = self.env['ir.sequence'].next_by_code('promin.obligacion') or 'Nuevo'
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        records._suscribir_responsables()
+        # Altas sin cronograma (importación, duplicado, API): se genera con el plazo y el número de cuotas.
+        for rec, vals in zip(records, vals_list):
+            if 'cuota_ids' not in vals and rec.tipo != 'carta_fianza' and not rec.cronograma_importado:
+                rec._generar_cronograma()
+        return records
 
     def write(self, vals):
-        if 'fecha_vencimiento' in vals and 'alerta_vencimiento_enviada' not in vals:
+        if {'fecha_vencimiento', 'plazo_dias', 'fecha_desembolso'} & set(vals) \
+                and 'alerta_vencimiento_enviada' not in vals:
             vals = dict(vals, alerta_vencimiento_enviada=False)
-        return super().write(vals)
+        res = super().write(vals)
+        if {'responsable_id', 'responsable2_id'} & set(vals):
+            self._suscribir_responsables()
+        if CAMPOS_CRONOGRAMA & set(vals) and 'cuota_ids' not in vals:
+            self.filtered(
+                lambda r: r.state in ('borrador', 'aprobado') and r.tipo != 'carta_fianza'
+                and not r.cronograma_importado)._generar_cronograma()
+        return res
+
+    def _suscribir_responsables(self):
+        """Los dos responsables siguen la obligación: reciben sus mensajes y notificaciones."""
+        for rec in self:
+            partners = (rec.responsable_id | rec.responsable2_id).partner_id
+            if partners:
+                rec.message_subscribe(partner_ids=partners.ids)
 
     def unlink(self):
         if any(rec.state not in ('borrador', 'anulado') for rec in self):
@@ -227,10 +306,7 @@ class Obligacion(models.Model):
                 continue
             if rec.tipo != 'carta_fianza':
                 if not rec.cuota_ids:
-                    rec.env['promin.obligacion.cuota'].create({
-                        'obligacion_id': rec.id, 'numero': 1, 'fecha': rec.fecha_vencimiento,
-                        'capital': rec.monto})
-                    rec.action_calcular_intereses()
+                    rec._generar_cronograma()
                 capital = sum(rec.cuota_ids.mapped('capital'))
                 if abs(capital - rec.monto) > 0.009:
                     raise UserError(_(
@@ -241,8 +317,10 @@ class Obligacion(models.Model):
                     'La línea %s tiene sub productos definidos: indique el Sub producto de la obligación.')
                     % rec.linea_id.display_name)
             sub = rec.sub_producto_id
+            mixta = bool(rec.linea_id.es_mixta)
             if sub:
-                if sub.monto_maximo:
+                # Línea mixta: no rige el tope del sub producto sino el disponible de toda la línea (más abajo).
+                if sub.monto_maximo and not mixta:
                     monto_sub = rec.currency_id._convert(
                         rec.monto, sub.currency_id, rec.company_id, rec.fecha_desembolso)
                     utilizado = sub.utilizado - (
@@ -262,6 +340,12 @@ class Obligacion(models.Model):
                 disponible = rec.linea_id.disponible
                 monto_linea = rec.currency_id._convert(
                     rec.monto, rec.linea_id.currency_id, rec.company_id, rec.fecha_desembolso)
+                if mixta and rec.linea_id.monto_aprobado and monto_linea > disponible + 0.009:
+                    raise UserError(_(
+                        'El monto excede el disponible de la línea mixta %(linea)s: línea aprobada %(apr).2f, '
+                        'utilizado %(uso).2f, disponible %(disp).2f.',
+                        linea=rec.linea_id.display_name, apr=rec.linea_id.monto_aprobado,
+                        uso=rec.linea_id.utilizado, disp=max(disponible, 0.0)))
                 if monto_linea > disponible:
                     rec.message_post(body=_(
                         'Atención: el monto supera el disponible de la línea %(linea)s (disponible %(disp).2f).',
@@ -307,19 +391,82 @@ class Obligacion(models.Model):
             rec.state = 'cancelado'
             rec.message_post(body=_('Obligación cancelada / liberada.'))
 
-    def action_calcular_intereses(self):
-        """Rellena el interés de las cuotas pendientes sin interés: saldo × ((1+TEA)^(días/360) − 1)."""
+    # ------------------------------------------------------------------ cronograma
+    def _interes_tea(self, saldo, desde, hasta):
+        """Interés de un tramo: saldo × ((1+TEA)^(días/360) − 1)."""
+        self.ensure_one()
+        dias = (hasta - desde).days
+        if not self.tea or dias <= 0 or saldo <= 0:
+            return 0.0
+        return self.currency_id.round(saldo * ((1 + self.tea / 100.0) ** (dias / 360.0) - 1))
+
+    def _vals_cronograma(self):
+        """Cuotas calculadas: el plazo y el monto se reparten en partes iguales entre `nro_cuotas`
+        (la última cuota absorbe el redondeo) y el interés sale de la TEA sobre el saldo de cada tramo."""
+        self.ensure_one()
+        n = self.nro_cuotas
+        if self.tipo == 'carta_fianza' or not (self.monto and self.monto > 0 and self.fecha_desembolso
+                                               and self.plazo_dias and n and 1 <= n <= self.plazo_dias):
+            return []
+        moneda = self.currency_id
+        base = moneda.round(self.monto / n)
+        saldo = self.monto
+        previa = self.fecha_desembolso
+        filas = []
+        for i, dias in enumerate(dias_acumulados(self.plazo_dias, n), start=1):
+            fecha = self.fecha_desembolso + timedelta(days=dias)
+            capital = base if i < n else moneda.round(self.monto - base * (n - 1))
+            filas.append({'numero': i, 'fecha': fecha, 'capital': capital,
+                          'interes': self._interes_tea(saldo, previa, fecha)})
+            saldo -= capital
+            previa = fecha
+        return filas
+
+    def _generar_cronograma(self):
+        """Reemplaza las cuotas pendientes por el cronograma calculado, conservando comisión e ITF por número."""
+        Cuota = self.env['promin.obligacion.cuota'].with_context(promin_cuota_sistema=True)
         for rec in self:
-            if rec.tipo == 'carta_fianza' or not rec.tea:
+            if rec.tipo == 'carta_fianza':
+                continue
+            if rec.cuota_ids.filtered(lambda c: c.estado == 'pagada'):
+                raise UserError(_(
+                    'La obligación %s ya tiene cuotas pagadas: el cronograma no se puede recalcular.') % rec.name)
+            previos = {c.numero: (c.comision, c.itf) for c in rec.cuota_ids}
+            rec.cuota_ids.unlink()
+            for fila in rec._vals_cronograma():
+                comision, itf = previos.get(fila['numero'], (0.0, 0.0))
+                Cuota.create(dict(fila, obligacion_id=rec.id, comision=comision, itf=itf))
+
+    def _recalcular_intereses(self, forzar=False):
+        """Interés de las cuotas pendientes. Sin `forzar` solo rellena las que no tienen interés."""
+        Cuota = self.env['promin.obligacion.cuota'].with_context(promin_cuota_sistema=True)
+        for rec in self:
+            if rec.tipo == 'carta_fianza':
                 continue
             saldo = rec.monto
             previa = rec.fecha_desembolso
             for cuota in rec.cuota_ids.sorted(key=lambda c: (c.fecha, c.numero)):
-                if cuota.estado == 'pendiente' and not cuota.interes:
-                    dias = (cuota.fecha - previa).days
-                    cuota.interes = rec.currency_id.round(saldo * ((1 + rec.tea / 100.0) ** (dias / 360.0) - 1))
+                if cuota.estado == 'pendiente' and (forzar or not cuota.interes):
+                    interes = rec._interes_tea(saldo, previa, cuota.fecha)
+                    if interes != cuota.interes:
+                        Cuota.browse(cuota.id).write({'interes': interes})
                 saldo -= cuota.capital
                 previa = cuota.fecha
+
+    def action_generar_cronograma(self):
+        for rec in self:
+            if not rec._vals_cronograma():
+                raise UserError(_('Complete monto, fecha de desembolso, plazo y número de cuotas '
+                                  '(las cartas fianza no llevan cronograma).'))
+            rec._generar_cronograma()
+            rec.cronograma_importado = False
+            rec.message_post(body=_('Cronograma generado: %(n)s cuotas en %(p)s días.',
+                                    n=rec.nro_cuotas, p=rec.plazo_dias))
+
+    def action_calcular_intereses(self):
+        """Recalcula el interés con la TEA. En un cronograma cargado del banco solo rellena los vacíos."""
+        for rec in self:
+            rec._recalcular_intereses(forzar=not rec.cronograma_importado)
 
     def action_importar(self):
         self.ensure_one()
@@ -384,8 +531,10 @@ class Obligacion(models.Model):
             if cur != ccur:
                 vals.update(currency_id=cur.id, amount_currency=importe)
             comandos.append((0, 0, vals))
+        # invoice_date = fecha: los campos "Tipo Cambio ($)" de la cabecera (módulos solse_pe_*) se calculan con
+        # invoice_date y, sin ella, mostraban 1.000 aunque el asiento sí use la tasa del día en sus apuntes.
         move = self.env['account.move'].create({
-            'move_type': 'entry', 'date': fecha, 'ref': ref, 'company_id': company.id,
+            'move_type': 'entry', 'date': fecha, 'invoice_date': fecha, 'ref': ref, 'company_id': company.id,
             'journal_id': self._diario_asientos().id,
             'promin_obligacion_id': self.id, 'promin_cuota_id': cuota.id if cuota else False,
             'line_ids': comandos,
@@ -413,9 +562,12 @@ class Obligacion(models.Model):
         return True
 
     @api.model
-    def _usuario_alerta(self, obligacion, company):
-        return (obligacion.responsable_id or company.promin_obl_responsable_id
-                or self.env.ref('base.user_admin', raise_if_not_found=False))
+    def _usuarios_alerta(self, obligacion, company):
+        """Los dos responsables (el de la obligación o, si falta, el de la compañía); sin repetir."""
+        primero = (obligacion.responsable_id or company.promin_obl_responsable_id
+                   or self.env.ref('base.user_admin', raise_if_not_found=False))
+        segundo = obligacion.responsable2_id or company.promin_obl_responsable2_id
+        return (primero | segundo) if primero else segundo
 
     @api.model
     def _alertar_cuotas(self, company, hoy):
@@ -426,16 +578,17 @@ class Obligacion(models.Model):
             ('fecha', '<=', hoy + timedelta(days=dias))])
         for cuota in cuotas:
             obl = cuota.obligacion_id
-            usuario = self._usuario_alerta(obl, company)
-            if not usuario:
+            usuarios = self._usuarios_alerta(obl, company)
+            if not usuarios:
                 continue
-            obl.activity_schedule(
-                'mail.mail_activity_data_todo', date_deadline=cuota.fecha,
-                summary=_('Vence cuota %(n)s de %(op)s', n=cuota.numero, op=obl.nro_operacion),
-                note=_('%(banco)s - cuota %(n)s por %(monto).2f %(mon)s vence el %(fecha)s.',
-                       banco=obl.banco_id.display_name, n=cuota.numero, monto=cuota.total,
-                       mon=obl.currency_id.name, fecha=cuota.fecha),
-                user_id=usuario.id)
+            for usuario in usuarios:
+                obl.activity_schedule(
+                    'mail.mail_activity_data_todo', date_deadline=cuota.fecha,
+                    summary=_('Vence cuota %(n)s de %(op)s', n=cuota.numero, op=obl.nro_operacion),
+                    note=_('%(banco)s - cuota %(n)s por %(monto).2f %(mon)s vence el %(fecha)s.',
+                           banco=obl.banco_id.display_name, n=cuota.numero, monto=cuota.total,
+                           mon=obl.currency_id.name, fecha=cuota.fecha),
+                    user_id=usuario.id)
             cuota.alerta_enviada = True
 
     @api.model
@@ -446,15 +599,16 @@ class Obligacion(models.Model):
             ('alerta_vencimiento_enviada', '=', False),
             ('fecha_vencimiento', '<=', hoy + timedelta(days=dias))])
         for carta in cartas:
-            usuario = self._usuario_alerta(carta, company)
-            if not usuario:
+            usuarios = self._usuarios_alerta(carta, company)
+            if not usuarios:
                 continue
-            carta.activity_schedule(
-                'mail.mail_activity_data_todo', date_deadline=carta.fecha_vencimiento,
-                summary=_('Vence carta fianza %(op)s', op=carta.nro_operacion),
-                note=_('%(banco)s - carta fianza %(op)s por %(monto).2f %(mon)s vence el %(fecha)s. '
-                       'Renovar o liberar.',
-                       banco=carta.banco_id.display_name, op=carta.nro_operacion, monto=carta.monto,
-                       mon=carta.currency_id.name, fecha=carta.fecha_vencimiento),
-                user_id=usuario.id)
+            for usuario in usuarios:
+                carta.activity_schedule(
+                    'mail.mail_activity_data_todo', date_deadline=carta.fecha_vencimiento,
+                    summary=_('Vence carta fianza %(op)s', op=carta.nro_operacion),
+                    note=_('%(banco)s - carta fianza %(op)s por %(monto).2f %(mon)s vence el %(fecha)s. '
+                           'Renovar o liberar.',
+                           banco=carta.banco_id.display_name, op=carta.nro_operacion, monto=carta.monto,
+                           mon=carta.currency_id.name, fecha=carta.fecha_vencimiento),
+                    user_id=usuario.id)
             carta.alerta_vencimiento_enviada = True

@@ -33,3 +33,8 @@ class ResCompany(models.Model):
         'res.users', string='Responsable de alertas por defecto',
         help='Usuario que recibe los avisos de vencimiento. Se propone al crear una obligación nueva '
              'y es quien recibe el aviso si la obligación no tiene responsable.')
+    promin_obl_responsable2_id = fields.Many2one(
+        'res.users', string='Segundo responsable de alertas por defecto',
+        help='Segundo usuario que recibe toda la comunicación de las obligaciones (avisos de vencimiento y '
+             'mensajes). Se propone al crear una obligación nueva y recibe el aviso si la obligación no tiene '
+             'segundo responsable.')

@@ -9,6 +9,7 @@
                 <field name="name"/>
                 <field name="sub_ids" widget="many2many_tags" optional="show"/>
                 <field name="grupo_multiple"/>
+                <field name="es_mixta" optional="show"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="monto_aprobado"/>
                 <field name="utilizado"/>
@@ -39,6 +40,11 @@
                         </group>
                         <group>
                             <field name="monto_aprobado"/>
+                            <field name="es_mixta"/>
+                            <field name="monto_distribuido" invisible="not sub_ids"/>
+                            <field name="monto_por_distribuir" invisible="not sub_ids"
+                                   decoration-danger="monto_por_distribuir != 0"
+                                   decoration-success="monto_por_distribuir == 0"/>
                             <field name="utilizado"/>
                             <field name="disponible"/>
                             <field name="grupo_multiple"/>
@@ -55,6 +61,7 @@
                                     <field name="name"/>
                                     <field name="currency_id" column_invisible="True"/>
                                     <field name="monto_maximo"/>
+                                    <field name="monto_ajustado" column_invisible="not parent.es_mixta"/>
                                     <field name="utilizado"/>
                                     <field name="disponible"/>
                                     <field name="plazo_dias"/>
@@ -113,6 +120,7 @@
                 <field name="name"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="monto_maximo"/>
+                <field name="monto_ajustado" optional="show"/>
                 <field name="utilizado"/>
                 <field name="disponible"/>
                 <field name="plazo_dias"/>

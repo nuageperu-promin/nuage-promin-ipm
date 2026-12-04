@@ -82,9 +82,14 @@ class ImportarWizard(models.TransientModel):
         if self.reemplazar:
             obl.cuota_ids.filtered(lambda c: c.estado == 'pendiente').unlink()
         ultimo = max(obl.cuota_ids.mapped('numero') or [0])
-        Cuota = self.env['promin.obligacion.cuota']
+        Cuota = self.env['promin.obligacion.cuota'].with_context(promin_cuota_sistema=True)
         for i, fila in enumerate(sorted(filas, key=lambda f: f['fecha']), start=1):
             Cuota.create(dict(fila, obligacion_id=obl.id, numero=ultimo + i))
+        # El cronograma del banco manda: el sistema ya no lo recalcula solo con plazo / cuotas / TEA.
+        vals = {'cronograma_importado': True}
+        if 1 <= len(obl.cuota_ids) <= obl.plazo_dias:
+            vals['nro_cuotas'] = len(obl.cuota_ids)
+        obl.write(vals)
         capital = sum(f['capital'] for f in filas)
         obl.message_post(body=_('Cronograma cargado: %(n)s cuotas, capital %(c).2f, intereses %(i).2f.',
                                 n=len(filas), c=capital, i=sum(f['interes'] for f in filas)))
