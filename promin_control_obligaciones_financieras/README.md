@@ -1,14 +1,20 @@
 # promin_control_obligaciones_financieras
 
 **Desarrollo:** Control de obligaciones financieras (pagarés y otros) — Anexo B, 14.1
-**Versión:** 19.0.1.0.0 (primera entrega para validar en Staging)
+**Versión:** 19.0.1.6.0
 
 ## Qué hace
 - Registra pagarés, cartas fianza, leasing, descuento de facturas y otras obligaciones, con banco,
   N° de operación, moneda, monto, TEA, desembolso, vencimiento, línea de crédito y facturas financiadas.
+- **Plazo y cuotas (1.4.0):** se ingresa el *Plazo (días)* y el *Número de cuotas*; el sistema calcula el vencimiento
+  (desembolso + plazo), reparte plazo y monto en partes iguales y calcula el interés de cada cuota con la TEA.
+  Capital e interés están bloqueados; fecha de vencimiento, comisión e ITF de cada cuota se pueden editar.
 - **Cronograma de cuotas** (capital, interés, comisión, ITF/portes). Se carga pegando el texto del banco
   (formatos Simple, BBVA y BCP) y se puede calcular el interés con la TEA: saldo × ((1+TEA)^(días/360) − 1).
 - **Líneas de crédito** con utilizado y disponible, incluidas las líneas múltiples (tope compartido).
+  La utilización máxima de los sub productos debe sumar **exactamente** la línea aprobada. Con el check
+  **Línea mixta**, un sub producto puede usar más de lo asignado tomando el saldo no utilizado de los siguientes
+  (cuya utilización máxima baja en el mismo monto); sin el check, cada sub producto solo usa lo asignado.
 - **Flujo con roles:** Tesorería registra, el Jefe de Finanzas aprueba, Contabilidad registra desembolso y pagos, Consulta.
 - **Alertas:** acción programada diaria; crea una actividad para el responsable cuando faltan N días (por compañía).
 - **Reportes:** calendario de vencimientos (lista, calendario, tabla y gráfico), saldo por banco,

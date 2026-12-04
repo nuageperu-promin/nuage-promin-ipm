@@ -48,7 +48,8 @@ class AjusteDcWizard(models.TransientModel):
             cuenta_dc = (company.promin_obl_cta_dc_perdida_id if dif < 0
                          else company.promin_obl_cta_dc_ganancia_id)
             move = self.env['account.move'].create({
-                'move_type': 'entry', 'date': self.fecha, 'ref': glosa, 'company_id': company.id,
+                'move_type': 'entry', 'date': self.fecha, 'invoice_date': self.fecha, 'ref': glosa,
+                'company_id': company.id,
                 'journal_id': obl._diario_asientos().id, 'promin_obligacion_id': obl.id,
                 'line_ids': [
                     (0, 0, {'account_id': obl.cuenta_pasivo_id.id, 'name': glosa, 'balance': dif,

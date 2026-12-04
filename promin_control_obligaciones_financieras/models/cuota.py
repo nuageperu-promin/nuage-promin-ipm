@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 NUAGE PERU SAC
 from odoo import _, api, fields, models
+from odoo.exceptions import UserError
+
+# Contexto con el que el propio sistema (generador de cronograma, importador del banco) escribe capital e interés.
+CTX_SISTEMA = 'promin_cuota_sistema'
 
 
 class ObligacionCuota(models.Model):
@@ -57,12 +61,25 @@ class ObligacionCuota(models.Model):
             if not vals.get('numero') and vals.get('obligacion_id'):
                 ultimo = self.search([('obligacion_id', '=', vals['obligacion_id'])], order='numero desc', limit=1)
                 vals['numero'] = (ultimo.numero or 0) + 1
-        return super().create(vals_list)
+        cuotas = super().create(vals_list)
+        if not self.env.context.get(CTX_SISTEMA):
+            # Cuotas guardadas desde el formulario (con fechas ajustadas a mano): el interés se recalcula con la TEA.
+            cuotas.obligacion_id.filtered(lambda o: not o.cronograma_importado)._recalcular_intereses(forzar=True)
+        return cuotas
 
     def write(self, vals):
+        sistema = self.env.context.get(CTX_SISTEMA)
+        if not sistema and ('capital' in vals or 'interes' in vals):
+            raise UserError(_(
+                'El capital y el interés de las cuotas los calcula el sistema y no se pueden editar. '
+                'Cambie el plazo, el número de cuotas, el monto o la TEA de la obligación.'))
         if 'fecha' in vals:
             vals = dict(vals, alerta_enviada=False)
-        return super().write(vals)
+        res = super().write(vals)
+        if 'fecha' in vals and not sistema:
+            # Al mover el vencimiento de una cuota cambian los días de cada tramo: se recalcula el interés.
+            self.obligacion_id.filtered(lambda o: not o.cronograma_importado)._recalcular_intereses(forzar=True)
+        return res
 
     def action_pagar(self):
         self.ensure_one()

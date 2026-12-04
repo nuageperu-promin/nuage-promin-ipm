@@ -2,16 +2,21 @@
 # Copyright (c) 2026 NUAGE PERU SAC
 {
     'name': 'PROMIN - Control de obligaciones financieras',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.6.0',
     'category': 'Accounting/Accounting',
     'summary': 'Pagarés, cartas fianza y otras obligaciones: cronograma, alertas, reportes y asientos',
     'description': """
 Control de obligaciones financieras (Anexo B, 14.1).
 
 * Registro de pagarés, cartas fianza, leasing, descuento de facturas y otras obligaciones.
+* Se ingresa el plazo (días) y el número de cuotas: el sistema calcula el vencimiento, reparte plazo y monto
+  entre las cuotas y calcula el interés de cada una con la TEA. Capital e interés quedan bloqueados;
+  fecha de vencimiento, comisión e ITF de cada cuota son editables.
 * Cronograma de cuotas (capital, interés, comisión, ITF/portes) con carga desde el texto del banco.
-* Líneas de crédito con utilizado y disponible (incluye líneas múltiples).
-* Alertas automáticas de vencimiento al responsable.
+* Líneas de crédito con utilizado y disponible (incluye líneas múltiples). La utilización máxima de los sub
+  productos debe sumar exactamente la línea aprobada; en una «línea mixta» un sub producto puede usar lo no
+  utilizado de los otros.
+* Alertas automáticas de vencimiento a dos responsables (los dos siguen la obligación y reciben sus mensajes).
 * Impresión de la ficha de la obligación (PDF) y exportación del cronograma a Excel.
 * Reportes: calendario de vencimientos, saldo por banco, intereses y comisiones por mes,
   saldo corriente / no corriente.

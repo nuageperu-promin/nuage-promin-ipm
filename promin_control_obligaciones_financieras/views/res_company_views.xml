@@ -20,6 +20,7 @@
                             <field name="promin_obl_dias_alerta"/>
                             <field name="promin_obl_dias_alerta_carta"/>
                             <field name="promin_obl_responsable_id"/>
+                            <field name="promin_obl_responsable2_id"/>
                         </group>
                     </group>
                 </page>
