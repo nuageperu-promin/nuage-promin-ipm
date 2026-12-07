@@ -5,3 +5,5 @@ access_promin_rrhh_bono_user,promin.rrhh.bono user,model_promin_rrhh_bono,hr.gro
 access_promin_rrhh_bono_manager,promin.rrhh.bono manager,model_promin_rrhh_bono,hr.group_hr_manager,1,1,1,1
 access_promin_rrhh_bono_tipo_user,promin.rrhh.bono.tipo user,model_promin_rrhh_bono_tipo,hr.group_hr_user,1,0,0,0
 access_promin_rrhh_bono_tipo_manager,promin.rrhh.bono.tipo manager,model_promin_rrhh_bono_tipo,hr.group_hr_manager,1,1,1,1
+access_promin_rrhh_contrato_modalidad_user,promin.rrhh.contrato.modalidad user,model_promin_rrhh_contrato_modalidad,hr.group_hr_user,1,0,0,0
+access_promin_rrhh_contrato_modalidad_manager,promin.rrhh.contrato.modalidad manager,model_promin_rrhh_contrato_modalidad,hr.group_hr_manager,1,1,1,1

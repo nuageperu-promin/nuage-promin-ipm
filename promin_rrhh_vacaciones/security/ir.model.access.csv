@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_vacaciones_wizard,promin.vacaciones.reporte.wizard,model_promin_vacaciones_reporte_wizard,hr_holidays.group_hr_holidays_user,1,1,1,1
+access_promin_vacaciones_linea,promin.vacaciones.reporte.linea,model_promin_vacaciones_reporte_linea,hr_holidays.group_hr_holidays_user,1,1,1,1

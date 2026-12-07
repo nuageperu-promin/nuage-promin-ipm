@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Modalidades más usadas (régimen laboral general). RRHH las administra en Configuración. -->
+    <data noupdate="1">
+        <record id="modalidad_inicio_actividad" model="promin.rrhh.contrato.modalidad">
+            <field name="name">Por inicio o incremento de actividad</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="modalidad_necesidad_mercado" model="promin.rrhh.contrato.modalidad">
+            <field name="name">Por necesidad de mercado</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="modalidad_reconversion" model="promin.rrhh.contrato.modalidad">
+            <field name="name">Por reconversión empresarial</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="modalidad_ocasional" model="promin.rrhh.contrato.modalidad">
+            <field name="name">Ocasional</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="modalidad_suplencia" model="promin.rrhh.contrato.modalidad">
+            <field name="name">De suplencia</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="modalidad_emergencia" model="promin.rrhh.contrato.modalidad">
+            <field name="name">De emergencia</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="modalidad_obra_servicio" model="promin.rrhh.contrato.modalidad">
+            <field name="name">Para obra determinada o servicio específico</field>
+            <field name="sequence">70</field>
+        </record>
+        <record id="modalidad_intermitente" model="promin.rrhh.contrato.modalidad">
+            <field name="name">Intermitente</field>
+            <field name="sequence">80</field>
+        </record>
+        <record id="modalidad_temporada" model="promin.rrhh.contrato.modalidad">
+            <field name="name">De temporada</field>
+            <field name="sequence">90</field>
+        </record>
+        <record id="modalidad_indeterminado" model="promin.rrhh.contrato.modalidad">
+            <field name="name">A plazo indeterminado</field>
+            <field name="sequence">100</field>
+        </record>
+    </data>
+</odoo>

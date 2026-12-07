@@ -8,7 +8,7 @@
                   decoration-warning="estado == 'por_vencer'" decoration-muted="estado == 'futuro'">
                 <field name="employee_id"/>
                 <field name="tipo"/>
-                <field name="modalidad" optional="show"/>
+                <field name="modalidad_id" optional="show"/>
                 <field name="fecha_inicio"/>
                 <field name="fecha_fin"/>
                 <field name="dias_para_vencer" optional="show"/>
@@ -45,7 +45,7 @@
                             <field name="employee_id"/>
                             <field name="tipo"/>
                             <field name="contrato_padre_id" invisible="tipo != 'adenda'"/>
-                            <field name="modalidad"/>
+                            <field name="modalidad_id" options="{'no_create': True, 'no_quick_create': True}"/>
                             <field name="cargo"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>
@@ -84,7 +84,7 @@
         <field name="arch" type="xml">
             <search string="Contratos y adendas">
                 <field name="employee_id"/>
-                <field name="modalidad"/>
+                <field name="modalidad_id"/>
                 <filter string="Vigentes" name="vigentes"
                         domain="[('fecha_inicio', '&lt;=', context_today().strftime('%Y-%m-%d')), '|', ('fecha_fin', '=', False), ('fecha_fin', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
                 <filter string="Vencen en 30 días" name="vencen_30"
@@ -99,7 +99,7 @@
                 <group>
                     <filter string="Empleado" name="g_emp" context="{'group_by': 'employee_id'}"/>
                     <filter string="Tipo" name="g_tipo" context="{'group_by': 'tipo'}"/>
-                    <filter string="Modalidad" name="g_mod" context="{'group_by': 'modalidad'}"/>
+                    <filter string="Modalidad" name="g_mod" context="{'group_by': 'modalidad_id'}"/>
                     <filter string="Mes de vencimiento" name="g_venc" context="{'group_by': 'fecha_fin:month'}"/>
                 </group>
             </search>

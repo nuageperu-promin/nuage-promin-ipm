@@ -25,4 +25,7 @@
     <menuitem id="menu_promin_rrhh_bono_tipo" name="Tipos de bono"
               parent="menu_promin_rrhh_config" sequence="20" action="action_promin_rrhh_bono_tipo"
               groups="hr.group_hr_manager"/>
+    <menuitem id="menu_promin_rrhh_modalidad" name="Modalidades de contrato"
+              parent="menu_promin_rrhh_config" sequence="30" action="action_promin_rrhh_modalidad"
+              groups="hr.group_hr_manager"/>
 </odoo>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_otif_wizard_form" model="ir.ui.view">
+        <field name="name">promin.otif.wizard.form</field>
+        <field name="model">promin.otif.wizard</field>
+        <field name="arch" type="xml">
+            <form string="OTIF de proveedores">
+                <group>
+                    <group>
+                        <field name="fecha_desde"/>
+                        <field name="fecha_hasta"/>
+                        <field name="meta_pct"/>
+                    </group>
+                    <group>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                        <field name="incluir_borradores"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <div class="text-muted">
+                    Con los datos de la pestaña «Entregas» de las evaluaciones de proveedores cuyo período está dentro
+                    del rango: recepciones del período, recepciones a tiempo y % a tiempo. El resumen por proveedor
+                    pondera por recepciones (no es el promedio de los porcentajes).
+                </div>
+                <footer>
+                    <button name="action_ver_resumen" type="object" string="Resumen por proveedor" class="btn-primary"/>
+                    <button name="action_ver_detalle" type="object" string="Detalle por evaluación"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="promin_otif_linea_list" model="ir.ui.view">
+        <field name="name">promin.otif.linea.list</field>
+        <field name="model">promin.otif.linea</field>
+        <field name="arch" type="xml">
+            <list string="OTIF de proveedores" create="0" edit="0" delete="0"
+                  decoration-danger="cumple == 'no_cumple'" decoration-success="cumple == 'cumple'">
+                <field name="partner_id"/>
+                <field name="numero" optional="show"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="n_evaluaciones" sum="Total" optional="show"/>
+                <field name="deliveries_total" sum="Total"/>
+                <field name="deliveries_on_time" sum="Total"/>
+                <field name="deliveries_late" sum="Total"/>
+                <field name="otif_pct"/>
+                <field name="meta_pct" optional="hide"/>
+                <field name="cumple" widget="badge" decoration-success="cumple == 'cumple'"
+                       decoration-danger="cumple == 'no_cumple'"/>
+                <field name="rating" optional="show"/>
+                <field name="state" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_otif_linea_pivot" model="ir.ui.view">
+        <field name="name">promin.otif.linea.pivot</field>
+        <field name="model">promin.otif.linea</field>
+        <field name="arch" type="xml">
+            <pivot string="OTIF por evaluación">
+                <field name="partner_id" type="row"/>
+                <field name="date_from" interval="quarter" type="col"/>
+                <field name="deliveries_total" type="measure"/>
+                <field name="deliveries_on_time" type="measure"/>
+                <field name="deliveries_late" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="promin_otif_linea_graph" model="ir.ui.view">
+        <field name="name">promin.otif.linea.graph</field>
+        <field name="model">promin.otif.linea</field>
+        <field name="arch" type="xml">
+            <graph string="OTIF por proveedor" type="bar">
+                <field name="partner_id"/>
+                <field name="otif_pct" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="promin_otif_linea_search" model="ir.ui.view">
+        <field name="name">promin.otif.linea.search</field>
+        <field name="model">promin.otif.linea</field>
+        <field name="arch" type="xml">
+            <search string="OTIF de proveedores">
+                <field name="partner_id"/>
+                <field name="numero"/>
+                <filter string="No cumple la meta" name="no_cumple" domain="[('cumple', '=', 'no_cumple')]"/>
+                <filter string="Cumple la meta" name="cumple" domain="[('cumple', '=', 'cumple')]"/>
+                <group>
+                    <filter string="Proveedor" name="g_proveedor" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Categoría" name="g_rating" context="{'group_by': 'rating'}"/>
+                    <filter string="Meta" name="g_cumple" context="{'group_by': 'cumple'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_promin_otif_wizard" model="ir.actions.act_window">
+        <field name="name">OTIF de proveedores</field>
+        <field name="res_model">promin.otif.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_promin_otif" name="OTIF de proveedores"
+              parent="purchase.purchase_report_main" sequence="45"
+              action="action_promin_otif_wizard" groups="purchase.group_purchase_user"/>
+</odoo>

@@ -7,6 +7,31 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 
 
+## 2026-12-07 — promin_oc_orden_venta (19.0.1.0.0)
+- **Motivo:** PROMIN pidió incluir en la cabecera de la orden de compra el número de la orden de venta (opcional), para relacionar las órdenes de compra con las de venta.
+- **Acción:** módulo nuevo. Campo «Orden de venta» (opcional) bajo la referencia del proveedor, con columna opcional en las listas, búsqueda, filtros con/sin orden de venta y registro en el chatter.
+
+## 2026-12-07 — promin_otif_proveedores (19.0.1.0.0)
+- **Motivo:** PROMIN pidió en Reportes un reporte OTIF (estándar de evaluación de proveedores) con los campos de la pestaña «Entregas» de la evaluación de proveedores.
+- **Acción:** módulo nuevo. Compras → Reportes → «OTIF de proveedores»: asistente con rango de fechas, proveedores, meta OTIF (95 % por defecto) y opción de incluir evaluaciones en borrador. Resumen por proveedor (recepciones del período, a tiempo, fuera de plazo, % a tiempo ponderado por recepciones, cumple/no cumple la meta, gráfico) y detalle por evaluación (con pivote). Mide puntualidad: el módulo de evaluación no mide entrega completa.
+
+## 2026-12-07 — promin_importaciones_control (19.0.1.0.0)
+- **Motivo:** Compras de PROMIN pidió un reporte para controlar sus importaciones: toda orden de compra de importación con los gastos asociados (fletes, aduanas, etc.).
+- **Acción:** módulo nuevo. Compras → Reportes → «Control de importaciones»: asistente con rango de fechas de la OC, tipos de OC (por defecto Importación, PMI), proveedores y la opción de incluir costos en destino sin validar. Muestra por cada OC de importación confirmada el valor de la mercadería (sin impuestos, en soles) y cada gasto tomado de los costos en destino (landed costs) de sus recepciones —concepto, costo en destino, fecha y factura—; las OC sin gastos salen como «Sin gastos registrados». Vistas: pivote (OC por concepto), detalle en lista y gráfico por concepto; se exporta a Excel. Dependencias: purchase_stock, stock_landed_costs y nuage_pe_oc.
+
+## 2026-12-07 — promin_oc_tesoreria (19.0.1.0.0)
+- **Motivo:** Abastecimiento de PROMIN pidió registrar cuándo se envía cada orden de compra a Tesorería y verlo en el control de órdenes de compra.
+- **Acción:** módulo nuevo. Botón «Envío a Tesorería» en la orden de compra confirmada o cerrada: guarda la fecha y hora en el campo «Tesorería» (y quién la envió) y lo deja en el chatter. Nueva columna «Tesorería» en la lista de órdenes de compra y filtros «Enviadas a Tesorería» y «Pendientes de enviar a Tesorería». Una orden ya enviada no se reenvía.
+
+## 2026-12-07 — promin_limite_compra (19.0.1.0.0)
+- **Motivo:** la jefatura de Abastecimiento de PROMIN pidió limitar el monto de compra por comprador en la orden de compra.
+- **Acción:** módulo nuevo. Compras → Configuración → «Límites por comprador»: tabla con el monto máximo de una orden en S/ y en US$ por comprador (y compañía). Al confirmar una orden de compra cuyo total (con impuestos) supera el límite de su comprador, el sistema no la deja confirmar y muestra «Fuera del monto permitido» con el monto de la orden y el límite; en borrador se ve un aviso amarillo en la orden, y una orden ya confirmada tampoco puede subir por encima del límite. Orden en US$ contra el límite en US$; en soles u otra moneda (convertida a soles) contra el límite en S/. Límite en 0 o comprador sin fila = sin límite. Edita la tabla el Administrador de compras.
+
+## 2026-12-06 — promin_rrhh_contratos (19.0.1.3.0) y promin_rrhh_vacaciones (19.0.1.0.0)
+- **Motivo:** observaciones de RRHH de PROMIN (Alicia Quispe) en la reunión del 04/12: la Modalidad del contrato debe ser una tabla con mantenimiento en Configuración, y en Vacaciones → Reportes necesitan un reporte con el formato de la hoja «VACACIONES» de su Excel.
+- **Modalidad de contrato (promin_rrhh_contratos 1.3.0):** «Modalidad» deja de ser texto libre y pasa a ser una lista desplegable alimentada por una tabla nueva, Portal PROMIN → Configuración → «Modalidades de contrato» (alta, baja y archivado por RRHH). Se cargan 10 modalidades de uso común (inicio o incremento de actividad, necesidad de mercado, reconversión empresarial, ocasional, suplencia, emergencia, obra o servicio específico, intermitente, temporada y plazo indeterminado). La migración convierte los textos ya cargados en contratos: cada texto distinto pasa a la tabla (o se une a la modalidad que ya tenga ese nombre) y los contratos quedan enlazados, sin perder datos. En el contrato solo se elige de la lista; las modalidades nuevas se crean en Configuración.
+- **Consolidado de Vacaciones (promin_rrhh_vacaciones 1.0.0, módulo nuevo):** Vacaciones → Reportes → «Consolidado de Vacaciones». Por empleado y periodo anual: saldo anterior, periodo, salidas (fecha de salida y de ingreso), días gozados y días pendientes. Se arma con las asignaciones y solicitudes aprobadas del tipo de permiso de vacaciones; se ve en pantalla o se exporta a Excel con el mismo diseño de la hoja de RRHH. Días gozados en días calendario (como la hoja), pendientes = saldo anterior + días del periodo − gozados.
+
 ## 2026-12-04 — promin_control_obligaciones_financieras (19.0.1.6.0)
 - **Motivo:** PROMIN pidió controlar las líneas de crédito con sus sub productos: que la distribución cuadre con la línea aprobada y poder trabajar con bancos que permiten mover saldo entre sub productos.
 - **Suma de sub productos:** al guardar una línea de crédito, la suma de la «Utilización máxima» de sus sub productos debe ser igual a la «Línea aprobada»; si es mayor o menor no deja guardar y muestra la diferencia. El formulario muestra «Distribuido en sub productos» y «Por distribuir». Las líneas ya cargadas que no cuadren darán el error la próxima vez que se guarden. Un sub producto con tope 0 ya no significa «sin tope»: todo el monto de la línea se reparte entre los sub productos.

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_compra_limite_list" model="ir.ui.view">
+        <field name="name">promin.compra.limite.list</field>
+        <field name="model">promin.compra.limite</field>
+        <field name="arch" type="xml">
+            <list string="Límites por comprador" editable="bottom">
+                <field name="user_id"/>
+                <field name="limite_pen"/>
+                <field name="limite_usd"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_compra_limite_search" model="ir.ui.view">
+        <field name="name">promin.compra.limite.search</field>
+        <field name="model">promin.compra.limite</field>
+        <field name="arch" type="xml">
+            <search string="Límites por comprador">
+                <field name="user_id"/>
+                <filter string="Archivados" name="archivados" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_promin_compra_limite" model="ir.actions.act_window">
+        <field name="name">Límites por comprador</field>
+        <field name="res_model">promin.compra.limite</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="promin_compra_limite_search"/>
+    </record>
+
+    <menuitem id="menu_promin_compra_limite" name="Límites por comprador"
+              parent="purchase.menu_purchase_config" sequence="35"
+              action="action_promin_compra_limite" groups="purchase.group_purchase_manager"/>
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_promin_orden_venta" model="ir.ui.view">
+        <field name="name">purchase.order.form.promin.orden.venta</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="promin_sale_order_id" options="{'no_create': True, 'no_quick_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_tree_promin_orden_venta" model="ir.ui.view">
+        <field name="name">purchase.order.list.promin.orden.venta</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="promin_sale_order_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_kpis_tree_promin_orden_venta" model="ir.ui.view">
+        <field name="name">purchase.order.kpis.list.promin.orden.venta</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="promin_sale_order_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_search_promin_orden_venta" model="ir.ui.view">
+        <field name="name">purchase.order.search.promin.orden.venta</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="promin_sale_order_id"/>
+                <filter string="Con orden de venta" name="promin_con_ov"
+                        domain="[('promin_sale_order_id', '!=', False)]"/>
+                <filter string="Sin orden de venta" name="promin_sin_ov"
+                        domain="[('promin_sale_order_id', '=', False)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
