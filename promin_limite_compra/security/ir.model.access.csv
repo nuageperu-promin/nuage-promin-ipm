@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_compra_limite_user,promin.compra.limite user,model_promin_compra_limite,purchase.group_purchase_user,1,0,0,0
+access_promin_compra_limite_manager,promin.compra.limite manager,model_promin_compra_limite,purchase.group_purchase_manager,1,1,1,1

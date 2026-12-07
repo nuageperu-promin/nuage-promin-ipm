@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_importacion_wizard_form" model="ir.ui.view">
+        <field name="name">promin.importacion.wizard.form</field>
+        <field name="model">promin.importacion.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Control de importaciones">
+                <group>
+                    <group>
+                        <field name="fecha_desde"/>
+                        <field name="fecha_hasta"/>
+                        <field name="tipo_oc_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                        <field name="incluir_borradores"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <div class="text-muted">
+                    Por cada orden de compra de importación confirmada: el valor de la mercadería y los gastos
+                    asociados (flete, aduanas, agente, etc.) tomados de los costos en destino de sus recepciones.
+                    Montos en la moneda de la compañía.
+                </div>
+                <footer>
+                    <button name="action_ver_pivote" type="object" string="Ver por OC y concepto" class="btn-primary"/>
+                    <button name="action_ver_lista" type="object" string="Ver detalle"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="promin_importacion_linea_list" model="ir.ui.view">
+        <field name="name">promin.importacion.linea.list</field>
+        <field name="model">promin.importacion.linea</field>
+        <field name="arch" type="xml">
+            <list string="Control de importaciones" create="0" edit="0" delete="0"
+                  decoration-muted="tipo_linea == 'mercaderia'">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="fecha_oc"/>
+                <field name="tipo_linea"/>
+                <field name="concepto"/>
+                <field name="costo_destino" optional="show"/>
+                <field name="fecha_costo" optional="show"/>
+                <field name="factura_id" optional="show"/>
+                <field name="oc_currency_id" column_invisible="1"/>
+                <field name="total_oc" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="monto" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_importacion_linea_pivot" model="ir.ui.view">
+        <field name="name">promin.importacion.linea.pivot</field>
+        <field name="model">promin.importacion.linea</field>
+        <field name="arch" type="xml">
+            <pivot string="Control de importaciones">
+                <field name="order_id" type="row"/>
+                <field name="concepto" type="col"/>
+                <field name="monto" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="promin_importacion_linea_graph" model="ir.ui.view">
+        <field name="name">promin.importacion.linea.graph</field>
+        <field name="model">promin.importacion.linea</field>
+        <field name="arch" type="xml">
+            <graph string="Gastos por concepto" type="bar">
+                <field name="concepto"/>
+                <field name="monto" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="promin_importacion_linea_search" model="ir.ui.view">
+        <field name="name">promin.importacion.linea.search</field>
+        <field name="model">promin.importacion.linea</field>
+        <field name="arch" type="xml">
+            <search string="Control de importaciones">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="concepto"/>
+                <filter string="Solo gastos" name="solo_gastos" domain="[('tipo_linea', '=', 'gasto')]"/>
+                <filter string="Solo mercadería" name="solo_mercaderia" domain="[('tipo_linea', '=', 'mercaderia')]"/>
+                <group>
+                    <filter string="Orden de compra" name="g_oc" context="{'group_by': 'order_id'}"/>
+                    <filter string="Proveedor" name="g_proveedor" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Concepto" name="g_concepto" context="{'group_by': 'concepto'}"/>
+                    <filter string="Mes de la OC" name="g_mes" context="{'group_by': 'fecha_oc:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_promin_importacion_wizard" model="ir.actions.act_window">
+        <field name="name">Control de importaciones</field>
+        <field name="res_model">promin.importacion.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_promin_importacion_control" name="Control de importaciones"
+              parent="purchase.purchase_report_main" sequence="40"
+              action="action_promin_importacion_wizard" groups="purchase.group_purchase_user"/>
+</odoo>

@@ -19,8 +19,10 @@ class RrhhContrato(models.Model):
                                  default=lambda self: self.env.company)
     tipo = fields.Selection([('contrato', 'Contrato'), ('adenda', 'Adenda')],
                             string='Tipo', required=True, default='contrato', tracking=True)
-    modalidad = fields.Char(string='Modalidad', tracking=True,
-                            help='Ej.: Contrato por necesidad de mercado, plazo indeterminado, periodo de prueba.')
+    modalidad_id = fields.Many2one(
+        'promin.rrhh.contrato.modalidad', string='Modalidad', tracking=True, ondelete='restrict',
+        help='Ej.: por necesidad de mercado, por inicio o incremento de actividad, plazo indeterminado. '
+             'Se administra en Portal PROMIN > Configuración > Modalidades de contrato.')
     contrato_padre_id = fields.Many2one(
         'promin.rrhh.contrato', string='Contrato que modifica', ondelete='set null',
         domain="[('employee_id', '=', employee_id), ('tipo', '=', 'contrato')]",

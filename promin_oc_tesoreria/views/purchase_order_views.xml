@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Formulario: botón en la cabecera y fecha de envío -->
+    <record id="purchase_order_form_promin_tesoreria" model="ir.ui.view">
+        <field name="name">purchase.order.form.promin.tesoreria</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_cancel']" position="before">
+                <button name="action_enviar_tesoreria" type="object" string="Envío a Tesorería"
+                        class="btn-secondary"
+                        invisible="state not in ('purchase', 'done') or promin_fecha_tesoreria"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="promin_fecha_tesoreria" invisible="not promin_fecha_tesoreria"/>
+                <field name="promin_tesoreria_user_id" invisible="not promin_fecha_tesoreria"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Columna «Tesorería» en las listas de órdenes de compra -->
+    <record id="purchase_order_tree_promin_tesoreria" model="ir.ui.view">
+        <field name="name">purchase.order.list.promin.tesoreria</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="promin_fecha_tesoreria" string="Tesorería" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_kpis_tree_promin_tesoreria" model="ir.ui.view">
+        <field name="name">purchase.order.kpis.list.promin.tesoreria</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="promin_fecha_tesoreria" string="Tesorería" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Búsqueda: enviadas y pendientes de enviar -->
+    <record id="purchase_order_search_promin_tesoreria" model="ir.ui.view">
+        <field name="name">purchase.order.search.promin.tesoreria</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <filter string="Enviadas a Tesorería" name="promin_en_tesoreria"
+                        domain="[('promin_fecha_tesoreria', '!=', False)]"/>
+                <filter string="Pendientes de enviar a Tesorería" name="promin_sin_tesoreria"
+                        domain="[('state', 'in', ('purchase', 'done')), ('promin_fecha_tesoreria', '=', False)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

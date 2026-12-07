@@ -17,7 +17,7 @@
                     <field name="promin_contrato_ids" context="{'default_employee_id': id}">
                         <list>
                             <field name="tipo"/>
-                            <field name="modalidad"/>
+                            <field name="modalidad_id"/>
                             <field name="fecha_inicio"/>
                             <field name="fecha_fin"/>
                             <field name="currency_id" column_invisible="1"/>

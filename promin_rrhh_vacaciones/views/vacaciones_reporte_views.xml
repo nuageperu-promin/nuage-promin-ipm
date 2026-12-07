@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_vacaciones_reporte_wizard_form" model="ir.ui.view">
+        <field name="name">promin.vacaciones.reporte.wizard.form</field>
+        <field name="model">promin.vacaciones.reporte.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Consolidado de Vacaciones">
+                <group>
+                    <group>
+                        <field name="fecha_corte"/>
+                        <field name="anio_desde"/>
+                        <field name="anio_hasta"/>
+                    </group>
+                    <group>
+                        <field name="holiday_status_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="employee_ids" widget="many2many_tags"/>
+                    </group>
+                </group>
+                <div class="text-muted">
+                    Por empleado y periodo anual: saldo anterior, salidas, días gozados (días calendario) y
+                    días pendientes. Solo cuentan las vacaciones aprobadas que empiezan hasta la fecha de corte.
+                </div>
+                <footer>
+                    <button name="action_ver" type="object" string="Ver en pantalla" class="btn-primary"/>
+                    <button name="action_exportar_excel" type="object" string="Exportar a Excel"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="promin_vacaciones_reporte_linea_list" model="ir.ui.view">
+        <field name="name">promin.vacaciones.reporte.linea.list</field>
+        <field name="model">promin.vacaciones.reporte.linea</field>
+        <field name="arch" type="xml">
+            <list string="Consolidado de Vacaciones" create="0" edit="0" delete="0"
+                  decoration-danger="pendientes &lt; 0">
+                <field name="employee_id"/>
+                <field name="fecha_ingreso" optional="show"/>
+                <field name="anio" options="{'format': false}"/>
+                <field name="periodo_desde"/>
+                <field name="periodo_hasta"/>
+                <field name="saldo_anterior" sum="Total"/>
+                <field name="devengado" sum="Total"/>
+                <field name="gozados" sum="Total"/>
+                <field name="pendientes" sum="Total"/>
+                <field name="detalle_salidas" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_vacaciones_reporte_linea_search" model="ir.ui.view">
+        <field name="name">promin.vacaciones.reporte.linea.search</field>
+        <field name="model">promin.vacaciones.reporte.linea</field>
+        <field name="arch" type="xml">
+            <search string="Consolidado de Vacaciones">
+                <field name="employee_id"/>
+                <filter string="Con días pendientes" name="con_pendientes" domain="[('pendientes', '&gt;', 0)]"/>
+                <group>
+                    <filter string="Empleado" name="g_empleado" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Año" name="g_anio" context="{'group_by': 'anio'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_promin_vacaciones_reporte_wizard" model="ir.actions.act_window">
+        <field name="name">Consolidado de Vacaciones</field>
+        <field name="res_model">promin.vacaciones.reporte.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_promin_vacaciones_reporte" name="Consolidado de Vacaciones"
+              parent="hr_holidays.menu_hr_holidays_report" sequence="40"
+              action="action_promin_vacaciones_reporte_wizard"
+              groups="hr_holidays.group_hr_holidays_user"/>
+</odoo>
