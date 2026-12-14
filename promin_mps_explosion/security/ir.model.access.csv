@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_mps_explosion_wizard,promin.mps.explosion.wizard,model_promin_mps_explosion_wizard,mrp.group_mrp_user,1,1,1,1
+access_promin_mps_explosion_linea,promin.mps.explosion.linea,model_promin_mps_explosion_linea,mrp.group_mrp_user,1,1,1,1

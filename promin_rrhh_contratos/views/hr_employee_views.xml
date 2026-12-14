@@ -26,6 +26,7 @@
                             <field name="estado" widget="badge" decoration-success="estado == 'vigente'"
                                    decoration-warning="estado == 'por_vencer'" decoration-danger="estado == 'vencido'"/>
                             <field name="publicado"/>
+                            <field name="archivo_url" widget="url" text="Descargar PDF"/>
                         </list>
                     </field>
                     <separator string="Bonos"/>

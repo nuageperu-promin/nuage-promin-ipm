@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_maestro_wizard_form" model="ir.ui.view">
+        <field name="name">promin.maestro.wizard.form</field>
+        <field name="model">promin.maestro.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Maestro de personal">
+                <group>
+                    <group>
+                        <field name="fecha_corte"/>
+                        <field name="estado"/>
+                        <field name="anio_bonos"/>
+                    </group>
+                    <group>
+                        <field name="company_ids" widget="many2many_tags" groups="base.group_multi_company"/>
+                        <field name="department_ids" widget="many2many_tags"/>
+                    </group>
+                </group>
+                <div class="text-muted">
+                    Una fila por empleado con las columnas del modelo de RRHH. El contrato y los bonos son los vigentes
+                    a la fecha de corte; si no hay contrato vigente se muestra el último anterior. «Contrato adicional»
+                    es SI cuando hay una adenda vigente.
+                </div>
+                <footer>
+                    <button name="action_ver" type="object" string="Ver en pantalla" class="btn-primary"/>
+                    <button name="action_excel" type="object" string="Descargar Excel"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="promin_maestro_linea_list" model="ir.ui.view">
+        <field name="name">promin.maestro.linea.list</field>
+        <field name="model">promin.maestro.linea</field>
+        <field name="arch" type="xml">
+            <list string="Maestro de personal" create="0" edit="0" delete="0">
+                <field name="numero"/>
+                <field name="empresa" optional="hide"/>
+                <field name="fecha_ingreso"/>
+                <field name="permanencia"/>
+                <field name="fecha_cese"/>
+                <field name="tipo_trabajador"/>
+                <field name="tipo_documento" optional="hide"/>
+                <field name="dni"/>
+                <field name="nombre"/>
+                <field name="sexo" optional="hide"/>
+                <field name="fecha_nacimiento" optional="hide"/>
+                <field name="mes_nacimiento" optional="hide"/>
+                <field name="direccion" optional="hide"/>
+                <field name="distrito" optional="hide"/>
+                <field name="telefono" optional="hide"/>
+                <field name="correo" optional="hide"/>
+                <field name="area"/>
+                <field name="cargo"/>
+                <field name="remuneracion"/>
+                <field name="bono_encargatura"/>
+                <field name="bono_no_remunerativo"/>
+                <field name="bono_objetivos"/>
+                <field name="contrato_adicional" optional="hide"/>
+                <field name="tipo_contrato"/>
+                <field name="inicio_contrato"/>
+                <field name="venc_contrato"/>
+                <field name="estado_civil" optional="hide"/>
+                <field name="hijos" optional="hide"/>
+                <field name="inicio_encargatura" optional="hide"/>
+                <field name="venc_encargatura"/>
+                <field name="venc_prueba"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_maestro_linea_search" model="ir.ui.view">
+        <field name="name">promin.maestro.linea.search</field>
+        <field name="model">promin.maestro.linea</field>
+        <field name="arch" type="xml">
+            <search string="Maestro de personal">
+                <field name="nombre"/>
+                <field name="dni"/>
+                <field name="area"/>
+                <field name="cargo"/>
+                <group>
+                    <filter string="Área" name="g_area" context="{'group_by': 'area'}"/>
+                    <filter string="T. contrato" name="g_contrato" context="{'group_by': 'tipo_contrato'}"/>
+                    <filter string="T. trabajador" name="g_tipo" context="{'group_by': 'tipo_trabajador'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_promin_maestro_wizard" model="ir.actions.act_window">
+        <field name="name">Maestro de personal</field>
+        <field name="res_model">promin.maestro.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Catálogo «Tipo de trabajador» -->
+    <record id="promin_rrhh_tipo_trabajador_list" model="ir.ui.view">
+        <field name="name">promin.rrhh.tipo.trabajador.list</field>
+        <field name="model">promin.rrhh.tipo.trabajador</field>
+        <field name="arch" type="xml">
+            <list string="Tipos de trabajador" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_promin_rrhh_tipo_trabajador" model="ir.actions.act_window">
+        <field name="name">Tipos de trabajador</field>
+        <field name="res_model">promin.rrhh.tipo.trabajador</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_promin_rrhh_tipo_trabajador" name="Tipos de trabajador"
+              parent="promin_rrhh_contratos.menu_promin_rrhh_config" sequence="40"
+              action="action_promin_rrhh_tipo_trabajador" groups="hr.group_hr_manager"/>
+
+    <!-- Campo en la ficha del empleado, en la pestaña «Contratos» -->
+    <record id="view_employee_form_tipo_trabajador" model="ir.ui.view">
+        <field name="name">hr.employee.form.promin.tipo.trabajador</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="promin_rrhh_contratos.view_employee_form_contratos"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='promin_contrato_vigente_id']" position="before">
+                <field name="promin_tipo_trabajador_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

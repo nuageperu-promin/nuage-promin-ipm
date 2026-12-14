@@ -8,4 +8,13 @@
         <field name="state">code</field>
         <field name="code">action = records.action_promin_crear_acceso_portal()</field>
     </record>
+
+    <record id="server_action_promin_dato_replicar_ficha" model="ir.actions.server">
+        <field name="name">Copiar a la ficha del empleado</field>
+        <field name="model_id" ref="model_promin_portal_dato"/>
+        <field name="binding_model_id" ref="model_promin_portal_dato"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_replicar_ficha()</field>
+    </record>
 </odoo>
