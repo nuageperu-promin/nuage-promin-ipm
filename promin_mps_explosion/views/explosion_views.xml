@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_mps_explosion_wizard_form" model="ir.ui.view">
+        <field name="name">promin.mps.explosion.wizard.form</field>
+        <field name="model">promin.mps.explosion.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Explosión de Materiales">
+                <group>
+                    <group>
+                        <field name="mes"/>
+                        <field name="anio"/>
+                    </group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <div class="text-muted">
+                    Toma de cada producto del Programa maestro de producción la cantidad de la fila
+                    «Reabastecimiento» del mes indicado, la explota con la lista de materiales elegida en el MPS y
+                    resume por material: cantidad necesaria, existencia actual y cantidad a reabastecer.
+                </div>
+                <footer>
+                    <button name="action_calcular" type="object" string="Calcular" class="btn-primary"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="promin_mps_explosion_linea_list" model="ir.ui.view">
+        <field name="name">promin.mps.explosion.linea.list</field>
+        <field name="model">promin.mps.explosion.linea</field>
+        <field name="arch" type="xml">
+            <list string="Explosión de Materiales" create="0" edit="0" delete="0"
+                  decoration-danger="tipo == 'omitido' or por_reabastecer &gt; 0"
+                  decoration-success="tipo == 'material' and por_reabastecer == 0">
+                <field name="tipo" column_invisible="True"/>
+                <field name="periodo" optional="hide"/>
+                <field name="warehouse_id" optional="show"/>
+                <field name="product_id"/>
+                <field name="uom_id"/>
+                <field name="cantidad_necesaria"/>
+                <field name="existencia"/>
+                <field name="por_reabastecer"/>
+                <field name="en_mps" optional="show"/>
+                <field name="usado_en" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="promin_mps_explosion_linea_search" model="ir.ui.view">
+        <field name="name">promin.mps.explosion.linea.search</field>
+        <field name="model">promin.mps.explosion.linea</field>
+        <field name="arch" type="xml">
+            <search string="Explosión de Materiales">
+                <field name="product_id"/>
+                <field name="warehouse_id"/>
+                <filter string="Materiales" name="materiales" domain="[('tipo', '=', 'material')]"/>
+                <filter string="A reabastecer" name="por_reabastecer" domain="[('por_reabastecer', '&gt;', 0)]"/>
+                <filter string="Productos omitidos (sin lista)" name="omitidos" domain="[('tipo', '=', 'omitido')]"/>
+                <group>
+                    <filter string="Almacén" name="g_almacen" context="{'group_by': 'warehouse_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_promin_mps_explosion_wizard" model="ir.actions.act_window">
+        <field name="name">Explosión de Materiales</field>
+        <field name="res_model">promin.mps.explosion.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -27,6 +27,8 @@
                     <button name="action_aprobar" type="object" string="Aprobar" class="btn-primary"
                             invisible="state != 'pendiente'"/>
                     <button name="action_rechazar" type="object" string="Rechazar" invisible="state != 'pendiente'"/>
+                    <button name="action_replicar_ficha" type="object" string="Copiar a la ficha"
+                            invisible="state != 'aprobado' or replicado"/>
                     <field name="state" widget="statusbar" statusbar_visible="pendiente,aprobado"/>
                 </header>
                 <sheet>
@@ -52,6 +54,7 @@
                             <field name="reemplaza_id" readonly="1" invisible="not reemplaza_id"/>
                             <field name="revisado_por_id"/>
                             <field name="fecha_revision"/>
+                            <field name="replicado"/>
                         </group>
                     </group>
                     <group invisible="tipo != 'experiencia'">

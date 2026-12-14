@@ -6,6 +6,22 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 ---
 
 
+## 2026-12-13 — promin_mps_explosion (19.0.1.0.0)
+- **Motivo:** PROMIN (ID 11, Manufactura) pidió una «Explosión de Materiales» sobre el Programa maestro de producción: por mes y año, los materiales necesarios, la existencia y lo que falta por reabastecer.
+- **Acción:** módulo nuevo. Asistente mes/año en Manufactura → Planeación. Toma el «Reabastecimiento» del mes de cada producto, usa la lista de materiales elegida en el programa maestro y agrega por material con existencia y cantidad a reabastecer. El botón dentro de la pantalla del programa maestro queda pendiente.
+
+## 2026-12-13 — promin_rrhh_maestro (19.0.1.0.0)
+- **Motivo:** RRHH de PROMIN (ID 20) envió el modelo «Maestro de personal».
+- **Acción:** módulo nuevo. Reporte en Empleados → Reportes con las 31 columnas del modelo, vista en pantalla y descarga en Excel. Filtros: compañía, fecha de corte, personal activo o cesado, áreas y año de los bonos. Toma contratos, modalidad y bonos de promin_rrhh_contratos y agrega el catálogo «Tipo de trabajador».
+
+## 2026-12-13 — promin_portal_empleado (19.0.1.1.0) y promin_rrhh_contratos (19.0.1.3.1)
+- **Motivo:** RRHH de PROMIN (ID 23) pidió que lo que el personal adjunta en el portal quede en la ficha del empleado, y lo mismo desde Reclutamiento.
+- **Acción:** al aprobar un dato del portal se replica en la ficha: estudios y experiencia en Currículum, derechohabientes en Nómina PE, archivos en Documentos. Pestaña «Legajo (Portal)», botón y acción «Copiar a la ficha» para lo ya aprobado, y columna «Descargar PDF» en los contratos. Reclutamiento → empleado ya copia los adjuntos de forma nativa.
+
+## 2026-12-13 — promin_mrp_empleado_operacion (19.0.1.0.0)
+- **Motivo:** PROMIN (ID 16, Manufactura) pidió bloquear que un mismo empleado ejecute la misma operación en dos órdenes de fabricación a la vez.
+- **Acción:** módulo nuevo. Al pulsar Inicio, alerta si el empleado ya tiene tiempo abierto en una operación del mismo nombre en otra orden en progreso. El Inicio no avanza hasta pausar la otra o cambiar de empleado.
+
 
 ## 2026-12-07 — promin_oc_orden_venta (19.0.1.0.0)
 - **Motivo:** PROMIN pidió incluir en la cabecera de la orden de compra el número de la orden de venta (opcional), para relacionar las órdenes de compra con las de venta.

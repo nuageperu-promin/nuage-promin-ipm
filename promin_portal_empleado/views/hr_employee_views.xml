@@ -42,4 +42,40 @@
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'list', 'view_id': ref('promin_employee_acceso_list')})]"/>
     </record>
+
+    <!-- Pestaña «Legajo (Portal)» en la ficha del empleado -->
+    <record id="view_employee_form_promin_legajo" model="ir.ui.view">
+        <field name="name">hr.employee.form.promin.legajo</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Legajo (Portal)" name="promin_legajo" groups="hr.group_hr_user">
+                    <separator string="Datos aprobados enviados desde el Portal del Empleado"/>
+                    <field name="promin_portal_dato_ids" readonly="1">
+                        <list>
+                            <field name="tipo"/>
+                            <field name="nombre"/>
+                            <field name="numero"/>
+                            <field name="entidad" string="Institución / empresa"/>
+                            <field name="parentesco" optional="show"/>
+                            <field name="fecha_documento" optional="hide"/>
+                            <field name="fecha_inicio" optional="show"/>
+                            <field name="fecha_fin" optional="show"/>
+                            <field name="attachment_ids" widget="many2many_tags" string="Archivos"/>
+                            <field name="replicado" optional="show"/>
+                        </list>
+                    </field>
+                    <separator string="Documentos del empleado (incluye los del Portal y los de Reclutamiento)"/>
+                    <field name="promin_documento_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="create_date" string="Fecha"/>
+                            <field name="local_url" widget="url" text="Descargar"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
 </odoo>

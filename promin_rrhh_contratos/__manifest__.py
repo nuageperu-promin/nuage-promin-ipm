@@ -2,7 +2,7 @@
 # Copyright (c) 2026 NUAGE PERU SAC
 {
     'name': 'PROMIN - Historial de contratos',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.3.1',
     'category': 'Human Resources',
     'summary': 'Historial de contratos y adendas por empleado, con remuneración, bono, alertas de vencimiento y publicación en el Portal',
     'description': """

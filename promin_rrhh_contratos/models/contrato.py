@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 NUAGE PERU SAC
 from datetime import timedelta
+from urllib.parse import quote
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
@@ -50,8 +51,16 @@ class RrhhContrato(models.Model):
     documento_id = fields.Many2one('promin.portal.documento', string='Documento del portal',
                                    readonly=True, copy=False, ondelete='set null')
     publicado = fields.Boolean(string='Publicado en el portal', related='documento_id.publicado')
+    archivo_url = fields.Char(string='Contrato (PDF)', compute='_compute_archivo_url')
 
     # ------------------------------------------------------------------ cómputos
+    def _compute_archivo_url(self):
+        for rec in self:
+            # bin_size: pregunta si hay archivo sin cargar su contenido.
+            hay = rec.id and rec.with_context(bin_size=True).archivo
+            rec.archivo_url = '/web/content/%s/%d/archivo/%s?download=true' % (
+                rec._name, rec.id, quote(rec.archivo_nombre or 'contrato.pdf')) if hay else False
+
     @api.depends('tipo', 'employee_id.name', 'fecha_inicio')
     def _compute_name(self):
         for rec in self:

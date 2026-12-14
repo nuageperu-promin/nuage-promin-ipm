@@ -14,6 +14,11 @@ class HrEmployee(models.Model):
         'res.users', 'Usuario del Portal del Empleado', copy=False, index=True,
         ondelete='set null', domain=[('share', '=', True)],
         help='Usuario de portal con el que este empleado ingresa al Portal del Empleado.')
+    promin_portal_dato_ids = fields.One2many(
+        'promin.portal.dato', 'employee_id', string='Datos aprobados del portal',
+        domain=[('state', '=', 'aprobado')])
+    promin_documento_ids = fields.One2many(
+        'ir.attachment', 'res_id', string='Documentos del empleado', domain=[('res_model', '=', 'hr.employee')])
     promin_portal_dato_count = fields.Integer(
         'Datos del portal por aprobar', compute='_compute_promin_portal_dato_count')
 

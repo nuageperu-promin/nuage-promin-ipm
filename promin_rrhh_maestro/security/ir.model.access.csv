@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_rrhh_tipo_trabajador_user,promin.rrhh.tipo.trabajador user,model_promin_rrhh_tipo_trabajador,hr.group_hr_user,1,0,0,0
+access_promin_rrhh_tipo_trabajador_manager,promin.rrhh.tipo.trabajador manager,model_promin_rrhh_tipo_trabajador,hr.group_hr_manager,1,1,1,1
+access_promin_maestro_wizard,promin.maestro.wizard,model_promin_maestro_wizard,hr.group_hr_user,1,1,1,1
+access_promin_maestro_linea,promin.maestro.linea,model_promin_maestro_linea,hr.group_hr_user,1,1,1,1
