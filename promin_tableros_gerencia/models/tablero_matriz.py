@@ -95,7 +95,7 @@ class ProminTableroMatriz(models.Model):
     linea_id = fields.Many2one('product.category', string='Línea', readonly=True)
     marca_id = fields.Many2one('promin.marca', string='Marca', readonly=True)
     tipo_inventario = fields.Selection(
-        [('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('E', 'E')],
+        [('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('E', 'E'), ('N', 'N')],
         string='ABC', readonly=True)
     product_id = fields.Many2one('product.product', string='Producto', readonly=True)
     codigo = fields.Char(string='Código', readonly=True)

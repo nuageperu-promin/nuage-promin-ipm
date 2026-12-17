@@ -16,3 +16,10 @@ class TestAbcde(TransactionCase):
     def test_corrida_no_falla(self):
         corrida = self.env['promin.abcde.corrida']._ejecutar(self.env.company)
         self.assertTrue(corrida.exists())
+
+    def test_producto_nuevo_es_n(self):
+        """Un producto recién creado queda como N y la corrida no lo pasa a E."""
+        p = self.env['product.template'].create({'name': 'Producto de prueba N', 'is_storable': True})
+        self.assertEqual(p.promin_tipo_inventario, 'N')
+        self.env['promin.abcde.corrida']._ejecutar(self.env.company)
+        self.assertEqual(p.promin_tipo_inventario, 'N')

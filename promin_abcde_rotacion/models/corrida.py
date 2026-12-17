@@ -100,8 +100,15 @@ class AbcdeCorrida(models.Model):
             m, ml = meses.get(p.id, (0, 0))
             if ml == 0 and p.create_date and p.create_date.date() > desde_largo:
                 # Producto nuevo sin movimiento: aún no puede considerarse E.
-                p.write({'promin_abc_meses': 0, 'promin_abc_meses_largo': 0,
-                         'promin_abc_fecha': hoy})
+                # Si no tiene tipo, queda como N (nuevo); si ya tiene uno, no se toca.
+                vals = {'promin_abc_meses': 0, 'promin_abc_meses_largo': 0,
+                        'promin_abc_fecha': hoy}
+                if not p.promin_tipo_inventario:
+                    vals['promin_tipo_inventario'] = 'N'
+                    lineas.append((0, 0, {
+                        'product_tmpl_id': p.id, 'anterior': False,
+                        'nuevo': 'N', 'meses': 0, 'meses_largo': 0}))
+                p.write(vals)
                 continue
             nuevo = self._clasificar(company, m, ml)
             anterior = p.promin_tipo_inventario
@@ -139,9 +146,9 @@ class AbcdeCorridaLinea(models.Model):
                                  index=True)
     product_tmpl_id = fields.Many2one('product.template', string='Producto', required=True,
                                       ondelete='cascade')
-    anterior = fields.Selection([('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('E', 'E')],
+    anterior = fields.Selection([('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('E', 'E'), ('N', 'N')],
                                 string='Tipo anterior')
-    nuevo = fields.Selection([('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('E', 'E')],
+    nuevo = fields.Selection([('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('E', 'E'), ('N', 'N')],
                              string='Tipo nuevo')
     meses = fields.Integer(string='Meses con mov. (12 m)')
     meses_largo = fields.Integer(string='Meses con mov. (18 m)')

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_sale_order_form_fecha_entrega" model="ir.ui.view">
+        <field name="name">sale.order.form.promin.fecha.entrega</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Cotización: plazo en días. Orden de venta confirmada: fecha de entrega por ítem. -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='customer_lead']" position="attributes">
+                <attribute name="column_invisible">parent.state in ['sale', 'done']</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='customer_lead']" position="after">
+                <field name="promin_fecha_entrega" width="110px"
+                       column_invisible="parent.state not in ['sale', 'done']"
+                       readonly="parent.state not in ['sale'] or is_downpayment"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

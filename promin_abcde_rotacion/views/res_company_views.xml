@@ -27,7 +27,7 @@
                     <div class="text-muted">
                         A, B y C se miden en los últimos 12 meses. D = al menos 1 mes con movimiento en los últimos 18 sin llegar a C.
                         E = sin movimiento en 18 meses. Un producto creado dentro de la ventana de 18 meses
-                        que aún no tuvo movimiento no se clasifica como E.
+                        que aún no tuvo movimiento no se clasifica como E: queda como N (nuevo) si no tiene tipo.
                     </div>
                 </page>
             </xpath>

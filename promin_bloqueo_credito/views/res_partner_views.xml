@@ -5,14 +5,30 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="account.view_partner_property_form"/>
         <field name="arch" type="xml">
+            <!-- Ventas: S/ y US$ en la misma fila (la fila estándar es un div o_row). -->
+            <xpath expr="//field[@name='use_partner_credit_limit']" position="before">
+                <span class="fw-bold">S/</span>
+            </xpath>
+            <xpath expr="//field[@name='credit_limit']" position="after">
+                <span class="fw-bold ms-3">US$</span>
+                <field name="promin_usa_limite_credito_usd"/>
+                <field name="promin_limite_credito_usd" widget="monetary" options="{'currency_field': 'promin_usd_id'}"
+                       invisible="not promin_usa_limite_credito_usd"/>
+            </xpath>
             <xpath expr="//field[@name='credit_limit']/ancestor::group[1]" position="inside">
                 <field name="currency_id" invisible="1"/>
+                <field name="promin_usd_id" invisible="1"/>
                 <field name="promin_bloquear_venta"/>
-                <label for="promin_usa_limite_compras"/>
+                <label for="promin_usa_limite_compras" string="Límite de Crédito Compras"/>
                 <div class="o_row">
+                    <span class="fw-bold">S/</span>
                     <field name="promin_usa_limite_compras"/>
                     <field name="promin_limite_compras" widget="monetary" options="{'currency_field': 'currency_id'}"
                            invisible="not promin_usa_limite_compras"/>
+                    <span class="fw-bold ms-3">US$</span>
+                    <field name="promin_usa_limite_compras_usd"/>
+                    <field name="promin_limite_compras_usd" widget="monetary" options="{'currency_field': 'promin_usd_id'}"
+                           invisible="not promin_usa_limite_compras_usd"/>
                 </div>
                 <field name="promin_bloquear_compra"/>
             </xpath>

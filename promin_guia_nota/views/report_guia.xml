@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- La plantilla original solo imprime la nota cuando la guía es electrónica y ya tiene número.
+         Aquí la nota se imprime siempre que exista, en un recuadro de Observaciones. -->
+    <template id="cpe_guia_plantilla_n1_nota" inherit_id="solse_pe_cpe_guias.cpe_guia_plantilla_n1">
+        <xpath expr="//p[@name='note']" position="replace"/>
+        <xpath expr="//div[@name='signature']" position="before">
+            <div t-if="o.note" name="promin_nota"
+                 style="border: 1px solid #ddd; border-radius: 6px; padding: 6px 10px; margin-top: 8px;">
+                <strong>OBSERVACIONES</strong>
+                <div t-field="o.note"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

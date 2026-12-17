@@ -42,7 +42,7 @@ class ProminTableroInventario(models.Model):
     familia_id = fields.Many2one('product.category', string='Familia', readonly=True)
     categ_id = fields.Many2one('product.category', string='Subfamilia / categoría', readonly=True)
     tipo_inventario = fields.Selection(
-        [('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('E', 'E')],
+        [('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('E', 'E'), ('N', 'N')],
         string='Tipo de Inventario', readonly=True)
     cantidad = fields.Float(string='Stock', readonly=True)
     costo_unit_usd = fields.Float(string='Costo unitario US$', readonly=True, digits=(16, 4))

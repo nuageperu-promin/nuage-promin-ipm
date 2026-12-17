@@ -16,7 +16,8 @@ class PurchaseOrder(models.Model):
 
     @api.depends('partner_id', 'amount_total', 'currency_id', 'state', 'order_line.price_total',
                  'partner_id.promin_bloquear_compra', 'partner_id.promin_limite_compras',
-                 'partner_id.promin_usa_limite_compras')
+                 'partner_id.promin_usa_limite_compras', 'partner_id.promin_limite_compras_usd',
+                 'partner_id.promin_usa_limite_compras_usd')
     def _compute_promin_compra_credito(self):
         for order in self:
             aviso = order._promin_aviso_limite()
@@ -32,18 +33,23 @@ class PurchaseOrder(models.Model):
         proveedor = self.partner_id.commercial_partner_id
         company = self.company_id or self.env.company
         proveedor_c = proveedor.with_company(company)
-        if not proveedor_c.promin_usa_limite_compras:
+        moneda_orden = self.currency_id
+        # Cada moneda tiene su propia línea: S/ (moneda de la compañía) o US$. Otra moneda: sin control.
+        if moneda_orden == company.currency_id:
+            usa, limite = proveedor_c.promin_usa_limite_compras, proveedor_c.promin_limite_compras
+        elif moneda_orden.name == 'USD':
+            usa, limite = proveedor_c.promin_usa_limite_compras_usd, proveedor_c.promin_limite_compras_usd
+        else:
             return ''
-        limite = proveedor_c.promin_limite_compras
-        deuda = self._promin_deuda_proveedor(proveedor, company)
-        sin_facturar = self._promin_ordenes_sin_facturar(proveedor, company)
-        actual = self.currency_id._convert(
-            self.amount_total, company.currency_id, company,
-            self.date_order or fields.Date.context_today(self))
+        if not usa:
+            return ''
+        deuda = self._promin_deuda_proveedor(proveedor, company, moneda_orden)
+        sin_facturar = self._promin_ordenes_sin_facturar(proveedor, company, moneda_orden)
+        actual = self.amount_total
         total = deuda + sin_facturar + actual
         if total <= limite:
             return ''
-        moneda = company.currency_id.symbol or company.currency_id.name
+        moneda = moneda_orden.symbol or moneda_orden.name
         return _(
             '%(prov)s superaría su límite de crédito de compras (%(mon)s %(limite)s): deuda '
             'pendiente %(deuda)s + órdenes sin facturar %(sinf)s + esta orden %(actual)s = %(total)s.',
@@ -51,19 +57,21 @@ class PurchaseOrder(models.Model):
             deuda='{:,.2f}'.format(deuda), sinf='{:,.2f}'.format(sin_facturar),
             actual='{:,.2f}'.format(actual), total='{:,.2f}'.format(total))
 
-    def _promin_deuda_proveedor(self, proveedor, company):
-        """Saldo pendiente de pago al proveedor (cuentas por pagar publicadas), en moneda de la compañía."""
+    def _promin_deuda_proveedor(self, proveedor, company, moneda):
+        """Saldo pendiente de pago al proveedor (cuentas por pagar publicadas), solo en la moneda dada."""
         grupos = self.env['account.move.line'].sudo()._read_group(
             [('partner_id', 'child_of', proveedor.id), ('company_id', '=', company.id),
-             ('parent_state', '=', 'posted'), ('account_id.account_type', '=', 'liability_payable')],
-            aggregates=['balance:sum'])
+             ('parent_state', '=', 'posted'), ('account_id.account_type', '=', 'liability_payable'),
+             ('currency_id', '=', moneda.id)],
+            aggregates=['amount_residual_currency:sum'])
         return (-(grupos[0][0] or 0.0) if grupos else 0.0) + 0.0  # evita «-0.00»
 
-    def _promin_ordenes_sin_facturar(self, proveedor, company):
-        """Órdenes de compra confirmadas, parte aún no facturada, en moneda de la compañía."""
+    def _promin_ordenes_sin_facturar(self, proveedor, company, moneda):
+        """Órdenes de compra confirmadas, parte aún no facturada, solo las de la moneda dada."""
         ordenes = self.env['purchase.order'].sudo().search([
             ('partner_id', 'child_of', proveedor.id), ('company_id', '=', company.id),
-            ('state', 'in', ('purchase', 'done')), ('id', '!=', self._origin.id or 0)])
+            ('state', 'in', ('purchase', 'done')), ('id', '!=', self._origin.id or 0),
+            ('currency_id', '=', moneda.id)])
         total = 0.0
         for orden in ordenes:
             importe = 0.0
@@ -73,8 +81,7 @@ class PurchaseOrder(models.Model):
                 pendiente = linea.product_qty - linea.qty_invoiced
                 if pendiente > 0:
                     importe += linea.price_total * pendiente / linea.product_qty
-            total += orden.currency_id._convert(
-                importe, company.currency_id, company, orden.date_order or fields.Date.today())
+            total += importe
         return total
 
     def _promin_validar_credito(self):
