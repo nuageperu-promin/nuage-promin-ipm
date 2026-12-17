@@ -5,6 +5,23 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
+## 2026-12-17 — promin_ov_fecha_entrega (19.0.1.0.0)
+- **Motivo:** Ventas de PROMIN pidió que, al convertir la cotización (que trabaja con plazo en días) en orden de venta, el sistema solicite la fecha de entrega de cada ítem. Odoo 19 solo trae el plazo en días por línea y una fecha de entrega global en la cabecera.
+- **Acción:** módulo nuevo. Campo «Fecha de entrega» en la línea de la orden de venta. Al pulsar Confirmar se abre una ventana con los ítems de bienes y la fecha sugerida (fecha de la orden + plazo en días); no deja confirmar con fechas vacías ni anteriores a hoy. La orden confirmada muestra la columna «Fecha de entrega» en lugar de «Plazo de entrega» y es editable; la cotización sigue con días. Confirmaciones sin pantalla (portal, automatizaciones) llenan la fecha con la sugerida. La entrega programada de cada ítem sigue su fecha, salvo que la cabecera tenga una fecha global. No cambia la fecha global ni los reportes.
+
+## 2026-12-17 — promin_guia_nota (19.0.1.0.0)
+- **Motivo:** PROMIN indicó que la observación escrita en la pestaña «Nota» de un reporte de ingreso no se imprimía.
+- **Acción:** módulo nuevo. La plantilla de guía de solse_pe_cpe_guias solo imprimía la nota si la guía era electrónica y ya tenía número. Ahora la nota se imprime siempre que exista, en un recuadro «Observaciones» antes de la firma; en guías electrónicas pasa de junto al QR a ese recuadro.
+
+## 2026-12-17 — promin_bloqueo_credito (19.0.2.0.0)
+- **Motivo:** PROMIN pidió dividir las líneas de crédito en S/ y US$, también para el control de ventas.
+- **Acción:** el contacto tiene ahora Límite de Crédito Ventas y Límite de Crédito Compras, cada uno con su línea en S/ y en US$ (casilla y monto en la misma fila). Cada moneda se controla por separado, sin convertir: una orden en soles se compara con la línea en S/ y una en dólares con la de US$; otras monedas no se controlan. La línea en S/ de ventas es el límite de crédito nativo de Odoo y la de compras conserva los campos existentes, sin migración de datos. El aviso de crédito de ventas, antes con el mensaje nativo, ahora usa el saldo por cobrar y lo confirmado sin facturar en la misma moneda. Etiquetas en español.
+
+## 2026-12-17 — Tipo de Inventario «N» — promin_producto_clasificacion (19.0.1.2.0), promin_abcde_rotacion (19.0.1.3.0), promin_tableros_gerencia (19.0.0.6.1)
+- **Motivo:** PROMIN pidió agregar el tipo «N» (producto nuevo) al Tipo de Inventario.
+- **Acción:** el tipo «N» se agrega a la lista de tipos y es el valor por defecto de los productos nuevos. La corrida ABCDE asigna «N» a los productos nuevos sin movimiento y los registra en Cambios ABCDE; los tableros de gerencia reconocen el tipo «N».
+
+
 
 ## 2026-12-13 — promin_mps_explosion (19.0.1.0.0)
 - **Motivo:** PROMIN (ID 11, Manufactura) pidió una «Explosión de Materiales» sobre el Programa maestro de producción: por mes y año, los materiales necesarios, la existencia y lo que falta por reabastecer.

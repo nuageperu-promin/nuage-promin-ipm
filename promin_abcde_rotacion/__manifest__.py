@@ -2,7 +2,7 @@
 # Copyright (c) 2026 NUAGE PERU SAC
 {
     'name': 'PROMIN - Clasificación ABCDE automática por rotación',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.3.0',
     'category': 'Inventory',
     'summary': 'Actualiza automáticamente el Tipo de Inventario (A-E) según los meses con salida por venta (12 meses para A-C, 18 para D-E)',
     'description': """
