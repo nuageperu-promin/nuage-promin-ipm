@@ -36,6 +36,8 @@
                 <field name="tipo"/>
                 <field name="tercero"/>
                 <field name="referencia"/>
+                <field name="guia_remision"/>
+                <field name="factura"/>
                 <field name="lote" optional="show"/>
                 <field name="ingresos" sum="Ingresos"/>
                 <field name="salidas" sum="Salidas"/>
@@ -52,6 +54,8 @@
                 <field name="documento"/>
                 <field name="tercero"/>
                 <field name="referencia"/>
+                <field name="guia_remision"/>
+                <field name="factura"/>
                 <field name="tipo"/>
                 <field name="lote"/>
             </search>

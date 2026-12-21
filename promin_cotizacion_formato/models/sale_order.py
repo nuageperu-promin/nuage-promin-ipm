@@ -9,17 +9,17 @@ from odoo.tools import file_open
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
          'septiembre', 'octubre', 'noviembre', 'diciembre']
 
+# (clave, etiqueta impresa, palabras para reconocer el banco, cuenta en soles, cuenta en dólares).
+# Las cuentas de la última pareja son las del formato entregado por PROMIN: se imprimen solo si la compañía
+# no tiene registrada una cuenta de ese banco y esa moneda (Contabilidad > Configuración > Cuentas bancarias).
 BANCOS = [
-    ('bcp', ('bcp', 'crédito', 'credito')),
-    ('bbva', ('bbva',)),
-    ('scotiabank', ('scotia',)),
+    ('bcp', 'BCP', ('bcp', 'crédito', 'credito'), '193-1185925-0-38', '193-1189629-1-62'),
+    ('continental', 'CONTINENTAL', ('continental', 'bbva'), '0011-0380-0100016122', '0011-0380-0100016130'),
+    ('scotiabank', 'SCOTIABANK', ('scotia',), '000-0222445', '000-0444935'),
+    ('interbank', 'INTERBANK', ('interbank',), '200-3000333890', '200-3000333902'),
 ]
 
-IMPORTANTE_DEFECTO = (
-    'Cables sujeto a variación por diferencia de precios de cobre.\n'
-    'Monto mínimo de OC USD 1200 para ser entregados en sus almacenes, '
-    'caso contrario se debe coordinar el recojo.'
-)
+IMPORTANTE_DEFECTO = 'MATERIALES DE STOCK, SALVO VENTA PREVIA'
 
 _IMG_CACHE = {}
 
@@ -32,8 +32,29 @@ class SaleOrder(models.Model):
         help='Texto libre. Se edita en el bloque Entrega y se imprime en «Condiciones de venta» '
              'del reporte Cotización PROMIN.')
     promin_tolerancia = fields.Char(
-        'Tolerancia', default='Tolerancia en longitud de cables: +/-10%',
-        help='Se imprime en «Condiciones de venta» del reporte Cotización PROMIN.')
+        'Tolerancia de cables', default='+/- 10%',
+        help='Se imprime en «CABLES TOLERANCIA» del reporte Cotización PROMIN.')
+    promin_nro_reqs = fields.Char(
+        'N° de requerimientos', copy=True,
+        help='Se imprime en «N° DE REQS» del reporte Cotización PROMIN.')
+    promin_penalidad = fields.Char(
+        'Penalidad', default='NO SE ACEPTAN PENALIDADES',
+        help='Se imprime en «PENALIDAD» del reporte Cotización PROMIN.')
+    promin_embalaje = fields.Char(
+        'Embalaje', default='SEGÚN TIPO DE MATERIAL',
+        help='Se imprime en «EMBALAJE» del reporte Cotización PROMIN.')
+    promin_garantia = fields.Char(
+        'Garantía', default='SEGÚN NUESTRAS CONDICIONES COMERCIALES',
+        help='Se imprime en «GARANTIA» del reporte Cotización PROMIN.')
+    promin_nota = fields.Char(
+        'Nota', default='MONTO MINIMO DE OC US$1200.00 PARA SER ENTREGADO EN SUS ALMACENES',
+        help='Se imprime en «NOTA» del reporte Cotización PROMIN.')
+    promin_cables = fields.Char(
+        'Cables', default='SUJETO A VARIACIÓN POR DIFERENCIAS DE PRECIOS DEL CU',
+        help='Se imprime en «CABLES» del reporte Cotización PROMIN.')
+    promin_adj_info_tecnica = fields.Char(
+        'Adjunta informe técnico', copy=True,
+        help='Se imprime en «ADJ.INF.TECNICO» del reporte Cotización PROMIN. Ej.: SI N° de Pag.1.')
     promin_terminos_url = fields.Char(
         'Términos de venta (enlace)',
         default='https://www.proveedoresmineros.com/terminos-y-condiciones/',
@@ -45,7 +66,7 @@ class SaleOrder(models.Model):
              'Mientras esté marcado no se puede confirmar el pedido.')
     promin_importante = fields.Text(
         'Importante', default=IMPORTANTE_DEFECTO,
-        help='Bloque «IMPORTANTE» del reporte Cotización PROMIN. Una viñeta por línea.')
+        help='Línea «IMPORTANTE» del reporte Cotización PROMIN. Si hay varias líneas se imprimen una debajo de otra.')
 
     def action_confirm(self):
         if self.filtered('promin_sin_precios'):
@@ -118,27 +139,58 @@ class SaleOrder(models.Model):
         return 'IGV (%s%%)' % (('%g' % tasa))
 
     def _promin_cuentas_bancos(self):
-        """Cuentas de la compañía por banco (BCP, BBVA, Scotiabank), en Soles y Dólares.
+        """Cuentas por banco (BCP, Continental, Scotiabank, Interbank) en Soles y Dólares.
 
-        Lee las cuentas bancarias registradas en la compañía; reconoce el banco por su nombre.
-        La cuenta sin moneda cuenta como Soles.
+        Lee las cuentas bancarias de la compañía y reconoce el banco por su nombre (la cuenta sin moneda cuenta
+        como Soles). Si la compañía no tiene registrada la de un banco y moneda, usa la del formato de PROMIN.
         """
         self.ensure_one()
         cuentas = self.company_id.partner_id.bank_ids.sudo()
         tiene_moneda = 'currency_id' in self.env['res.partner.bank']._fields
         resultado = []
-        for clave, palabras in BANCOS:
+        for clave, etiqueta, palabras, def_soles, def_dolares in BANCOS:
             del_banco = cuentas.filtered(
                 lambda c: c.bank_id and any(p in (c.bank_id.name or '').lower() for p in palabras))
 
-            def numero(moneda):
+            def numero(moneda, defecto):
                 for c in del_banco:
                     mon = (c.currency_id.name if tiene_moneda and c.currency_id else 'PEN')
-                    if mon == moneda:
-                        return c.acc_number or ''
-                return ''
-            resultado.append({'banco': clave, 'soles': numero('PEN'), 'dolares': numero('USD')})
+                    if mon == moneda and c.acc_number:
+                        return c.acc_number
+                return defecto
+            resultado.append({'banco': clave, 'etiqueta': etiqueta,
+                              'soles': numero('PEN', def_soles), 'dolares': numero('USD', def_dolares)})
         return resultado
+
+    def _promin_cliente_contacto(self):
+        """(Cliente, Contacto): si el cliente de la cotización es una persona de una empresa, la empresa es el
+        cliente y la persona el contacto."""
+        self.ensure_one()
+        partner = self.partner_id
+        if partner and not partner.is_company and partner.parent_id:
+            return partner.parent_id.name or '', partner.name or ''
+        return (partner.name or ''), ''
+
+    def _promin_fecha_corta(self):
+        """Fecha de emisión como dd/mm/aa (ej. 16/12/26)."""
+        self.ensure_one()
+        f = fields.Datetime.context_timestamp(self, self.date_order) if self.date_order else False
+        return f.strftime('%d/%m/%y') if f else ''
+
+    def _promin_monto(self, valor):
+        """Monto con miles y dos decimales (sin símbolo: la moneda va en el encabezado)."""
+        return '{:,.2f}'.format(valor or 0.0)
+
+    def _promin_t_entrega(self, line):
+        """Plazo de entrega de la línea: «3 DIAS» (vacío si no tiene)."""
+        dias = int(line.customer_lead or 0)
+        return ('%d %s' % (dias, 'DIA' if dias == 1 else 'DIAS')) if dias > 0 else ''
+
+    def _promin_marca(self, product):
+        """Marca del producto (campo de promin_producto_clasificacion, si está instalado)."""
+        if product and 'promin_marca_id' in product.product_tmpl_id._fields:
+            return product.product_tmpl_id.promin_marca_id.name or ''
+        return ''
 
     def _promin_num(self, valor):
         """Cantidad sin ceros sobrantes: 100 → «100», 2.5 → «2.5»."""
@@ -166,13 +218,15 @@ class SaleOrder(models.Model):
         fecha = fields.Datetime.context_timestamp(self, self.date_order).date()
         return max((self.validity_date - fecha).days, 0)
 
-    def _promin_img(self, nombre):
+    def _promin_img(self, nombre, extension='png'):
         """Imagen del módulo como data URI (no depende de que wkhtmltopdf alcance el servidor)."""
-        if nombre not in _IMG_CACHE:
-            ruta = 'promin_cotizacion_formato/static/img/%s.png' % nombre
+        clave = '%s.%s' % (nombre, extension)
+        if clave not in _IMG_CACHE:
+            ruta = 'promin_cotizacion_formato/static/img/%s' % clave
+            mime = 'image/jpeg' if extension in ('jpg', 'jpeg') else 'image/png'
             with file_open(ruta, 'rb') as f:
-                _IMG_CACHE[nombre] = 'data:image/png;base64,' + base64.b64encode(f.read()).decode()
-        return _IMG_CACHE[nombre]
+                _IMG_CACHE[clave] = 'data:%s;base64,' % mime + base64.b64encode(f.read()).decode()
+        return _IMG_CACHE[clave]
 
     def _promin_precio_neto(self, line):
         """Precio unitario sin IGV (importe de la línea / cantidad), coherente con el Importe."""

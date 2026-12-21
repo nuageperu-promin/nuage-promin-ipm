@@ -9,14 +9,23 @@
             <xpath expr="//field[@name='delivery_status']" position="after">
                 <field name="promin_lugar_entrega" placeholder="Ej.: Almacén del cliente, Trujillo"/>
             </xpath>
+            <xpath expr="//field[@name='client_order_ref']" position="after">
+                <field name="promin_nro_reqs"/>
+            </xpath>
             <xpath expr="//field[@name='validity_date']" position="after">
                 <field name="promin_sin_precios" readonly="state not in ('draft', 'sent')"/>
             </xpath>
             <xpath expr="//page[@name='other_information']" position="inside">
                 <group name="promin_cotizacion" string="Cotización PROMIN (se imprime en el reporte)">
+                    <field name="promin_penalidad"/>
+                    <field name="promin_embalaje"/>
+                    <field name="promin_garantia"/>
+                    <field name="promin_importante"/>
+                    <field name="promin_nota"/>
+                    <field name="promin_adj_info_tecnica" placeholder="Ej.: SI N° de Pag.1"/>
+                    <field name="promin_cables"/>
                     <field name="promin_tolerancia"/>
                     <field name="promin_terminos_url"/>
-                    <field name="promin_importante" placeholder="Una viñeta por línea"/>
                 </group>
             </xpath>
         </field>

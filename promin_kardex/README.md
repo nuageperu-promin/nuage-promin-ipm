@@ -1,10 +1,16 @@
-# promin_kardex 19.0.1.1.0
+# promin_kardex 19.0.1.2.0
 
 Inventario → Reportes → **Kardex por producto**.
 
 1. Elegir producto, almacén (opcional) y rango de fechas.
-2. **Ver Kardex**: lista con stock anterior, cada movimiento (N° guía = nota de ingreso/salida, fecha, tipo de movimiento, cliente/proveedor, referencia OC / pedido / factura, lote o carrete, ingresos, salidas, stock actual) y total. Exportable a Excel (seleccionar filas → ⚙ Acción → Exportar).
+2. **Ver Kardex**: lista con stock anterior, cada movimiento (N° documento = nota de ingreso/salida, fecha, tipo de movimiento, cliente/proveedor, referencia OC / pedido, **guía de remisión**, **factura**, lote o carrete, ingresos, salidas, stock actual) y total. Exportable a Excel (seleccionar filas → ⚙ Acción → Exportar).
 3. **Imprimir PDF**: formato similar al Kardex actual de PROMIN.
 
 Criterios: solo ubicaciones internas del almacén elegido (o de toda la compañía); las transferencias internas entre ubicaciones del mismo alcance no se muestran. Los almacenes virtuales (aduanero, Miami, tránsito) se pueden consultar eligiéndolos; con `promin_almacen_virtual`, «todos los almacenes» los excluye.
 Depende de `purchase_stock` y `sale_stock`.
+
+## Guía de remisión y factura (19.0.1.2.0)
+- **Guía de remisión:** número de la guía electrónica (T001-…) del traslado, tomado de `solse_pe_cpe_guias`. Queda vacío si la guía aún no se emitió o si ese módulo no está instalado.
+- **Factura:** facturas publicadas de la línea de venta (salidas) o de compra (ingresos) del movimiento, incluidas las notas de crédito. Si la línea tiene varias facturas por entregas parciales, salen todas.
+- La columna **Referencia** conserva solo la OC / pedido de venta (antes incluía la factura). La columna «N° Guía / Documento» pasó a llamarse «N° Documento», porque es el número de la nota de ingreso/salida, no el de la guía de remisión.
+- Aplica también al PDF.

@@ -5,6 +5,18 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
+## 2026-12-21 — promin_cotizacion_formato (19.0.1.4.0)
+- **Motivo:** PROMIN envió el nuevo «FORMATO DE COTIZACION» (Excel, horizontal) y pidió reproducirlo igual.
+- **Acción:** el reporte «Cotización PROMIN» pasa a A4 horizontal con la cabecera (logo, datos de la compañía y recuadro RUC / COTIZACION / N°), los datos del cliente y de la cotización, la tabla de 11 columnas (ITEM, CANT., U/MEDIDA, CODIGO, DESCRIPCION, CATALOGO, MARCA, P.UNIT., DSCT%, V.TOTAL, T.ENTREGA) con «PRECIO SIN INCLUIR I.G.V», las condiciones de venta y las cuentas corrientes de BCP, Continental, Scotiabank e Interbank en dólares y soles. Textos editables en la cotización: Penalidad, Embalaje, Garantía, Nota, Cables, Adjunta informe técnico y el nuevo N° de requerimientos. Se conservan «Cotización sin precios», la lista de materiales y las fichas técnicas. CODIGO sale del código de barras y CATALOGO de la referencia interna; falta confirmar con PROMIN qué dato va en CODIGO. Si la compañía no tiene registrada la cuenta de un banco y moneda, se imprime la del formato.
+
+## 2026-12-21 — nuage_pe_oc (19.0.2.2.0)
+- **Motivo:** PROMIN consultó por los campos que salen vacíos en la OC en PDF (OUR REFERENCE, INCOTERMS, METHOD OF SHIPMENT).
+- **Acción:** «OUR REFERENCE» imprime la orden de venta de la OC. Nueva tabla «Vías de embarque» (Marítimo, Aéreo, Terrestre y Courier; Compras → Configuración) y campo «Vía de embarque» en la pestaña «Otra información», que se imprime en «METHOD OF SHIPMENT». El título pasa de «INCOTERMS 2000» a «INCOTERMS» y se imprime el código con la ubicación (ej. FOB Miami). El módulo ahora depende también de purchase_stock, de donde vienen los campos del Incoterm. Quedan pendientes de definir con PROMIN el campo «Aprobado por» y la aprobación de las jefaturas.
+
+## 2026-12-21 — promin_kardex (19.0.1.2.0)
+- **Motivo:** PROMIN pidió que el Kardex muestre una columna con la guía de remisión y otra con la factura.
+- **Acción:** columnas «Guía de remisión» y «Factura» en la lista, la búsqueda y el PDF. La guía sale del número de la guía electrónica emitida y la factura, de las facturas publicadas ligadas a la venta o a la compra. La columna «Referencia» queda solo con la OC y la venta, sin facturas, y «N° Guía / Documento» pasa a «N° Documento».
+
 ## 2026-12-17 — promin_ov_fecha_entrega (19.0.1.0.0)
 - **Motivo:** Ventas de PROMIN pidió que, al convertir la cotización (que trabaja con plazo en días) en orden de venta, el sistema solicite la fecha de entrega de cada ítem. Odoo 19 solo trae el plazo en días por línea y una fecha de entrega global en la cabecera.
 - **Acción:** módulo nuevo. Campo «Fecha de entrega» en la línea de la orden de venta. Al pulsar Confirmar se abre una ventana con los ítems de bienes y la fecha sugerida (fecha de la orden + plazo en días); no deja confirmar con fechas vacías ni anteriores a hoy. La orden confirmada muestra la columna «Fecha de entrega» en lugar de «Plazo de entrega» y es editable; la cotización sigue con días. Confirmaciones sin pantalla (portal, automatizaciones) llenan la fecha con la sugerida. La entrega programada de cada ítem sigue su fecha, salvo que la cabecera tenga una fecha global. No cambia la fecha global ni los reportes.

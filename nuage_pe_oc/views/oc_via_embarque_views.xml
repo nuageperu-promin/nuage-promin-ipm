@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="nuage_oc_via_embarque_list" model="ir.ui.view">
+        <field name="name">nuage.oc.via.embarque.list</field>
+        <field name="model">nuage.oc.via.embarque</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="oc_count"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="nuage_oc_via_embarque_search" model="ir.ui.view">
+        <field name="name">nuage.oc.via.embarque.search</field>
+        <field name="model">nuage.oc.via.embarque</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archivado" string="Archivadas" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="nuage_oc_via_embarque_action" model="ir.actions.act_window">
+        <field name="name">Vías de embarque</field>
+        <field name="res_model">nuage.oc.via.embarque</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="nuage_oc_via_embarque_menu" name="Vías de embarque" parent="purchase.menu_purchase_config"
+              action="nuage_oc_via_embarque_action" sequence="35"/>
+</odoo>

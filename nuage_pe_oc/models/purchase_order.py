@@ -12,6 +12,12 @@ class PurchaseOrder(models.Model):
         help='Define el prefijo de la numeración (PML, PMI, PMS...). Los tipos se administran en '
              'Compras → Configuración → Tipos de OC. El formato PDF (local o importación) se elige al imprimir.')
 
+    nuage_via_embarque_id = fields.Many2one(
+        'nuage.oc.via.embarque', string='Vía de embarque', copy=True, index=True, ondelete='restrict',
+        domain=[('active', '=', True)],
+        help='Se imprime en «METHOD OF SHIPMENT» del PDF. Las opciones se administran en '
+             'Compras → Configuración → Vías de embarque.')
+
     @api.model
     def _nuage_tipo_defecto(self):
         Tipo = self.env['nuage.oc.tipo']
