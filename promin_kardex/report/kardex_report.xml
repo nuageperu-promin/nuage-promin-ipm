@@ -24,11 +24,13 @@
                         <table class="table table-sm" style="font-size: 11px;">
                             <thead>
                                 <tr>
-                                    <th>N° Guía</th>
+                                    <th>N° Documento</th>
                                     <th>Fecha</th>
                                     <th>Tipo de movimiento</th>
                                     <th>Cliente / Proveedor</th>
                                     <th>Referencia</th>
+                                    <th>Guía de remisión</th>
+                                    <th>Factura</th>
                                     <th>Lote</th>
                                     <th class="text-end">Ingresos</th>
                                     <th class="text-end">Salidas</th>
@@ -37,7 +39,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td colspan="8"><strong>STOCK ANTERIOR</strong></td>
+                                    <td colspan="10"><strong>STOCK ANTERIOR</strong></td>
                                     <td class="text-end"><strong t-esc="'%.2f' % d['saldo_inicial']"/></td>
                                 </tr>
                                 <tr t-foreach="d['lineas']" t-as="l">
@@ -46,13 +48,15 @@
                                     <td t-esc="l['tipo']"/>
                                     <td t-esc="l['tercero']"/>
                                     <td t-esc="l['referencia']"/>
+                                    <td t-esc="l['guia_remision']"/>
+                                    <td t-esc="l['factura']"/>
                                     <td t-esc="l['lote']"/>
                                     <td class="text-end" t-esc="'%.2f' % l['ingresos']"/>
                                     <td class="text-end" t-esc="'%.2f' % l['salidas']"/>
                                     <td class="text-end" t-esc="'%.2f' % l['saldo']"/>
                                 </tr>
                                 <tr>
-                                    <td colspan="6"><strong>TOTAL PRODUCTO</strong></td>
+                                    <td colspan="8"><strong>TOTAL PRODUCTO</strong></td>
                                     <td class="text-end"><strong t-esc="'%.2f' % d['total_ingresos']"/></td>
                                     <td class="text-end"><strong t-esc="'%.2f' % d['total_salidas']"/></td>
                                     <td class="text-end"><strong t-esc="'%.2f' % d['saldo_final']"/></td>

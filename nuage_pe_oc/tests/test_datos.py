@@ -40,7 +40,23 @@ class TestDatos(unittest.TestCase):
         self.assertEqual(d['porcentaje_igv'], 18)
         self.assertEqual(d['total'], '52.51')
         self.assertEqual(d['comprador'], 'JUAN PEREZ')
+        self.assertEqual(d['referencia'], '')
         self.assertTrue(d['notas'])
+
+    def test_referencia_orden_venta(self):
+        orden = _orden()
+        orden.promin_sale_order_id = NS(name='S00156')
+        self.assertEqual(oc_datos.preparar_datos(orden)['referencia'], 'S00156')
+
+    def test_incoterm_y_via_embarque(self):
+        orden = _orden()
+        orden.incoterm_id = NS(code='FOB')
+        orden.incoterm_location = 'Miami'
+        orden.nuage_via_embarque_id = NS(name='Marítimo')
+        d = oc_datos.preparar_datos(orden)
+        self.assertEqual(d['incoterm'], 'FOB Miami')
+        self.assertEqual(d['metodo_envio'], 'Marítimo')
+        self.assertEqual(oc_datos.preparar_datos(_orden())['metodo_envio'], '')
 
     def test_importacion(self):
         d = oc_datos.preparar_datos(_orden('pms'), 'importacion')

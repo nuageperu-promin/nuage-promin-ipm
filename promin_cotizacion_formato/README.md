@@ -1,5 +1,23 @@
 # promin_cotizacion_formato
 
+**Versión 19.0.1.4.0: nuevo formato horizontal.** El reporte **Cotización PROMIN** se imprime en A4 horizontal y reproduce
+el «FORMATO DE COTIZACION» entregado por PROMIN (Excel de diciembre de 2026):
+- Cabecera: logo, datos de la compañía y recuadro RUC / COTIZACION / N°.
+- Cliente: CLIENTE, CONTACTO (si el cliente es una persona de una empresa), C.PAGO, VENDEDOR, N° DE REQS, L.ENTREGA, MONEDA,
+  E-MAIL y MOVIL (del vendedor), REFERENCIA, F.EMISION y VALIDEZ.
+- Tabla de 11 columnas: ITEM, CANT., U/MEDIDA, CODIGO (código de barras del producto), DESCRIPCION, CATALOGO (referencia
+  interna), MARCA, P.UNIT., DSCT%, V.TOTAL y T.ENTREGA (plazo de entrega de la línea, en días). Se completa con filas en
+  blanco hasta 8 ítems y termina en «PRECIO SIN INCLUIR I.G.V».
+- Condiciones: PENALIDAD, EMBALAJE, GARANTIA, IMPORTANTE, NOTA, ADJ.INF.TECNICO, CABLES y CABLES TOLERANCIA (textos editables
+  en la pestaña «Otra información», grupo «Cotización PROMIN»), enlace de condiciones comerciales y cuentas corrientes
+  (BCP, Continental, Scotiabank e Interbank, en dólares y soles).
+- Se conservan «Cotización sin precios», la lista de materiales bajo cada ítem y los enlaces a fichas técnicas.
+- Campo nuevo **N° de requerimientos** en la cotización, junto a la referencia del cliente.
+- Las cuentas se leen de Contabilidad > Configuración > Cuentas bancarias de la compañía (por nombre del banco y moneda);
+  si falta alguna se imprime la del formato de PROMIN.
+
+Lo que sigue describe el modelo anterior; las diferencias están arriba.
+
 Reporte **Cotización PROMIN** en el menú Imprimir de la cotización, con el modelo entregado por Proveedores Mineros.
 
 Contenido del PDF:

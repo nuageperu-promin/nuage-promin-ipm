@@ -1,3 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_nuage_oc_tipo_user,nuage.oc.tipo user,model_nuage_oc_tipo,purchase.group_purchase_user,1,0,0,0
 access_nuage_oc_tipo_manager,nuage.oc.tipo manager,model_nuage_oc_tipo,purchase.group_purchase_manager,1,1,1,1
+access_nuage_oc_via_embarque_user,nuage.oc.via.embarque user,model_nuage_oc_via_embarque,purchase.group_purchase_user,1,0,0,0
+access_nuage_oc_via_embarque_manager,nuage.oc.via.embarque manager,model_nuage_oc_via_embarque,purchase.group_purchase_manager,1,1,1,1

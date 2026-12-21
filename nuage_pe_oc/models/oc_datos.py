@@ -167,12 +167,16 @@ def preparar_datos(orden, formato='local'):
         'forma_pago': orden.payment_term_id.name if orden.payment_term_id else '',
         'moneda': moneda_nombre,
         'simbolo': simbolo,
-        'incoterm': orden.incoterm_id.code if orden.incoterm_id else '',
+        'incoterm': ' '.join(filter(None, [
+            orden.incoterm_id.code if orden.incoterm_id else '',
+            (getattr(orden, 'incoterm_location', '') or '') if orden.incoterm_id else ''])),
         'cotizacion': orden.partner_ref or '',
-        # Campos que Alicia aún debe definir (referencia, registro, método de envío, aprobador).
-        'referencia': '',
+        # «OUR REFERENCE»: número de la orden de venta ligada (campo de promin_oc_orden_venta,
+        # leído sin dependencia para que este módulo funcione también sin él).
+        'referencia': (getattr(getattr(orden, 'promin_sale_order_id', False), 'name', '') or ''),
+        # Campos que PROMIN aún debe definir (registro, aprobador).
         'registro': '',
-        'metodo_envio': '',
+        'metodo_envio': (getattr(getattr(orden, 'nuage_via_embarque_id', False), 'name', '') or ''),
         'aprobado_por': '',
         'entrega_nombre': destino.name or '',
         'entrega_direccion': direccion(destino),

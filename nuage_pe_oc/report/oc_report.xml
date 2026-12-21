@@ -247,7 +247,7 @@
                             <tr><td class="cen" style="border-right:1px solid #000;" t-out="d['forma_pago']"/></tr>
                             <tr><th class="hd cen2">CURRENCY/MONEDA</th></tr>
                             <tr><td class="cen" style="border-right:1px solid #000;" t-out="d['moneda']"/></tr>
-                            <tr><th class="hd cen2">INCOTERMS 2000</th><th class="hd">INVOICE TO</th></tr>
+                            <tr><th class="hd cen2">INCOTERMS</th><th class="hd">INVOICE TO</th></tr>
                             <tr>
                                 <td class="cen" style="border-right:1px solid #000;" t-out="d['incoterm']"/>
                                 <td rowspan="3" style="vertical-align:top;">

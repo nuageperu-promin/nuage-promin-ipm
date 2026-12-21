@@ -66,18 +66,33 @@ class KardexWizard(models.TransientModel):
 
     @api.model
     def _referencia(self, ml):
+        """Documentos de origen: orden de compra y/o pedido de venta (las facturas van en su columna)."""
         mv = ml.move_id
         partes = []
         if mv.purchase_line_id:
             partes.append(mv.purchase_line_id.order_id.name)
         if mv.sale_line_id:
             partes.append(mv.sale_line_id.order_id.name)
-            facturas = mv.sale_line_id.invoice_lines.move_id.filtered(
-                lambda m: m.state == 'posted')
-            partes += [f.name for f in facturas]
         if not partes and ml.picking_id.origin:
             partes.append(ml.picking_id.origin)
         return ' / '.join(p for p in partes if p)
+
+    @api.model
+    def _guia_remision(self, ml):
+        """Número de la guía de remisión electrónica (T001-xxxx) del traslado, si ya se emitió."""
+        pk = ml.picking_id
+        if 'pe_guide_number' not in pk._fields:
+            return ''  # solse_pe_cpe_guias no instalado
+        numero = pk.pe_guide_number
+        return numero if numero and numero != '/' else ''
+
+    @api.model
+    def _facturas(self, ml):
+        """Facturas publicadas de la línea de venta (cliente) o de compra (proveedor) del movimiento."""
+        mv = ml.move_id
+        lineas = mv.sale_line_id.invoice_lines | mv.purchase_line_id.invoice_lines
+        facturas = lineas.move_id.filtered(lambda m: m.state == 'posted')
+        return ' / '.join(dict.fromkeys(f.name for f in facturas if f.name))
 
     def _get_data(self):
         """Devuelve dict con saldo inicial, líneas, totales y saldo final."""
@@ -125,6 +140,8 @@ class KardexWizard(models.TransientModel):
                 'tipo': self._tipo_movimiento(ml, dst_in),
                 'tercero': pk.partner_id.name or '',
                 'referencia': self._referencia(ml),
+                'guia_remision': self._guia_remision(ml),
+                'factura': self._facturas(ml),
                 'lote': ml.lot_id.name or '',
                 'ingresos': ing,
                 'salidas': sal,
@@ -178,10 +195,12 @@ class KardexLinea(models.TransientModel):
     wizard_id = fields.Many2one('promin.kardex.wizard', ondelete='cascade', index=True)
     sequence = fields.Integer()
     fecha = fields.Datetime(string='Fecha')
-    documento = fields.Char(string='N° Guía / Documento')
+    documento = fields.Char(string='N° Documento')
     tipo = fields.Char(string='Tipo de movimiento')
     tercero = fields.Char(string='Cliente / Proveedor')
     referencia = fields.Char(string='Referencia')
+    guia_remision = fields.Char(string='Guía de remisión')
+    factura = fields.Char(string='Factura')
     lote = fields.Char(string='Lote / Carrete')
     ingresos = fields.Float(string='Ingresos', digits='Product Unit')
     salidas = fields.Float(string='Salidas', digits='Product Unit')
