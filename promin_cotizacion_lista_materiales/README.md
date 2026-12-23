@@ -1,5 +1,8 @@
 # promin_cotizacion_lista_materiales
 
+## Orden de fabricación con la lista elegida (1.4.0)
+La lista de materiales elegida en la línea de la cotización («Lista de Materiales») ahora se usa también al crear la **orden de fabricación** al confirmar la venta. Antes la orden tomaba la lista por defecto del producto (la estándar). Solo aplica a las órdenes que se creen desde ahora: las ya creadas conservan su lista y se cambia a mano en la orden de fabricación. Si la línea no tiene lista elegida, todo sigue como antes.
+
 Lista de materiales (BoM) en la impresión de la cotización. Solicitado por el equipo de Ventas de PROMIN (tableros).
 
 - Check **Se imprime Lista de Materiales** en la cotización (pestaña principal, junto a «Términos de pago»).

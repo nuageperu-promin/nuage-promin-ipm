@@ -5,6 +5,20 @@ from odoo import models
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
 
+    def _prepare_procurement_values(self, *args, **kwargs):
+        """Pasa a la orden de fabricación la lista de materiales elegida en la línea de la cotización.
+
+        Sin esto, Odoo crea la orden con la lista por defecto del producto (la estándar) aunque
+        en la cotización se haya elegido otra versión. Solo actúa si la línea tiene el campo
+        «Lista de Materiales» (`bom_id`) y una lista elegida; en los demás casos no cambia nada.
+        """
+        values = super()._prepare_procurement_values(*args, **kwargs)
+        bom = self.bom_id if 'bom_id' in self._fields else False
+        if bom and bom._name == 'mrp.bom':
+            # sudo: el vendedor que confirma puede no tener acceso a Fabricación.
+            values['bom_id'] = bom.sudo()
+        return values
+
     def _promin_bom_elegida(self):
         """Lista de materiales (BoM) que se imprime para la línea.
 

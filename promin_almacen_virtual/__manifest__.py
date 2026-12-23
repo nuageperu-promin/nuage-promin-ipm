@@ -2,7 +2,7 @@
 # Copyright (c) 2026 NUAGE PERU SAC
 {
     'name': 'PROMIN - Almacenes virtuales y stock por almacén',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Inventory',
     'summary': 'Marca almacenes virtuales (aduanero, Miami, tránsito) con días de disponibilidad y muestra el stock por almacén a Comercial',
     'description': """
