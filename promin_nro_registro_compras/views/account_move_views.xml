@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_promin_nro_registro" model="ir.ui.view">
+        <field name="name">account.move.form.promin.nro.registro</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='header_right_group']" position="inside">
+                <field name="promin_nro_registro"
+                       invisible="move_type not in ('in_invoice', 'in_refund') or not promin_nro_registro"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_promin_nro_registro" model="ir.ui.view">
+        <field name="name">account.move.search.promin.nro.registro</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="promin_nro_registro"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form_promin_nro_registro" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.promin.nro.registro</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="Registro de compras (Nº Registro)" id="promin_nro_registro_block">
+                    <setting string="Continuar numeración existente"
+                             help="Si ya llevan números de registro fuera de Odoo en el mes en curso, indique el período y el último número usado. Odoo continúa desde ahí; en los meses siguientes el correlativo empieza en 0001.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="promin_registro_periodo" class="col-lg-4 o_light_label"/>
+                                <field name="promin_registro_periodo" placeholder="202612"/>
+                            </div>
+                            <div class="row">
+                                <label for="promin_registro_ultimo" class="col-lg-4 o_light_label"/>
+                                <field name="promin_registro_ultimo"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
