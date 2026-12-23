@@ -5,6 +5,10 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
+## 2026-12-23 — promin_nro_registro_compras (19.0.1.0.0) — módulo nuevo
+- **Motivo:** Contabilidad de PROMIN indicó que el número de registro de las facturas de compra se forma con el año, el mes de registro y un correlativo (ej. 2026120196), y pidió que se genere automáticamente al registrar una factura de proveedor.
+- **Acción:** al contabilizar una factura o nota de crédito de proveedor se asigna el «Nº Registro»: año + mes (el de la fecha en que se contabiliza) + correlativo de 4 dígitos, que reinicia cada mes. Se ve en el formulario de la factura y se puede buscar por él. Si la factura vuelve a borrador y se contabiliza otra vez, conserva su número. En Contabilidad → Configuración → Ajustes («Registro de compras (Nº Registro)») se indica el período y el último número ya usado fuera de Odoo, para continuar esa numeración. Las facturas contabilizadas antes de instalar el módulo no reciben número. Requiere instalar el módulo.
+
 ## 2026-12-23 — promin_almacen_virtual (19.0.1.0.1)
 - **Motivo:** Sistemas de PROMIN reportó WARNING en cada actualización: «Field stock.warehouse.promin_virtual / promin_dias_disponibilidad: unknown parameter 'tracking'».
 - **Acción:** se quitó `tracking=True` de los campos «Almacén virtual» y «Días estimados para disponer». El modelo de almacén no tiene seguimiento de cambios, por lo que esa opción nunca registraba nada y solo generaba el aviso. No cambia el funcionamiento. Verificado: la actualización ya no emite ese WARNING.
