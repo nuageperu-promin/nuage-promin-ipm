@@ -5,6 +5,26 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
+## 2026-12-23 — promin_almacen_virtual (19.0.1.0.1)
+- **Motivo:** Sistemas de PROMIN reportó WARNING en cada actualización: «Field stock.warehouse.promin_virtual / promin_dias_disponibilidad: unknown parameter 'tracking'».
+- **Acción:** se quitó `tracking=True` de los campos «Almacén virtual» y «Días estimados para disponer». El modelo de almacén no tiene seguimiento de cambios, por lo que esa opción nunca registraba nada y solo generaba el aviso. No cambia el funcionamiento. Verificado: la actualización ya no emite ese WARNING.
+
+## 2026-12-23 — promin_mrp_reservado (19.0.1.0.0) — módulo nuevo
+- **Motivo:** Producción de PROMIN observó que en la orden de fabricación la columna de componentes decía «Consumido» aunque la orden aún no se había iniciado (en realidad mostraba la cantidad reservada).
+- **Acción:** la columna se muestra como «Reservado» mientras la orden está en Borrador o Confirmada, y como «Consumido» desde que la fabricación empieza (En progreso, Por cerrar, Hecho). Solo cambia la etiqueta; no modifica cantidades, reservas ni consumos. Requiere instalar el módulo.
+
+## 2026-12-23 — promin_reabastecimiento_mrp (19.0.1.0.0) — módulo nuevo
+- **Motivo:** PROMIN pidió separar, en la pantalla de Reabastecimiento, lo que viene de producción del resto de operaciones habituales.
+- **Acción:** se agregan junto al Pronóstico las columnas «Consumo en fabricación» (lo que piden como componente las órdenes de fabricación abiertas, dentro del horizonte del reabastecimiento) y «Pronóstico sin fabricación» (el pronóstico sin ese consumo). El Pronóstico original no cambia. Solo cuenta el consumo de componentes; la entrada del producto terminado no se separa. Requiere instalar el módulo.
+
+## 2026-12-23 — promin_cotizacion_lista_materiales (19.0.1.4.0)
+- **Motivo:** al confirmar una cotización, la orden de fabricación tomaba la lista de materiales estándar del producto y no la que se eligió en la línea de la cotización.
+- **Acción:** la lista de materiales elegida en la línea («Lista de Materiales») se pasa ahora a la orden de fabricación que se crea al confirmar la venta. Si la línea no tiene lista elegida, todo sigue como antes. Aplica a las órdenes nuevas; las ya creadas conservan su lista y se cambia a mano en la orden.
+
+## 2026-12-22 — promin_kardex (19.0.1.2.1)
+- **Motivo:** PROMIN observó que el pie de la lista del Kardex mostraba 4.00 en Ingresos cuando los movimientos suman 2.00.
+- **Acción:** se quitó la suma automática de las columnas Ingresos y Salidas de la lista. Esa suma incluía también la fila «TOTAL» y duplicaba el resultado. El total correcto es la fila «TOTAL», que no cambia. No altera movimientos, saldos ni el PDF.
+
 ## 2026-12-21 — promin_cotizacion_formato (19.0.1.4.0)
 - **Motivo:** PROMIN envió el nuevo «FORMATO DE COTIZACION» (Excel, horizontal) y pidió reproducirlo igual.
 - **Acción:** el reporte «Cotización PROMIN» pasa a A4 horizontal con la cabecera (logo, datos de la compañía y recuadro RUC / COTIZACION / N°), los datos del cliente y de la cotización, la tabla de 11 columnas (ITEM, CANT., U/MEDIDA, CODIGO, DESCRIPCION, CATALOGO, MARCA, P.UNIT., DSCT%, V.TOTAL, T.ENTREGA) con «PRECIO SIN INCLUIR I.G.V», las condiciones de venta y las cuentas corrientes de BCP, Continental, Scotiabank e Interbank en dólares y soles. Textos editables en la cotización: Penalidad, Embalaje, Garantía, Nota, Cables, Adjunta informe técnico y el nuevo N° de requerimientos. Se conservan «Cotización sin precios», la lista de materiales y las fichas técnicas. CODIGO sale del código de barras y CATALOGO de la referencia interna; falta confirmar con PROMIN qué dato va en CODIGO. Si la compañía no tiene registrada la cuenta de un banco y moneda, se imprime la del formato.

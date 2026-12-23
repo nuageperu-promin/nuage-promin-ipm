@@ -1,4 +1,6 @@
-# promin_kardex 19.0.1.2.0
+# promin_kardex 19.0.1.2.1
+
+**19.0.1.2.1:** se quitó la suma automática al pie de las columnas Ingresos y Salidas de la lista. Sumaba también la fila «TOTAL» y mostraba el doble (ej. 4.00 con movimientos que suman 2.00). El total correcto es la fila «TOTAL».
 
 Inventario → Reportes → **Kardex por producto**.
 

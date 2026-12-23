@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_promin_reservado" model="ir.ui.view">
+        <field name="name">mrp.production.form.promin.reservado</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <!-- La columna original queda solo para órdenes ya iniciadas -->
+            <xpath expr="//field[@name='move_raw_ids']//list//field[@name='quantity']" position="attributes">
+                <attribute name="column_invisible">parent.state in ('draft', 'confirmed')</attribute>
+            </xpath>
+            <!-- Misma cantidad, con etiqueta «Reservado», mientras la orden no se inicia -->
+            <xpath expr="//field[@name='move_raw_ids']//list//field[@name='quantity']" position="after">
+                <field name="quantity" string="Reservado"
+                       column_invisible="parent.state not in ('draft', 'confirmed')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

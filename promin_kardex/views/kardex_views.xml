@@ -39,8 +39,8 @@
                 <field name="guia_remision"/>
                 <field name="factura"/>
                 <field name="lote" optional="show"/>
-                <field name="ingresos" sum="Ingresos"/>
-                <field name="salidas" sum="Salidas"/>
+                <field name="ingresos"/>
+                <field name="salidas"/>
                 <field name="saldo"/>
             </list>
         </field>

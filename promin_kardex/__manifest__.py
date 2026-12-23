@@ -2,7 +2,7 @@
 # Copyright (c) 2026 NUAGE PERU SAC
 {
     'name': 'PROMIN - Kardex por producto',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.2.1',
     'category': 'Inventory',
     'summary': 'Kardex por producto con documento, fecha, tipo de movimiento, cliente/proveedor, referencia, guía de remisión, factura, ingresos, salidas y stock acumulado',
     'description': """
