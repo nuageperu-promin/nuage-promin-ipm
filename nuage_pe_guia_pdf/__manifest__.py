@@ -3,7 +3,7 @@
 {
     'name': 'Guías de remisión PDF (PROMIN)',
     'summary': 'Formato PDF de la guía de remisión remitente (transporte privado y público) con el diseño de PROMIN',
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
     'author': 'NUAGE PERU SAC',
     'license': 'LGPL-3',
     'category': 'Inventory/Localizations',

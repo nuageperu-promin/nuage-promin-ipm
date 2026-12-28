@@ -42,3 +42,14 @@ class TestDatos(unittest.TestCase):
 
     def test_texto_plano(self):
         self.assertEqual(guia_datos.texto_plano('<p>OC 1</p><p>2 BULTOS</p>'), ['OC 1', '2 BULTOS'])
+
+    def test_nombre_y_nota_en_dos_lineas(self):
+        p = _picking()
+        p.move_ids[0].description_picking = 'Corresponde al Ítem nro. 20 de su Orden de Compra 12532'
+        item = guia_datos.preparar_datos(p, {})['items'][0]
+        self.assertEqual(item['desc'], 'COUPLER')
+        self.assertEqual(item['nota'], 'Corresponde al Ítem nro. 20 de su Orden de Compra 12532')
+
+    def test_sin_nota_no_duplica_nombre(self):
+        item = guia_datos.preparar_datos(_picking(), {})['items'][0]
+        self.assertEqual((item['desc'], item['nota']), ('COUPLER', ''))

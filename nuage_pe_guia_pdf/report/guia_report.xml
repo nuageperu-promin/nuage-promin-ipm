@@ -116,7 +116,7 @@
                             <tr t-foreach="d['items']" t-as="it">
                                 <td class="cen" t-out="it['n']"/>
                                 <td class="cen" t-out="it['codigo']"/>
-                                <td t-out="it['desc']"/>
+                                <td><span t-out="it['desc']"/><t t-if="it['nota']"><br/><span t-out="it['nota']" style="font-style:italic;"/></t></td>
                                 <td class="cen" t-out="it['um']"/>
                                 <td class="der" t-out="it['cant']"/>
                             </tr>
