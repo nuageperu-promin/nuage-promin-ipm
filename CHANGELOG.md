@@ -5,6 +5,10 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
+## 2026-12-28 — nuage_pe_guia_pdf (19.0.1.0.3)
+- **Motivo:** el cliente de PROMIN pidió que en la guía de remisión cada ítem muestre el nombre del producto y, debajo, la nota de la línea de entrega (hoy solo salía la nota).
+- **Acción:** la columna Descripción imprime el nombre del producto y, en una segunda línea en cursiva, la nota de la línea (ej. «Corresponde al ítem 120 de su OC»). Si la línea no tiene nota, solo se imprime el nombre. Verificado en pantalla con una guía de prueba.
+
 ## 2026-12-28 — promin_mrp_empleado_operacion (19.0.1.0.1)
 - **Motivo:** en Taller (Shop Floor) al iniciar una operación salía `TypeError: unsupported operand type(s) for |: 'int' and 'hr.employee'`.
 - **Acción:** el empleado que inicia la operación en Shop Floor llegaba como número y no como registro de empleado; ahora se convierte antes de validar. Verificado: la operación inicia sin error.

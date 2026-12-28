@@ -109,10 +109,15 @@ def preparar_datos(picking, etiquetas, orden_compra='', facturas=(), observacion
     items = []
     for n, move in enumerate(picking.move_ids, start=1):
         producto = move.product_id
+        nombre = _sin_codigo(producto.name)
+        nota = _sin_codigo(move.description_picking or '').strip()
+        if nota in (nombre, _sin_codigo(getattr(producto, 'display_name', '') or '')):
+            nota = ''  # Odoo repite el nombre cuando no hay nota: no duplicarlo
         items.append({
             'n': n,
             'codigo': producto.default_code or '',
-            'desc': _sin_codigo(move.description_picking or producto.name),
+            'desc': nombre,
+            'nota': nota,
             'um': _unidad(move),
             'cant': fmt_cantidad(move.quantity or move.product_uom_qty),
         })
