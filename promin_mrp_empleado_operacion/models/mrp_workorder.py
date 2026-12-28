@@ -11,7 +11,11 @@ class MrpWorkorder(models.Model):
         """Empleado que pulsa Inicio: el de la sesión en Shop Floor; si no, el empleado del usuario."""
         Employee = self.env['hr.employee']
         if self.env.context.get('mrp_display'):
-            return Employee.get_session_owner() or Employee
+            # get_session_owner() puede devolver un id (entero), un empleado o False según la versión
+            dueno = Employee.get_session_owner()
+            if isinstance(dueno, models.BaseModel):
+                return dueno
+            return Employee.browse(dueno) if dueno else Employee
         return self.env.user.employee_id
 
     def _promin_validar_empleado_operacion(self):

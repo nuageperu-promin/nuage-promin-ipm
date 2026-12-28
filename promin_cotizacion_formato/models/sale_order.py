@@ -2,7 +2,7 @@
 import base64
 from collections import OrderedDict
 
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import file_open
 
@@ -59,6 +59,14 @@ class SaleOrder(models.Model):
         'Términos de venta (enlace)',
         default='https://www.proveedoresmineros.com/terminos-y-condiciones/',
         help='Se imprime en «Condiciones de venta» del reporte Cotización PROMIN.')
+    promin_cliente_id = fields.Many2one(
+        'res.partner', string='Cliente (empresa)', compute='_compute_promin_cliente_id')
+    promin_contacto_ids = fields.Many2many(
+        'res.partner', 'promin_sale_order_contacto_rel', 'order_id', 'partner_id', string='Contactos',
+        compute='_compute_promin_contacto_ids', store=True, readonly=False, copy=True,
+        domain="[('parent_id', '=', promin_cliente_id), ('type', '=', 'contact')]",
+        help='Contactos del cliente que se imprimen en el campo CONTACTO del reporte Cotización PROMIN. '
+             'Pueden ser varios. Si no se elige ninguno se usa el contacto de la cotización.')
     promin_sin_precios = fields.Boolean(
         'Cotización sin precios', copy=True,
         help='Imprime el reporte Cotización PROMIN sin precios unitarios, importes ni totales '
@@ -162,14 +170,44 @@ class SaleOrder(models.Model):
                               'soles': numero('PEN', def_soles), 'dolares': numero('USD', def_dolares)})
         return resultado
 
+    @api.depends('partner_id')
+    def _compute_promin_cliente_id(self):
+        for order in self:
+            order.promin_cliente_id = order.partner_id.commercial_partner_id
+
+    def _promin_contactos_por_defecto(self):
+        """Persona de la empresa si el cliente es una persona; si el cliente es la empresa, todos sus contactos."""
+        self.ensure_one()
+        partner = self.partner_id
+        if not partner:
+            return self.env['res.partner']
+        if not partner.is_company and partner.parent_id:
+            return partner
+        return partner.child_ids.filtered(lambda c: c.type == 'contact' and c.active)
+
+    @api.depends('partner_id')
+    def _compute_promin_contacto_ids(self):
+        for order in self:
+            order.promin_contacto_ids = order._promin_contactos_por_defecto()
+
     def _promin_cliente_contacto(self):
         """(Cliente, Contacto): si el cliente de la cotización es una persona de una empresa, la empresa es el
         cliente y la persona el contacto."""
         self.ensure_one()
         partner = self.partner_id
         if partner and not partner.is_company and partner.parent_id:
-            return partner.parent_id.name or '', partner.name or ''
-        return (partner.name or ''), ''
+            cliente, contacto = partner.parent_id.name or '', partner.name or ''
+        else:
+            cliente, contacto = (partner.name or ''), ''
+        contactos = [c.name for c in self.promin_contacto_ids if c.name]
+        if contactos:
+            contacto = ' / '.join(contactos)
+        return cliente, contacto
+
+    def _promin_titulo_documento(self):
+        """«PEDIDO» una vez confirmada la cotización; «COTIZACION» mientras no."""
+        self.ensure_one()
+        return 'PEDIDO' if self.state in ('sale', 'done') else 'COTIZACION'
 
     def _promin_fecha_corta(self):
         """Fecha de emisión como dd/mm/aa (ej. 16/12/26)."""

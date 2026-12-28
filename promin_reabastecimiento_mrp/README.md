@@ -12,3 +12,9 @@ Notas:
 - Solo cuenta el consumo de componentes; la entrada del producto terminado de la orden de fabricación no se separa.
 - Las órdenes en borrador no cuentan, igual que en el Pronóstico de Odoo.
 - Las columnas se pueden ocultar desde el selector de columnas de la lista.
+
+## Órdenes de fabricación y de venta (1.1.0)
+Dos columnas más para priorizar qué comprar:
+- **Orden de fabricación**: las órdenes abiertas que piden el producto como componente (las mismas que forman el Consumo en fabricación).
+- **Órdenes de venta**: las que figuran en el «Origen» de esas órdenes de fabricación, más las que tienen el producto pendiente de entregar al cliente dentro del horizonte.
+- Se muestran como etiquetas con enlace; son calculadas (no se pueden ordenar ni filtrar).

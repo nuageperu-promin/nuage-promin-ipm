@@ -125,9 +125,14 @@ class KardexWizard(models.TransientModel):
         for ml in mls:
             src_in = ml.location_id.id in ids
             dst_in = ml.location_dest_id.id in ids
-            if src_in == dst_in:
-                continue  # movimiento interno entre ubicaciones del mismo alcance
+            entre_almacenes = (
+                src_in and dst_in
+                and ml.location_id.warehouse_id != ml.location_dest_id.warehouse_id)
+            if src_in == dst_in and not entre_almacenes:
+                continue  # movimiento interno entre ubicaciones del mismo almacén
             qty = ml.quantity_product_uom
+            # Un traspaso entre almacenes dentro del mismo alcance («todos los almacenes») no cambia el
+            # stock total: se muestra con la cantidad en Ingresos y en Salidas y el saldo no varía.
             ing = qty if dst_in else 0.0
             sal = qty if src_in else 0.0
             saldo += ing - sal
@@ -138,6 +143,8 @@ class KardexWizard(models.TransientModel):
                 'fecha': fields.Datetime.context_timestamp(self, ml.date).replace(tzinfo=None),
                 'documento': pk.name or ml.reference or '',
                 'tipo': self._tipo_movimiento(ml, dst_in),
+                'origen': ml.location_id.display_name,
+                'destino': ml.location_dest_id.display_name,
                 'tercero': pk.partner_id.name or '',
                 'referencia': self._referencia(ml),
                 'guia_remision': self._guia_remision(ml),
@@ -197,6 +204,8 @@ class KardexLinea(models.TransientModel):
     fecha = fields.Datetime(string='Fecha')
     documento = fields.Char(string='N° Documento')
     tipo = fields.Char(string='Tipo de movimiento')
+    origen = fields.Char(string='Origen')
+    destino = fields.Char(string='Destino')
     tercero = fields.Char(string='Cliente / Proveedor')
     referencia = fields.Char(string='Referencia')
     guia_remision = fields.Char(string='Guía de remisión')

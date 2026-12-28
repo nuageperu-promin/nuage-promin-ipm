@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_promin_usa_plantilla" model="ir.ui.view">
+        <field name="name">sale.order.form.promin.usa.plantilla</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_management.sale_order_form_quote"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_order_template_id']" position="before">
+                <field name="promin_usa_plantilla" readonly="state not in ('draft', 'sent')"/>
+            </xpath>
+            <xpath expr="//field[@name='sale_order_template_id']" position="attributes">
+                <attribute name="invisible">not promin_usa_plantilla</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

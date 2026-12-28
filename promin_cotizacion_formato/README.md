@@ -12,6 +12,11 @@ el «FORMATO DE COTIZACION» entregado por PROMIN (Excel de diciembre de 2026):
   en la pestaña «Otra información», grupo «Cotización PROMIN»), enlace de condiciones comerciales y cuentas corrientes
   (BCP, Continental, Scotiabank e Interbank, en dólares y soles).
 - Se conservan «Cotización sin precios», la lista de materiales bajo cada ítem y los enlaces a fichas técnicas.
+- **Varios contactos** (1.5.0): campo **Contactos** debajo del cliente en la cotización; se eligen entre los contactos de la empresa
+  cliente (o se crean desde ahí) y se imprimen todos, separados por « / », en CONTACTO. Por defecto se cargan **todos los contactos** de la empresa cliente (se pueden quitar los que no correspondan);
+  si el cliente de la cotización es una persona de una empresa, esa persona queda como contacto. Quién puede crear clientes y contactos depende de los permisos de usuario.
+- **PEDIDO al confirmar** (1.5.0): el recuadro superior del reporte dice COTIZACION hasta confirmar y PEDIDO desde que está confirmada
+  (también el nombre del archivo PDF).
 - Campo nuevo **N° de requerimientos** en la cotización, junto a la referencia del cliente.
 - Las cuentas se leen de Contabilidad > Configuración > Cuentas bancarias de la compañía (por nombre del banco y moneda);
   si falta alguna se imprime la del formato de PROMIN.

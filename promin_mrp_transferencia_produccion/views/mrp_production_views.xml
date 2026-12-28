@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_promin_transferencia" model="ir.ui.view">
+        <field name="name">mrp.production.form.promin.transferencia</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_promin_ver_transferencia" type="object" class="oe_stat_button"
+                        icon="fa-exchange" invisible="not promin_picking_id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Transferencia</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//button[@name='action_assign']" position="attributes">
+                <attribute name="invisible" add="promin_bloquea_disponibilidad" separator=" or "/>
+            </xpath>
+            <xpath expr="//button[@name='do_unreserve']" position="attributes">
+                <attribute name="invisible" add="promin_bloquea_disponibilidad" separator=" or "/>
+            </xpath>
+            <field name="location_src_id" position="after">
+                <field name="promin_bloquea_disponibilidad" invisible="1"/>
+                <field name="promin_picking_id" invisible="not promin_picking_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

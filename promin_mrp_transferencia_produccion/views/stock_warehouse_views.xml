@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_warehouse_promin_transferencia_produccion" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.promin.transferencia.produccion</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <field name="code" position="after">
+                <field name="promin_transferir_componentes"/>
+                <field name="promin_ubicacion_produccion_id"
+                       invisible="not promin_transferir_componentes"
+                       required="promin_transferir_componentes"
+                       options="{'no_create': True, 'no_quick_create': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

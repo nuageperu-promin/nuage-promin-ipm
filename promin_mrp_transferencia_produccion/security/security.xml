@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_promin_abastecimiento" model="res.groups">
+        <field name="name">Abastecimiento: gestiona disponibilidad de componentes</field>
+        <field name="comment">Puede comprobar disponibilidad y anular reservas en las órdenes de fabricación con transferencia de componentes. Producción no.</field>
+    </record>
+
+    <!-- Los administradores del sistema lo reciben automáticamente -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('promin_mrp_transferencia_produccion.group_promin_abastecimiento'))]"/>
+    </record>
+</odoo>

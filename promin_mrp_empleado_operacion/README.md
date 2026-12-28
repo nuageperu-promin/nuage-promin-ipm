@@ -6,3 +6,5 @@ alerta y no se inicia. Ejecutando = línea de tiempo abierta en una operación e
 
 Se valida en `button_start` (pantalla de la orden y Shop Floor). No valida el ingreso de empleados a una operación
 ya iniciada desde Shop Floor.
+
+1.0.1: corrige el error «unsupported operand type(s) for |: 'int' and 'hr.employee'» al iniciar una operación desde Shop Floor (el operario de la sesión llega como id, no como empleado).

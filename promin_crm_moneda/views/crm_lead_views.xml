@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_promin_moneda" model="ir.ui.view">
+        <field name="name">crm.lead.form.promin.moneda</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='expected_revenue']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='expected_revenue']" position="after">
+                <!-- Mismo lugar que el original. Sin moneda elegida el monto se ve y se edita sin simbolo -->
+                <field name="expected_revenue" string="Ingreso esperado" widget="float" class="oe_inline"
+                       invisible="promin_currency_id"/>
+                <field name="expected_revenue" string="Ingreso esperado" widget="monetary" class="oe_inline"
+                       options="{'currency_field': 'promin_currency_id'}"
+                       invisible="not promin_currency_id"/>
+                <field name="promin_currency_id" placeholder="Moneda..." class="oe_inline ms-3"
+                       style="min-width: 120px;"
+                       options="{'no_create': True, 'no_open': True}"
+                       required="expected_revenue &gt; 0 and type == 'opportunity'"/>
+            </xpath>
+            </field>
+    </record>
+</odoo>

@@ -3,6 +3,23 @@
 """Datos para el PDF de factura (formato PROMIN). Sin dependencias de Odoo
 para poder probarlo con objetos simples."""
 
+import html as _html
+import re as _re
+
+
+def texto_plano(valor):
+    """HTML (campo «Notas» de la factura) a texto con saltos de línea. Sin dependencias de Odoo."""
+    if not valor:
+        return ''
+    t = str(valor)
+    t = _re.sub(r'(?i)<\s*br\s*/?\s*>', '\n', t)
+    t = _re.sub(r'(?i)</\s*(p|div|li|tr|h[1-6])\s*>', '\n', t)
+    t = _re.sub(r'<[^>]+>', '', t)
+    t = _html.unescape(t).replace('\xa0', ' ')
+    lineas = [_re.sub(r'[ \t]+', ' ', l).strip() for l in t.splitlines()]
+    return '\n'.join(l for l in lineas if l)
+
+
 MONEDAS = {'PEN': ('Soles', 'S/'), 'USD': ('Dólares Americanos', 'US$'), 'EUR': ('Euros', 'EUR')}
 TITULOS = {'factura': 'FACTURA ELECTRÓNICA', 'nc': 'NOTA DE CRÉDITO ELECTRÓNICA',
            'nd': 'NOTA DE DÉBITO ELECTRÓNICA'}
@@ -110,6 +127,18 @@ def preparar_datos(move, cuotas=None, guia='', observacion_sunat='', tipo_nota='
     base = gravada
     tasa = int(round(move.amount_tax / base * 100)) if base and move.amount_tax else 18
 
+    # Agente de retención: el cronograma de cuotas va por el neto (total - retención); se muestra para que cuadre.
+    retencion = False
+    if not es_nota and getattr(move, 'tiene_retencion', False):
+        en_base = move.currency_id == company.currency_id
+        ret = (move.monto_retencion if en_base else move.monto_retencion_base) or 0.0
+        if ret:
+            retencion = {
+                'pct': '{:.2f}'.format(getattr(move, 'porc_retencion', 0.0) or 0.0),
+                'monto': monto(ret),
+                'neto': monto(move.amount_total - ret),
+            }
+
     termino = move.invoice_payment_term_id.name if move.invoice_payment_term_id else ''
     info = []
     if es_nota:
@@ -122,6 +151,11 @@ def preparar_datos(move, cuotas=None, guia='', observacion_sunat='', tipo_nota='
             info.append(('Mensaje Retención', company.nuage_fac_mensaje_retencion))
         if termino:
             info.append(('Condiciones de pago / Payment Conditions', termino.upper()))
+
+    # Notas de la factura (campo «Notas» al pie de las líneas): se imprimen como «Observaciones».
+    observaciones = texto_plano(getattr(move, 'narration', ''))
+    if observaciones:
+        info.append(('Observaciones', observaciones))
 
     return {
         'tipo': tipo,
@@ -156,6 +190,7 @@ def preparar_datos(move, cuotas=None, guia='', observacion_sunat='', tipo_nota='
         'cuotas': [{'n': i + 1, 'fecha': fecha(c.get('date_maturity')) if not isinstance(c.get('date_maturity'), str) else c.get('date_maturity'),
                     'moneda': nombre_mon.split()[0] if codigo == 'USD' else nombre_mon,
                     'monto': monto(c.get('amount'))} for i, c in enumerate(cuotas or [])] if credito else [],
+        'retencion': retencion,
         'observacion_sunat': observacion_sunat,
         'info': info,
         'autorizacion': company.nuage_fac_autorizacion or '',

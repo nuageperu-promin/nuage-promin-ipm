@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_tree_promin_origen_columnas" model="ir.ui.view">
+        <field name="name">purchase.order.list.promin.origen.columnas</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='promin_sale_order_id']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="promin_orden_venta_ids" string="Orden de venta" widget="many2many_tags" optional="show"/>
+                <field name="promin_orden_fabricacion_ids" widget="many2many_tags" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_kpis_tree_promin_origen_columnas" model="ir.ui.view">
+        <field name="name">purchase.order.kpis.list.promin.origen.columnas</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='promin_sale_order_id']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="promin_orden_venta_ids" string="Orden de venta" widget="many2many_tags" optional="show"/>
+                <field name="promin_orden_fabricacion_ids" widget="many2many_tags" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
