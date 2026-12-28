@@ -5,6 +5,44 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
+## 2026-12-28 — promin_mrp_empleado_operacion (19.0.1.0.1)
+- **Motivo:** en Taller (Shop Floor) al iniciar una operación salía `TypeError: unsupported operand type(s) for |: 'int' and 'hr.employee'`.
+- **Acción:** el empleado que inicia la operación en Shop Floor llegaba como número y no como registro de empleado; ahora se convierte antes de validar. Verificado: la operación inicia sin error.
+
+## 2026-12-28 — nuage_pe_factura_pdf (19.0.1.1.4)
+- **Motivo:** Finanzas de PROMIN observó que la factura con retención del 3% no cuadraba con la cuota, que las tablas se imprimían con líneas y que faltaba una nota/observación.
+- **Acción:** en facturas con retención se imprimen «Retención IGV (x%)» y «Neto a pagar» bajo el Importe Total (coincide con la cuota). Se quitaron los bordes de los bloques de cliente, totales y pie. Se agrega la fila «Observaciones» con el texto de «Términos y condiciones» de la factura (si lo tiene).
+
+## 2026-12-28 — promin_cotizacion_formato (19.0.1.5.2)
+- **Motivo:** Finanzas/Ventas pidió mostrar varios contactos del cliente y que el documento se titule «PEDIDO» al confirmar.
+- **Acción:** nuevo campo «Contactos» (por defecto, todos los contactos del cliente); el PDF los muestra en una sola línea separados por « / ». El título del PDF es «COTIZACION» en borrador/enviada y «PEDIDO» al confirmar. Migración que llena los contactos de las cotizaciones en borrador o enviadas. Se corrige la etiqueta duplicada «N° de productos» (WARNING).
+
+## 2026-12-28 — promin_reabastecimiento_mrp (19.0.1.1.0)
+- **Motivo:** Abastecimiento pidió ver el origen del consumo en Reabastecimiento.
+- **Acción:** columnas «Orden de fabricación» y «Órdenes de venta». Ahora depende también de `sale_stock`.
+
+## 2026-12-28 — promin_kardex (19.0.1.3.0)
+- **Motivo:** el Kardex no mostraba de dónde venía ni a dónde iba cada movimiento.
+- **Acción:** columnas Origen y Destino en pantalla y PDF («Origen → Destino»); se incluyen las transferencias entre almacenes.
+
+## 2026-12-28 — promin_mrp_transferencia_produccion (19.0.1.1.0) — módulo nuevo
+- **Motivo:** Abastecimiento debe trasladar los componentes al almacén de producción antes de fabricar.
+- **Acción:** al confirmar una orden de fabricación se crea una transferencia interna Stock → PROD/Existencias. El grupo «Abastecimiento» no ve los botones «Comprobar disponibilidad» ni «Anular reserva» (restricción solo de interfaz). Requiere configurar el almacén («Transferir componentes a producción» y ubicación PROD/Existencias) y asignar el grupo. Requiere instalar el módulo.
+
+## 2026-12-28 — promin_oc_origen_columnas (19.0.1.0.2) — módulo nuevo
+- **Motivo:** Compras quiere ver de qué venta y orden de fabricación proviene cada compra.
+- **Acción:** columnas OV y OF en las listas de órdenes de compra. Requiere instalar el módulo.
+
+## 2026-12-28 — promin_crm_moneda (19.0.1.0.3) — módulo nuevo
+- **Motivo:** el ingreso esperado de las oportunidades asumía soles; Comercial pidió indicar la moneda.
+- **Acción:** campo «Moneda» junto al ingreso esperado de la oportunidad, sin valor por defecto y obligatorio si hay monto. «Nueva cotización» usa la lista de precios de esa moneda. Requiere instalar el módulo.
+
+## 2026-12-28 — promin_cotizacion_plantilla_check (19.0.1.0.0) — módulo nuevo
+- **Motivo:** Proveedores pidió que el sistema pregunte primero si la cotización usará plantilla.
+- **Acción:** check «Usa plantilla de cotización»; el campo de plantilla solo aparece si está marcado. Al instalar se marcan las cotizaciones que ya tenían plantilla. Requiere instalar el módulo.
+
+---
+
 ## 2026-12-23 — promin_nro_registro_compras (19.0.1.0.0) — módulo nuevo
 - **Motivo:** Contabilidad de PROMIN indicó que el número de registro de las facturas de compra se forma con el año, el mes de registro y un correlativo (ej. 2026120196), y pidió que se genere automáticamente al registrar una factura de proveedor.
 - **Acción:** al contabilizar una factura o nota de crédito de proveedor se asigna el «Nº Registro»: año + mes (el de la fecha en que se contabiliza) + correlativo de 4 dígitos, que reinicia cada mes. Se ve en el formulario de la factura y se puede buscar por él. Si la factura vuelve a borrador y se contabiliza otra vez, conserva su número. En Contabilidad → Configuración → Ajustes («Registro de compras (Nº Registro)») se indica el período y el último número ya usado fuera de Odoo, para continuar esa numeración. Las facturas contabilizadas antes de instalar el módulo no reciben número. Requiere instalar el módulo.

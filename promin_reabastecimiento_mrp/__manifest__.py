@@ -2,7 +2,7 @@
 # Copyright (c) 2026 NUAGE PERU SAC
 {
     'name': 'PROMIN - Reabastecimiento: pronóstico separado de fabricación',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Inventory',
     'summary': 'En Reabastecimiento separa del Pronóstico lo que consumen las órdenes de fabricación',
     'description': """
@@ -15,11 +15,12 @@ Agrega dos columnas junto al Pronóstico, sin cambiar el cálculo original:
   (componentes) dentro del horizonte del reabastecimiento.
 * Pronóstico sin fabricación: el pronóstico sin contar ese consumo (ventas, compras y
   demás operaciones habituales).
+* Orden de fabricación y Órdenes de venta: a qué órdenes pertenece la necesidad, para priorizar qué comprar.
 """,
     'author': 'NUAGE PERU SAC',
     'website': 'https://www.nuage.pe',
     'license': 'LGPL-3',
-    'depends': ['stock', 'mrp'],
+    'depends': ['stock', 'mrp', 'sale_stock'],
     'data': [
         'views/orderpoint_views.xml',
     ],

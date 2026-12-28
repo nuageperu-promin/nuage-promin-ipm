@@ -8,6 +8,8 @@
             <field name="qty_forecast" position="after">
                 <field name="promin_consumo_fabricacion" optional="show"/>
                 <field name="promin_pronostico_sin_fabricacion" optional="show"/>
+                <field name="promin_orden_fabricacion_ids" widget="many2many_tags" optional="show"/>
+                <field name="promin_orden_venta_ids" widget="many2many_tags" optional="show"/>
             </field>
         </field>
     </record>

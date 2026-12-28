@@ -34,6 +34,8 @@
                 <field name="documento"/>
                 <field name="fecha"/>
                 <field name="tipo"/>
+                <field name="origen" optional="show"/>
+                <field name="destino" optional="show"/>
                 <field name="tercero"/>
                 <field name="referencia"/>
                 <field name="guia_remision"/>

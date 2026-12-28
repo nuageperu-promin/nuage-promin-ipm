@@ -20,7 +20,7 @@ class FichaTecnica(models.Model):
         'product.template', string='Productos',
         compute='_compute_producto_ids', inverse='_inverse_producto_ids',
         help='Productos que enlazan esta ficha en la cotización (según el idioma de la ficha).')
-    producto_count = fields.Integer('Productos', compute='_compute_producto_ids')
+    producto_count = fields.Integer('N° de productos', compute='_compute_producto_ids')
 
     def _campo_producto(self):
         self.ensure_one()

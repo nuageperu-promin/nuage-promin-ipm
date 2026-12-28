@@ -9,6 +9,15 @@
             <xpath expr="//field[@name='delivery_status']" position="after">
                 <field name="promin_lugar_entrega" placeholder="Ej.: Almacén del cliente, Trujillo"/>
             </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="promin_cliente_id" invisible="1"/>
+                <field name="promin_contacto_ids" widget="many2many_tags"
+                       invisible="not partner_id"
+                       readonly="state not in ('draft', 'sent')"
+                       placeholder="Contactos que se imprimen en la cotización..."
+                       options="{'no_quick_create': True}"
+                       context="{'default_parent_id': promin_cliente_id, 'default_type': 'contact'}"/>
+            </xpath>
             <xpath expr="//field[@name='client_order_ref']" position="after">
                 <field name="promin_nro_reqs"/>
             </xpath>

@@ -38,6 +38,7 @@
                         .fac table.det th { border: 1px solid #000; text-align: center; font-size: 7.5pt; padding: 4px 3px; }
                         .fac table.det td { border-left: 1px solid #000; border-right: 1px solid #000; font-size: 7.5pt; }
                         .fac table.det tr.fin td { border-bottom: 1px solid #000; }
+                        .fac table.sinlin, .fac table.sinlin td, .fac table.sinlin th { border: 0 none !important; }
                         .fac .der { text-align: right; }
                         .fac .cen { text-align: center; }
                     </style>
@@ -65,7 +66,7 @@
                         </div>
 
                         <!-- Cliente -->
-                        <table style="width:100%; margin-top:8px;">
+                        <table class="sinlin" style="width:100%; margin-top:8px;">
                             <tr>
                                 <td style="width:15%;">Nombre/Razón Social:</td>
                                 <td style="width:45%;" t-out="d['cliente']"/>
@@ -130,18 +131,22 @@
                         </table>
 
                         <!-- Importe en letras y totales -->
-                        <table style="width:100%; margin-top:2px;">
+                        <table class="sinlin" style="width:100%; margin-top:2px;">
                             <tr>
                                 <td style="width:50%;">SON: <t t-out="d['son']"/></td>
                                 <td style="width:50%;">
-                                    <table style="width:100%;">
+                                    <table class="sinlin" style="width:100%;">
                                         <tr><td><strong>Op. Gravada</strong></td><td class="der"><t t-out="d['simbolo']"/></td><td class="der" t-out="d['gravada']"/></tr>
                                         <tr><td><strong>I.G.V. (<t t-out="d['tasa']"/>.00%)</strong></td><td class="der"><t t-out="d['simbolo']"/></td><td class="der" t-out="d['igv']"/></tr>
                                         <tr><td><strong>Op. Inafecta</strong></td><td class="der"><t t-out="d['simbolo']"/></td><td class="der" t-out="d['inafecta']"/></tr>
                                         <tr><td><strong>Op. Exonerada</strong></td><td class="der"><t t-out="d['simbolo']"/></td><td class="der" t-out="d['exonerada']"/></tr>
                                         <tr><td><strong>Op. Exportacion</strong></td><td class="der"><t t-out="d['simbolo']"/></td><td class="der" t-out="d['exportacion']"/></tr>
                                         <tr><td colspan="3" style="height:12px;"></td></tr>
-                                        <tr><td><strong>Importe Total</strong></td><td class="der"><t t-out="d['simbolo']"/></td><td class="der" style="border-top:1px solid #000;" t-out="d['total']"/></tr>
+                                        <tr><td><strong>Importe Total</strong></td><td class="der"><t t-out="d['simbolo']"/></td><td class="der" style="border-top:1px solid #000 !important;" t-out="d['total']"/></tr>
+                                        <t t-if="d['retencion']">
+                                            <tr><td><strong>Retención IGV (<t t-out="d['retencion']['pct']"/>%)</strong></td><td class="der"><t t-out="d['simbolo']"/></td><td class="der" t-out="d['retencion']['monto']"/></tr>
+                                            <tr><td><strong>Neto a pagar</strong></td><td class="der"><t t-out="d['simbolo']"/></td><td class="der" style="border-top:1px solid #000 !important;" t-out="d['retencion']['neto']"/></tr>
+                                        </t>
                                     </table>
                                 </td>
                             </tr>
@@ -186,12 +191,12 @@
                             <tr t-foreach="d['info']" t-as="fila" style="border-bottom:1px solid #000;">
                                 <td style="width:3%; border-right:1px solid #000;" t-out="fila_index + 1"/>
                                 <td style="width:30%; border-right:1px solid #000; padding-left:12px;" t-out="fila[0]"/>
-                                <td t-out="fila[1]"/>
+                                <td style="white-space:pre-line;" t-out="fila[1]"/>
                             </tr>
                         </table>
 
                         <!-- Pie -->
-                        <table style="width:100%; margin-top:14px;">
+                        <table class="sinlin" style="width:100%; margin-top:14px;">
                             <tr>
                                 <td style="font-style:italic; vertical-align:bottom;" t-out="d['autorizacion']"/>
                                 <td class="der" style="width:110px;">

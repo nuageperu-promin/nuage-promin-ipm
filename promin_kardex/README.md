@@ -1,4 +1,6 @@
-# promin_kardex 19.0.1.2.1
+# promin_kardex 19.0.1.3.0
+
+**19.0.1.3.0:** cada línea muestra **Origen** y **Destino** (ubicación completa, ej. `IPM/Stock → PROD/Existencias`), también en el PDF. Con «todos los almacenes», los **traspasos entre almacenes** (ej. del stock de IPM a PROD/Existencias) ahora aparecen como «Transferencia entre almacenes», con la cantidad en Ingresos y en Salidas, de modo que el stock no varía; por eso los totales de Ingresos y Salidas incluyen esa cantidad en ambos lados. Al elegir un almacén concreto no cambia: se ve como salida del almacén de origen o ingreso al de destino.
 
 **19.0.1.2.1:** se quitó la suma automática al pie de las columnas Ingresos y Salidas de la lista. Sumaba también la fila «TOTAL» y mostraba el doble (ej. 4.00 con movimientos que suman 2.00). El total correcto es la fila «TOTAL».
 
