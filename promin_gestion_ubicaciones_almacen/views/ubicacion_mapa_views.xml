@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_promin_ubicacion_mapa_search" model="ir.ui.view">
+        <field name="name">promin.ubicacion.mapa.search</field>
+        <field name="model">promin.ubicacion.mapa</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="location_id"/>
+                <field name="zona"/>
+                <field name="warehouse_id"/>
+                <filter name="libres" string="Libres" domain="[('ocupadas', '=', 0)]"/>
+                <filter name="ocupadas" string="Ocupadas" domain="[('ocupadas', '=', 1)]"/>
+                <separator/>
+                <filter name="g_zona" string="Zona" context="{'group_by': 'zona'}"/>
+                <filter name="g_nivel" string="Nivel" context="{'group_by': 'nivel'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_promin_ubicacion_mapa_pivot" model="ir.ui.view">
+        <field name="name">promin.ubicacion.mapa.pivot</field>
+        <field name="model">promin.ubicacion.mapa</field>
+        <field name="arch" type="xml">
+            <pivot string="Mapa de ubicaciones" disable_linking="1">
+                <field name="zona" type="row"/>
+                <field name="columna" type="row"/>
+                <field name="nivel" type="col"/>
+                <field name="ocupadas" type="measure"/>
+                <field name="ubicaciones" type="measure"/>
+                <field name="cantidad" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_promin_ubicacion_mapa_list" model="ir.ui.view">
+        <field name="name">promin.ubicacion.mapa.list</field>
+        <field name="model">promin.ubicacion.mapa</field>
+        <field name="arch" type="xml">
+            <list string="Ubicaciones" create="0" edit="0" delete="0">
+                <field name="location_id"/>
+                <field name="zona"/>
+                <field name="columna"/>
+                <field name="nivel"/>
+                <field name="productos" sum="Total"/>
+                <field name="cantidad" sum="Total"/>
+                <field name="ocupadas" sum="Ocupadas"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_promin_ubicacion_mapa_graph" model="ir.ui.view">
+        <field name="name">promin.ubicacion.mapa.graph</field>
+        <field name="model">promin.ubicacion.mapa</field>
+        <field name="arch" type="xml">
+            <graph string="Ocupación por zona" type="bar" stacked="1">
+                <field name="zona"/>
+                <field name="ocupadas" type="measure"/>
+                <field name="ubicaciones" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_promin_ubicacion_mapa" model="ir.actions.act_window">
+        <field name="name">Mapa de ubicaciones</field>
+        <field name="res_model">promin.ubicacion.mapa</field>
+        <field name="view_mode">pivot,list,graph</field>
+        <field name="search_view_id" ref="view_promin_ubicacion_mapa_search"/>
+    </record>
+    <menuitem id="menu_promin_ubicacion_mapa" name="Mapa de ubicaciones"
+              parent="stock.menu_warehouse_report" action="action_promin_ubicacion_mapa" sequence="95"/>
+</odoo>

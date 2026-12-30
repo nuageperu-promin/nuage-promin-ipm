@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_location_form_promin_ubicacion" model="ir.ui.view">
+        <field name="name">stock.location.form.promin.ubicacion</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='usage']" position="after">
+                <field name="promin_zona"/>
+                <field name="promin_columna"/>
+                <field name="promin_nivel"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_location_search_promin_ubicacion" model="ir.ui.view">
+        <field name="name">stock.location.search.promin.ubicacion</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='complete_name']" position="after">
+                <field name="promin_zona"/>
+                <filter name="promin_sin_zona" string="Sin zona/columna/nivel" domain="[('promin_zona', '=', False), ('usage', '=', 'internal')]"/>
+                <filter name="promin_g_zona" string="Zona" context="{'group_by': 'promin_zona'}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_promin_completar_desde_codigo" model="ir.actions.server">
+        <field name="name">Completar zona, columna y nivel desde el código de barras</field>
+        <field name="model_id" ref="stock.model_stock_location"/>
+        <field name="binding_model_id" ref="stock.model_stock_location"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_promin_completar_desde_codigo()</field>
+    </record>
+</odoo>
