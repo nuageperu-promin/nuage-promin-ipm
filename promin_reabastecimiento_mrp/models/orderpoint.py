@@ -26,12 +26,54 @@ class StockWarehouseOrderpoint(models.Model):
 
     promin_orden_fabricacion_ids = fields.Many2many(
         'mrp.production', string='Orden de fabricación', compute='_compute_promin_fabricacion',
+        search='_search_promin_orden_fabricacion_ids',
         help='Órdenes de fabricación abiertas que piden este producto como componente '
              '(las mismas que forman el Consumo en fabricación).')
     promin_orden_venta_ids = fields.Many2many(
         'sale.order', string='Órdenes de venta', compute='_compute_promin_fabricacion',
         help='Órdenes de venta relacionadas: las de las órdenes de fabricación de la columna anterior '
              'y las que tienen este producto pendiente de entregar dentro del horizonte.')
+
+    def _search_promin_orden_fabricacion_ids(self, operator, value):
+        """Buscar por orden de fabricación: reabastecimientos de los productos que esas órdenes abiertas
+        piden como componente (mismo criterio que la columna: movimiento de componente activo, desde una
+        ubicación dentro de la del reabastecimiento)."""
+        Production = self.env['mrp.production']
+        if operator in ('any', 'not any'):
+            # Odoo convierte «campo ilike texto» en «campo any [(display_name, ilike, texto)]»
+            prods = Production.search(value)
+            positivo = operator == 'any'
+        elif isinstance(value, str):
+            neg = operator in ('!=', 'not ilike', 'not like', 'not in')
+            op = {'!=': '=', 'not ilike': 'ilike', 'not like': 'like', 'not in': 'in'}.get(operator, operator)
+            if op == 'in':
+                op = '='
+            prods = Production.search([('name', op, value)])
+            positivo = not neg
+        elif operator in ('in', 'not in', '=', '!='):
+            if not value:
+                ids = []
+            elif isinstance(value, int):
+                ids = [value]
+            else:
+                ids = [i for i in value if isinstance(i, int)]
+            prods = Production.browse(ids)
+            positivo = operator in ('in', '=')
+        else:
+            return [('id', '=', 0)]
+        moves = self.env['stock.move'].search([
+            ('raw_material_production_id', 'in', prods.ids),
+            ('state', 'not in', ('done', 'cancel', 'draft')),
+        ])
+        pares = {(m.product_id.id, m.location_id.id) for m in moves}
+        if not pares:
+            return [('id', '=', 0)] if positivo else []
+        dominio = []
+        for prod, loc in sorted(pares):
+            hoja = ['&', ('product_id', '=', prod), ('location_id', 'parent_of', loc)]
+            dominio = hoja if not dominio else ['|'] + dominio + hoja
+        ops = self.sudo().with_context(active_test=False).search(dominio)
+        return [('id', 'in' if positivo else 'not in', ops.ids)]
 
     @staticmethod
     def _promin_nombres(texto):
