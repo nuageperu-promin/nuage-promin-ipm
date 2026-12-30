@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="promin_paperformat_guia_exportacion" model="report.paperformat">
+        <field name="name">Guía de Exportación PROMIN (A4)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="promin_action_report_guia_exportacion" model="ir.actions.report">
+        <field name="name">Guía de Exportación (PROMIN)</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">promin_guia_exportacion.report_guia_exportacion_document</field>
+        <field name="report_file">promin_guia_exportacion.report_guia_exportacion_document</field>
+        <field name="print_report_name">'GuiaExportacion-%s' % (object.pe_guide_number or object.name or 'borrador').replace('/', '-')</field>
+        <field name="paperformat_id" ref="promin_paperformat_guia_exportacion"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_guia_exportacion_document">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="d" t-value="datos[o.id]"/>
+                <div class="page" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; color:#000;">
+                    <meta charset="utf-8"/>
+                    <style>
+                        .ge table { border-collapse: collapse; }
+                        .ge td, .ge th { padding: 2px 4px; vertical-align: top; }
+                        .ge table.sb, .ge table.sb td, .ge table.sb tr { border: none !important; }
+                        .ge table.det { width: 100%; margin-top: 6px; }
+                        .ge table.det th { border: 1px solid #000; text-align: center; font-size: 7.5pt; font-weight: normal; padding: 3px; }
+                        .ge table.det td { border: 1px solid #000; font-size: 7pt; }
+                        .ge .cen { text-align: center; }
+                        .ge .der { text-align: right; }
+                        .ge .tit { font-weight: bold; margin-top: 12px; }
+                    </style>
+                    <div class="ge">
+                        <table class="sb" style="width:100%;">
+                            <tr>
+                                <td style="width:20%;">
+                                    <img t-if="d['qr']" t-att-src="d['qr']" style="width:105px; height:105px;"/>
+                                </td>
+                                <td style="width:48%; vertical-align:top; padding-top:4px;">
+                                    <img t-if="d['logo']" t-att-src="d['logo']" style="max-height:80px; max-width:95%;"/>
+                                    <span t-else="" style="font-size:12pt;" t-out="d['emisor']"/>
+                                </td>
+                                <td style="width:32%;">
+                                    <div style="border:1px solid #000; text-align:center; font-weight:bold; font-size:9.5pt; padding:10px 6px; line-height:1.45;">
+                                        <div>RUC N°<t t-out="d['ruc_emisor']"/></div>
+                                        <div>GUÍA DE REMISIÓN ELECTRÓNICA</div>
+                                        <div>REMITENTE</div>
+                                        <div>N° <t t-out="d['numero']"/></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="margin-top:6px;">Fecha y hora de emisión : <t t-out="d['fecha_emision']"/> <t t-out="d['hora_emision']"/></div>
+
+                        <table class="sb" style="width:100%; margin-top:14px;">
+                            <tr>
+                                <td style="width:50%;">Fecha de inicio de Traslado : <t t-out="d['fecha_traslado']"/></td>
+                                <td style="width:12%;">Punto de Partida</td>
+                                <td t-out="d['partida']"/>
+                            </tr>
+                            <tr>
+                                <td style="padding-top:10px;">Motivo de Traslado : <t t-out="d['motivo']"/></td>
+                                <td style="padding-top:10px;">Punto de llegada</td>
+                                <td style="padding-top:10px;" t-out="d['llegada']"/>
+                            </tr>
+                            <tr>
+                                <td colspan="3" style="padding-top:10px;">Descripción de Motivo : <t t-out="d['descripcion_motivo']"/></td>
+                            </tr>
+                            <tr t-if="d['puerto']">
+                                <td colspan="3">Puerto/Aeropuerto de embarque : <t t-out="d['puerto']"/></td>
+                            </tr>
+                        </table>
+
+                        <div style="margin-top:14px;">Datos del Destinatario : <t t-out="d['destinatario']"/> - <t t-out="d['destinatario_doc_tipo']"/> N° <t t-out="d['destinatario_doc']"/></div>
+
+                        <div class="tit">Bienes por transportar:</div>
+                        <table class="det">
+                            <tr>
+                                <th style="width:3%;">N°</th>
+                                <th style="width:7%;">Bien normalizado</th>
+                                <th style="width:9%;">Código de Bien</th>
+                                <th style="width:9%;">Código producto SUNAT</th>
+                                <th style="width:9%;">Partida arancelaria</th>
+                                <th style="width:9%;">Código GTIN</th>
+                                <th>Descripción Detallada</th>
+                                <th style="width:9%;">Unidad de medida</th>
+                                <th style="width:9%;">Cantidad</th>
+                            </tr>
+                            <tr t-foreach="d['items']" t-as="it">
+                                <td class="cen" t-out="it['n']"/>
+                                <td class="cen" t-out="it['bien_normalizado']"/>
+                                <td class="cen" t-out="it['codigo']"/>
+                                <td class="cen" t-out="it['codigo_sunat']"/>
+                                <td class="cen" t-out="it['partida']"/>
+                                <td class="cen" t-out="it['gtin']"/>
+                                <td><span t-out="it['desc']"/><t t-if="it['nota']"><br/><span t-out="it['nota']" style="font-style:italic;"/></t></td>
+                                <td class="cen" t-out="it['um_nombre']"/>
+                                <td class="der" t-out="it['cant']"/>
+                            </tr>
+                        </table>
+
+                        <div style="margin-top:12px;">Unidad de Medida del Peso Bruto: KGM</div>
+                        <div style="margin-top:4px;">Peso Bruto total de la carga: <t t-out="d['peso_total']"/></div>
+                        <div t-if="d['bultos']" style="margin-top:4px;">Cantidad de bultos: <t t-out="d['bultos']"/></div>
+
+                        <t t-if="d['documentos_aduaneros'] or d['contenedores']">
+                            <div class="tit">Datos de exportación:</div>
+                            <div t-foreach="d['documentos_aduaneros']" t-as="dam" style="margin-top:3px;">
+                                <t t-out="dam['tipo']"/>: <t t-out="dam['numero']"/>
+                            </div>
+                            <div t-foreach="d['contenedores']" t-as="ct" style="margin-top:3px;">
+                                Contenedor: <t t-out="ct['numero']"/> - Precinto: <t t-out="ct['precinto'] or '-'"/>
+                            </div>
+                        </t>
+
+                        <div class="tit">Datos del traslado:</div>
+                        <div style="margin-top:6px;">Modalidad de Traslado: <t t-out="d['modalidad']"/></div>
+                        <t t-if="d['publico']">
+                            <div style="margin-top:6px;">Transportista: <t t-out="d['transportista']"/> - RUC <t t-out="d['transportista_ruc']"/></div>
+                        </t>
+                        <div style="margin-top:6px;">Indicador de transbordo programado: <t t-out="d['ind_transbordo']"/></div>
+                        <div style="margin-top:6px;">Indicador de traslado en vehículos de categoría M1 o L: <t t-out="d['ind_m1l']"/></div>
+                        <div t-if="d['placas']" style="margin-top:6px;">Placa de vehículo: <t t-out="d['placas']"/></div>
+
+                        <div style="margin-top:26px;">
+                            <t t-if="d['observaciones']">
+                                Observaciones : <t t-out="d['observaciones'][0]"/>
+                                <div t-foreach="d['observaciones'][1:]" t-as="ob" style="margin-left:82px;" t-out="ob"/>
+                            </t>
+                        </div>
+                        <div style="height:120px;"/>
+                        <div style="text-align:center; font-size:7pt; font-weight:bold; margin-top:30px;">
+                            Esta es una representación impresa sin valor tributario de la Guía de Remisión Electrónica generada en el sistema de la SUNAT. Puede verificarla utilizando su clave SOL
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

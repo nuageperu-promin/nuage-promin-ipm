@@ -19,10 +19,12 @@ class MrpWorkorder(models.Model):
         return self.env.user.employee_id
 
     def _promin_validar_empleado_operacion(self):
-        """Falla si un empleado que va a trabajar esta operación ya la ejecuta en otra orden de fabricación.
+        """Falla si un empleado que va a trabajar esta operación ya está ejecutando CUALQUIER operación de otra
+        orden de fabricación (un trabajador, una sola orden de fabricación a la vez).
 
-        «Ejecutando» = tiene una línea de tiempo abierta (sin fecha de fin) en una operación en progreso con el
-        mismo nombre, de otra orden de fabricación. Se revisa al empleado que inicia y a los asignados.
+        «Ejecutando» = tiene una línea de tiempo abierta (sin fecha de fin) en una operación en progreso de otra
+        orden. Al pausar o terminar la operación la línea se cierra y el empleado queda libre. Se revisa al
+        empleado que inicia y a los asignados.
         """
         Tiempo = self.env['mrp.workcenter.productivity'].sudo()
         quien_inicia = self._promin_empleado_que_inicia()
@@ -34,17 +36,17 @@ class MrpWorkorder(models.Model):
                 ('employee_id', 'in', empleados.ids),
                 ('date_end', '=', False),
                 ('workorder_id', '!=', wo.id),
-                ('workorder_id.name', '=', wo.name),
                 ('workorder_id.state', '=', 'progress'),
                 ('workorder_id.production_id', '!=', wo.production_id.id),
             ], limit=1)
             if ocupado:
                 otra = ocupado.workorder_id
                 raise UserError(_(
-                    '%(empleado)s ya está ejecutando la operación «%(operacion)s» en la orden de fabricación '
-                    '%(orden)s (centro de trabajo %(centro)s).\n'
-                    'No se puede iniciar esta operación hasta que se cambie el empleado o se pause la otra.',
-                    empleado=ocupado.employee_id.name, operacion=wo.name,
+                    '%(empleado)s ya está trabajando en la orden de fabricación %(orden)s '
+                    '(operación «%(operacion)s», centro de trabajo %(centro)s).\n'
+                    'Un trabajador solo puede estar en una orden de fabricación a la vez: '
+                    'pause o termine esa operación, o use otro empleado.',
+                    empleado=ocupado.employee_id.name, operacion=otra.name,
                     orden=otra.production_id.name, centro=otra.workcenter_id.name))
 
     def button_start(self, *args, **kwargs):

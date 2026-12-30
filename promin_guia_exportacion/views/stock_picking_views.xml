@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_promin_exportacion" model="ir.ui.view">
+        <field name="name">stock.picking.form.promin.exportacion</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <field name="pe_transfer_code" position="after">
+                <field name="promin_incoterm_texto" invisible="not promin_incoterm_texto"/>
+            </field>
+        </field>
+    </record>
+</odoo>

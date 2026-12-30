@@ -5,6 +5,19 @@ Formato por entrada: fecha, módulo(s), motivo, acción.
 
 ---
 
+## 2026-12-30 — promin_guia_exportacion (19.0.1.0.1) — NUEVO
+- **Motivo:** PROMIN entregó un formato de Guía de Exportación (EG07) y Contabilidad precisó dos casos: con incoterm EXW el tipo de traslado es «Otros» y con CIF u otros incoterms es «Exportación» y la guía debe tener antes los datos de la DAM.
+- **Acción:** formato de impresión «Guía de Exportación (PROMIN)» con logo, código SUNAT, partida arancelaria (HS Code), GTIN, bien normalizado (casilla en el producto), peso total, bultos, puerto, DAM/DS y contenedores. Regla automática del motivo según el incoterm de la venta (EXW → Otros 13; otros → Exportación 09, y exige la DAM o DS antes de generar la guía electrónica). Solo para ventas a clientes del exterior. Depende de `nuage_pe_guia_pdf` y `solse_pe_cpe_guias`.
+
+## 2026-12-30 — promin_reabastecimiento_mrp (19.0.1.2.0)
+- **Motivo:** Abastecimiento pidió buscar por orden de fabricación en la pantalla de Reabastecimiento.
+- **Acción:** nuevo filtro «Orden de fabricación» en la búsqueda de Reabastecimiento: muestra solo los productos con consumo pendiente en esa orden (y en las reglas de reabastecimiento).
+
+## 2026-12-30 — promin_mrp_empleado_operacion (19.0.1.1.0)
+- **Motivo:** PROMIN indicó que un trabajador solo puede estar asignado a una orden de fabricación a la vez.
+- **Acción:** al iniciar una operación se bloquea si el empleado ya tiene una operación en curso en otra orden de fabricación; el aviso nombra la orden. Al pausar o terminar su operación queda libre. Aplica también en Taller (Shop Floor).
+
+
 ## 2026-12-28 — nuage_pe_guia_pdf (19.0.1.0.3)
 - **Motivo:** el cliente de PROMIN pidió que en la guía de remisión cada ítem muestre el nombre del producto y, debajo, la nota de la línea de entrega (hoy solo salía la nota).
 - **Acción:** la columna Descripción imprime el nombre del producto y, en una segunda línea en cursiva, la nota de la línea (ej. «Corresponde al ítem 120 de su OC»). Si la línea no tiene nota, solo se imprime el nombre. Verificado en pantalla con una guía de prueba.
