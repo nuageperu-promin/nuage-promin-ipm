@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promin_ubicacion_mapa_user,promin.ubicacion.mapa user,model_promin_ubicacion_mapa,stock.group_stock_user,1,0,0,0

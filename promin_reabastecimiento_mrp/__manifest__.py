@@ -2,7 +2,7 @@
 # Copyright (c) 2026 NUAGE PERU SAC
 {
     'name': 'PROMIN - Reabastecimiento: pronóstico separado de fabricación',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Inventory',
     'summary': 'En Reabastecimiento separa del Pronóstico lo que consumen las órdenes de fabricación',
     'description': """
@@ -23,6 +23,7 @@ Agrega dos columnas junto al Pronóstico, sin cambiar el cálculo original:
     'depends': ['stock', 'mrp', 'sale_stock'],
     'data': [
         'views/orderpoint_views.xml',
+        'views/orderpoint_search_views.xml',
     ],
     'installable': True,
     'application': False,

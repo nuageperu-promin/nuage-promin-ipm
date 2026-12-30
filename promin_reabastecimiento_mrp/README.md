@@ -18,3 +18,5 @@ Dos columnas más para priorizar qué comprar:
 - **Orden de fabricación**: las órdenes abiertas que piden el producto como componente (las mismas que forman el Consumo en fabricación).
 - **Órdenes de venta**: las que figuran en el «Origen» de esas órdenes de fabricación, más las que tienen el producto pendiente de entregar al cliente dentro del horizonte.
 - Se muestran como etiquetas con enlace; son calculadas (no se pueden ordenar ni filtrar).
+
+1.2.0: en los filtros de Reabastecimiento se puede buscar por **Orden de fabricación**: al escribir el número de la orden en la barra de búsqueda aparece «Buscar Orden de fabricación: …» y se muestran los productos que esa orden (abierta) pide como componente.
